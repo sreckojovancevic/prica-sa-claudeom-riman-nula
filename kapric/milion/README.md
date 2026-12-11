@@ -25,6 +25,9 @@ Račun „za milion nula“ pokrenut je Qwen-ovom skriptom `../dirichlet_scan.py
 | `odlyzko_poredjenje.py` | poređenje naših nula sa Odlizkovom tabelom `zeros6` |
 | `visoke_nule.py` | K na Odlizkovim tabelama `zeros3`, `zeros4` i `zeros5` (nule oko 10¹², 10²¹, 10²²) |
 | `krutost.py` | krutost spektra Σ²(ℓ) i stvarni šum za K, izmeren iz samih nula |
+| `r2_teorija.py` | puna dvotačkasta korelacija R2 nula na visini t (Bogomolny–Keating), i njen razvoj po 1/ρ |
+| `r2_merenje.py` | izmerena R2 naspram GUE, razvoja i pune formule |
+| `k_iz_r2.py` | K iz pune R2 uz pretpostavku determinantnog procesa (bez slobodnih parametara) |
 
 **Podaci nisu u repozitorijumu.** Izlazi računa (`*.npz`) se ne čuvaju na GitHub-u: ponovo se dobijaju komandama ispod (milion nula za oko 5 min na 16 jezgara). Odlizkove tabele (`zeros6` je 36 MB) preuzimaju se sa izvora: www-users.cse.umn.edu/~odlyzko/zeta_tables.
 
@@ -321,4 +324,56 @@ python visoki_prozor.py --ulaz scan_1e9.npz
 python scan_delovi.py --t-min 1e10 --t-max 10000089000 --korak 0.0027 --brzo --folder delovi_1e10 --izlaz scan_1e10.npz --radnika 16
 python visoki_prozor.py --ulaz scan_1e10.npz
 ```
+
+### 9. Odakle razlika od teorije: puna R2 umesto razvoja (11. decembar 2026)
+
+Teorija BBLM polazi od dvotačkaste korelacije R2 nula (Bogomolny–Keating), razvija je po 1/ρ (ρ = ln(t/2π)/2π) i to preslikava na razmake preko CUE matrica veličine N_eff. Pri tome **ne pretpostavlja determinantni proces**, nego koristi fizički argument kao prečicu, a pun račun preko Hardi–Litlvudovih korelacija naziva glomaznim. Ovde je proveren svaki korak posebno.
+
+**1. Puna R2 (`r2_teorija.py`).** Formula iz rada (jedn. 9–13), računata bez razvoja: ζ(1+iε) i njeni izvodi preko mpmath, proizvod po prostim brojevima do 2·10⁵. **Provere:**
+- daje Λ = 1,5731 i Q = 2,315 iz suma po prostim brojevima, kao u radu;
+- razlika od razvoja do ρ⁻³ opada kao ρ⁻⁴.
+
+**Ispravka tokom rada:** prvo čitanje koeficijenta u dijagonalnoj sumi, (1−r)/r, davalo je lažnu konstantu u R2. Ispravno je (1−r)/r²: tada dijagonalni deo daje tačno (1/2π²) Σ log²p·p⁻ʳ·cos(εr log p) iz eksplicitne formule, a razlika od razvoja opada kako treba. Tekst rada je u PDF-u odštampan nejasno.
+
+**Nalaz pre podataka:** na našim visinama (ρ = 1,4–3,4) **razvoj do ρ⁻³ se od pune formule razlikuje više nego puna formula od GUE** (npr. na 10⁸: do 0,024 naspram 0,020; na 2·10⁴: do 0,14). Razvoj tu loše konvergira.
+
+**2. Izmerena R2 (`r2_merenje.py`).** Predviđanja zapisana u razgovoru 11. dec, pre merenja:
+- **D1:** podaci se slažu sa punom formulom (χ²/st.sl. ≈ 1) na 10⁸, 10⁹ i 10¹⁰;
+- **D2:** GUE je odbačena;
+- **D3:** razvoj do ρ⁻³ je lošiji od pune formule, najviše oko s ≈ 2,4.
+
+| prozor | ρ | χ²/st.sl. GUE | razvoj do ρ⁻² | razvoj do ρ⁻³ | **puna formula** |
+|---|---|---|---|---|---|
+| t 2·10⁴–5·10⁴ (dodato posle) | 1,37 | 4,96 | 10,51 | 23,40 | **1,84** |
+| t 4·10⁵–6·10⁵ (dodato posle) | 1,80 | 16,70 | 21,63 | 25,19 | **1,74** |
+| t = 10⁸ | 2,64 | 2,93 | 2,54 | 2,20 | **1,46** |
+| t = 10⁹ | 3,01 | 2,73 | 3,60 | 3,33 | **1,31** |
+| t = 10¹⁰ | 3,37 | 3,28 | 3,05 | 2,84 | **1,66** |
+
+(57 binova širine 0,05 za 0,1 < s < 3. Greška je iz rasipanja po 10 blokova, pa se zbog procenjene greške i za tačan model očekuje χ²/st.sl. oko 1,3, a ne 1. Grafici: `r2_poredjenje.png`, `r2_nisko.png`.)
+
+- **D1: POTVRĐENO, uz ogradu.** Puna formula je na svim visinama daleko najbolja, sa 1,3–1,8, blizu očekivanih ~1,3. Na 10¹⁰ (1,66) i na niskim visinama (1,7–1,8) je malo iznad, pa je moguća mala sistematska razlika, koja ovde nije dalje ispitana.
+- **D2: POTVRĐENO.**
+- **D3: POTVRĐENO**, i jače nego što je predviđeno: na niskim visinama je razvoj čak **gori od same GUE**.
+
+**3. K iz pune R2 (`k_iz_r2.py`).** Uz pretpostavku da su nule determinantni proces sa jezgrom |J(s)| = √(1 − R2(s)) (znak kao kod sinusnog jezgra, izabran pre računa; provera: za R2 = GUE daje tačno 0,17999), K se dobija Fredholmovom determinantom, **bez slobodnih parametara**. K na ovim visinama je već bio izmeren, pa ovo nije slepo predviđanje.
+
+| visina | ρ | **K iz pune R2** | K izmereno | odstupanje |
+|---|---|---|---|---|
+| 10⁸ | 2,64 | **0,9558** | 0,9535 ± 0,0017 | −1,4σ |
+| 10⁹ | 3,01 | **0,9622** | 0,9628 ± 0,0016 | +0,4σ |
+| 10¹⁰ | 3,37 | **0,9677** | 0,9699 ± 0,0017 | +1,3σ |
+| Odlizko 10¹² | 4,11 | 0,9760 | 0,9816 ± 0,0055 | +1,0σ |
+| Odlizko 10²¹ | 7,40 | 0,9915 | 0,9974 ± 0,0055 | +1,1σ |
+| Odlizko 10²² | 7,77 | 0,9922 | 0,9771 ± 0,0055 | −2,7σ |
+| t 2·10⁴–5·10⁴ | 1,38 | 0,9367 | 0,8949 ± 0,0067 | **−6,2σ** |
+| t 4·10⁵–6·10⁵ | 1,80 | 0,9396 | 0,9241 ± 0,0023 | **−6,7σ** |
+
+(Za Odlizkove tabele je šum 0,4 · GUE, procena. Za niske visine je uzet GUE šum, konzervativno. Svih 9 niskih delova ima χ² = 293.)
+
+**Zaključak:**
+- **Razlika od teorije na 10⁸–10¹⁰ (odeljak 8) je posledica skraćivanja razvoja, a ne nove pojave.** Sa punom R2 model se slaže sa merenjem na sve tri visine (χ² = 3,8 za 3 tačke). Najoštrije otvoreno pitanje iz odeljka 8 je time **zatvoreno**: na tim visinama nije potrebno ništa izvan poznate aritmetike prostih brojeva.
+- **Na niskim visinama (t ≤ 6·10⁵) model ne radi**, iako puna R2 i tamo dobro opisuje podatke. Puca, dakle, korak od R2 do razmaka: pretpostavka determinantnog procesa. Razmaci zavise i od korelacija viših redova (Hardi–Litlvud), koje R2 ne sadrži. Na niskim visinama izmerena kontrakcija je **jača** od onoga što R2 sama nosi.
+- **Za postulat:** kontrakcija K je na visokim visinama kvantitativno objašnjena prostim brojevima, preko poznate formule bez slobodnih parametara. Na niskim visinama je R2 objašnjena isto tako, a za razmake bi trebalo izračunati i više korelacije. To je poznat, ali glomazan račun, koji ovde nije urađen.
+- **Otvoreno:** (a) mala sistematska razlika u R2 (χ²/st.sl. 1,7–1,8 na nekim visinama); (b) K na niskim visinama iz tročlanih i višečlanih korelacija.
 
