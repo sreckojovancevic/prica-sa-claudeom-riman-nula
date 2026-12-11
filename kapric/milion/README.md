@@ -1,0 +1,238 @@
+# kapric/milion — računi otporni na prekid i test P2
+
+*Srećko Jovančević i Claude (Anthropic, Claude Opus 5.5), 10. decembar 2026.*
+
+## Zašto ovaj folder
+
+Račun „za milion nula“ pokrenut je Qwen-ovom skriptom `../dirichlet_scan.py`. Trajao je više od dve nedelje, pa ga je prekinuo nestanak struje. Provera posle toga je pokazala:
+
+- skripta ništa ne upisuje do samog kraja, pa je prekid odneo sve;
+- jedno računanje Z u njoj traje 46 ms na t = 1000, 294 ms na t = 10⁴ i 2426 ms na t = 10⁵, pa bi za oko 10⁶ nula L(s, χ₄) račun trajao **reda veličine godina**, ne nedelja;
+- `dirichlet_scan.npz` u `../` je stari rezultat od 22. novembra (867 nula do t = 1000), a ne izlaz dugog računa;
+- tabela predviđanja za P2 (23. nov.) odnosi se na **Rimanovu zetu**, ne na Dirihleovu funkciju.
+
+## Sadržaj
+
+| fajl | šta radi |
+|---|---|
+| `scan_delovi.py` | sken Z(t) Rimanove zete **po delovima**: svaki deo se odmah upisuje na disk (atomski), ponovno pokretanje nastavlja od prvog nedostajućeg dela, delovi se računaju paralelno, a na kraju se nule **tačno prebroje** preko argumenta |
+| `dirichlet_delovi.py` | isto za L(s, χ₄), uz ispravke Qwen-ove skripte (vidi ispod) |
+| `p2_analiza.py` | test P2 na izlazu `scan_delovi.py` |
+| `bblm.py` | poređenje izmerenog K sa teorijom Bogomolny–Bohigas–Leboeuf–Monastra (bez slobodnih parametara) |
+| `visoki_prozor.py` | K na prozoru visoko gore (npr. oko t = 10⁸): 1/L naspram 1/L² |
+| `kontrakcija.py`, `gue_tacno.py` | kopije iz `kod/`, dopunjene da čitaju novi format (ključ `z`) i, za Dirihlea, gustinu sa konduktorom q = 4 |
+| `odlyzko_poredjenje.py` | poređenje naših nula sa Odlizkovom tabelom `zeros6` |
+| `visoke_nule.py` | K na Odlizkovim tabelama `zeros3`, `zeros4` i `zeros5` (nule oko 10¹², 10²¹, 10²²) |
+
+**Podaci nisu u repozitorijumu.** Izlazi računa (`*.npz`) se ne čuvaju na GitHub-u: ponovo se dobijaju komandama ispod (milion nula za oko 5 min na 16 jezgara). Odlizkove tabele (`zeros6` je 36 MB) preuzimaju se sa izvora: www-users.cse.umn.edu/~odlyzko/zeta_tables.
+
+Sve se pokreće iz ovog foldera:
+
+```bash
+python scan_delovi.py --t-max 600000 --radnika 16     # oko milion nula zete
+python p2_analiza.py                                   # test P2
+python dirichlet_delovi.py --t-max 10000 --radnika 16  # oko 12000 nula L(s, chi_4)
+python kontrakcija.py --ulaz dirichlet_delovi.npz --t-min 10
+# prozor od ~100000 nula oko t = 10^8 (test 1/L naspram 1/L^2):
+python scan_delovi.py --t-min 100000000 --t-max 100038000 --korak 0.0035 --folder delovi_1e8 --izlaz scan_1e8.npz --radnika 16
+python visoki_prozor.py --ulaz scan_1e8.npz
+```
+
+Prekid (struja, gašenje): **samo ponovo pokreni istu komandu.** Izgubi se najviše deo koji se tog trenutka računao.
+
+## Kako je provereno da radi
+
+- **Prekid i nastavak:** zeta do t = 100000 prekinuta je posle 10 s (91 od 100 delova na disku, nijedan polovičan). Nastavak je izračunao samo 9 preostalih, a rezultat je **bit-po-bit isti** kao bez prekida. Pokretanje sa drugim parametrima na istom folderu se odbija.
+- **Poređenje sa starim računom:** do t = 25000 isti broj nula (29002) i isti položaji (razlika ≤ 4·10⁻¹⁰), kao i isti vrhovi.
+- **Tačan broj nula:** N(b) − N(a) = [θ(b) − θ(a) + A(b) − A(a)] / π, gde je A(T) neprekidan argument funkcije duž horizontale od σ = 3 do ½ (Baklundov metod). Rezultat mora biti ceo broj i mora se poklopiti sa brojem prolazaka kroz 0. Poklopio se svuda: 6814 (t ≤ 7100), 29002 (t ≤ 25000), 138069 (t ≤ 10⁵), **999508 (t ≤ 6·10⁵)**. Za Dirihlea 203 (t ≤ 300).
+- **Dirihle:** prve nule 6,0209, 10,2438, 12,9881, 16,3426… slažu se sa poznatim vrednostima. Položaji se od starog skena razlikuju najviše 0,00035 (linearna interpolacija na mreži, umesto preciznog traženja korena).
+
+**Ograda:** račun je u običnom pokretnom zarezu (float64), a ne u intervalnoj aritmetici. Rezultat je pouzdan, ali nije rigorozan dokaz u smislu Plata i Tradžijana. Isto važi i za brojanje preko argumenta.
+
+## Ispravke u `dirichlet_delovi.py` u odnosu na Qwen-ov `dirichlet_scan.py`
+
+1. Fazni faktor za neparan karakter χ₄ je Im logΓ(¾ + it/2) + (t/2)·ln(4/π). Qwen je koristio Γ(¼ + it/2) i `mp.arg`, koji je uz to prekidan.
+2. Čuvaju se **jedinstvene** nule. Qwen je čuvao parove (z₁, z₂), (z₂, z₃)…, pa je `flatten()` udvostručavao nule.
+3. Čuvanje delova, paralelni rad i tačno brojanje nula.
+
+## Rezultat: test P2 na 999508 nula zete (t do 600000)
+
+Račun: `scan_delovi.py --t-max 600000`, oko 5 minuta na 2 jezgra. **Svih 999508 nula je na kritičnoj liniji**, a broj je potvrđen brojanjem preko argumenta.
+
+Predviđanja zapisana 23. novembra, **pre ovog računa**, sa L = ln(t/2π):
+- **H0:** kontrakcija ne slabi, K ≈ 0,891;
+- **H1:** 1 − K = 0,109 · (8,21 / L);
+- **H2:** 1 − K = 0,109 · (8,21 / L)².
+
+Za t ≈ 6·10⁵: H0 0,89, H1 0,92, H2 0,94.
+
+| t | n | L | **K** | ±3σ GUE | H0 | H1 | H2 |
+|---|---|---|---|---|---|---|---|
+| 1000–2000 | 869 | 5,49 | 0,839 | 0,139 | 0,891 | 0,837 | 0,756 |
+| 2000–5000 | 3003 | 6,34 | 0,854 | 0,075 | 0,891 | 0,859 | 0,817 |
+| 5000–10⁴ | 5622 | 7,09 | 0,870 | 0,055 | 0,891 | 0,874 | 0,854 |
+| 10⁴–2·10⁴ | 12349 | 7,79 | 0,885 | 0,037 | 0,891 | 0,885 | 0,879 |
+| 2·10⁴–5·10⁴ | 41028 | 8,64 | 0,895 | 0,020 | 0,891 | 0,896 | 0,901 |
+| 5·10⁴–10⁵ | 74549 | 9,39 | 0,905 | 0,015 | 0,891 | 0,905 | 0,917 |
+| 10⁵–2·10⁵ | 160131 | 10,09 | 0,913 | 0,010 | 0,891 | 0,911 | 0,928 |
+| 2·10⁵–4·10⁵ | 342326 | 10,78 | 0,920 | 0,007 | 0,891 | 0,917 | 0,937 |
+| 4·10⁵–6·10⁵ | 358982 | 11,29 | **0,924** | 0,007 | 0,891 | **0,921** | 0,942 |
+
+Slaganje sa hipotezama (χ² preko 9 delova, šum iz GUE simulacije; za dobro slaganje očekuje se χ² oko 9):
+
+| hipoteza | χ² | najveća razlika |
+|---|---|---|
+| H0 (ne slabi) | 416 | 0,052 → **odbačena** |
+| **H1 (1/L)** | **4,1** | **0,005** → **u skladu sa podacima** |
+| H2 (1/L²) | 147 | 0,083 → **odbačena** |
+
+Slobodan fit: 1 − K = 1,26 · L^(−1,16 ± 0,14), što je u skladu sa eksponentom 1.
+
+Grafik: `p2_rezultat.png`.
+
+### Zaključak i ograde
+
+- **P2 je potvrđen: kontrakcija slabi sa visinom**, i to po zakonu koji je zapisan unapred (H1, 1/L). Na najvišem delu K = 0,924, a predviđeno je 0,921. H0 i H2 su odbačene.
+- **Najvažnija ograda:** konstante u H1 (0,109 i 8,21) uzete su iz merenja do t = 25000, a ti podaci su sadržani i u prvih pet redova tabele. **Pravi nezavisni test su samo delovi iznad t = 25000** (poslednja četiri reda: 0,905 / 0,913 / 0,920 / 0,924 naspram predviđenih 0,905 / 0,911 / 0,917 / 0,921). Oni su svi unutar ±3σ za H1, a H2 promašuje za više od 3σ u svakom od njih.
+- **Opseg L je uzak** (od oko 5,5 do 11,3, manje od dvostruko). Razlika između 1/L i 1/L² je ovde jasna, ali tvrdnja o tačnom zakonu za mnogo veće visine zahteva veće visine.
+- **Odnos prema teoriji nije proveren.** U literaturi (Bogomolni, Bohigas, Leboef, Monastra, 2006) korekcije konačne visine za raspodelu najbližih razmaka opisuju se preko „efektivne dimenzije“ koja raste sa L. Da li izmereni 1/L zakon za varijansu odgovara njihovoj formuli ili joj protivreči, **ovde nije provereno**. To je sledeći korak pre nego što se rezultat tumači kao išta više od merenja.
+- Šum je meren na GUE nizovima. Ako su nule krutije od GUE, stvarni šum je manji, ali to ne menja zaključak.
+
+## Dirihle χ₄: provera novog postupka
+
+`dirichlet_delovi.py --t-max 1000`, pa `kontrakcija.py --ulaz chi4_1000.npz --t-min 10 --delovi 2`:
+
+| | novi postupak | stari (22. nov.) |
+|---|---|---|
+| broj nula (t ≤ 1000) | 868, potvrđeno brojanjem preko argumenta | 867 (od t = 10, bez prve nule 6,0209) |
+| K, ukupno | **0,685** | 0,684 |
+| K, donja / gornja polovina | 0,650 / 0,720 | 0,650 / 0,719 |
+| GUE šum 99 % | 0,890 – 1,127 → van šuma | 0,883 – 1,140 |
+
+Novi postupak daje isti rezultat. Kontrakcija kod L(s, χ₄) i dalje stoji, a i ovde K raste sa visinom, kao kod zete.
+
+**Za veće visine:** računanje je sporo (mpmath). Do t = 10⁴ (oko 12000 nula) potrebno je oko 85000 s procesorskog vremena, odnosno oko 1,5 h sa 16 paralelnih procesa. Milion nula L(s, χ₄) ovim metodom nije dostižan, za to bi trebala brza formula za L-funkcije (vrsta Riman–Zigelove formule za Dirihleove L-funkcije).
+
+## Reprodukcija i nezavisne provere (10. decembar 2026)
+
+### 1. Reprodukcija na drugom računaru
+
+Srećko je pokrenuo `scan_delovi.py --t-max 600000` i `p2_analiza.py` na svom Windows računaru: **999508 nula, PROVERA PROSLA**, i **sve vrednosti K, χ² i fit identične** na svim ciframa. Rezultat ne zavisi od mašine ni okruženja. Ovo ipak nije provera metoda, jer je kod isti.
+
+### 2. Nezavisna provera metoda: Odlizkova tabela (`odlyzko_poredjenje.py`)
+
+Tabela `zeros6`: prvih 2001052 nula, tačnost 4·10⁻⁹ (A. Odlyzko, www-users.cse.umn.edu/~odlyzko/zeta_tables). Izračunata je potpuno drugim programom.
+
+- **Broj nula do t = 600000: isti, 999508.**
+- Položaji: medijana |razlike| **5·10⁻⁶**. Najveća razlika je 7,5·10⁻³, kod nule br. 3 (t ≈ 25), gde je brza Riman–Zigelova formula sa samo jednim korekcionim članom najnetačnija. Za t > 10³ medijana je ~10⁻⁵ ili manja. Ima 11 nula sa razlikom > 10⁻³ (linearna interpolacija na mreži 0,005 kod oštro zakrivljenog Z(t)).
+- **P2 na Odlizkovim nulama** (`python p2_analiza.py --ulaz odlyzko_milion.npz`): K po delovima se razlikuje najviše u četvrtoj decimali (vrh 0,9239 naspram naših 0,9241). χ²: H0 412,5, **H1 3,8**, H2 149,4. Fit: p = 1,15 ± 0,14. Grafik: `p2_odlyzko.png`.
+
+**Zaključak:** rezultat P2 ne zavisi od našeg koda za računanje nula.
+
+### 3. Test daleko izvan našeg opsega: visoke nule (`visoke_nule.py`)
+
+Odlizkove tabele `zeros3`, `zeros4` i `zeros5`, po 10⁴ nula oko nule broj 10¹², 10²¹ i 10²². **Predviđanja su zapisana u razgovoru 10. decembra u 14:31, pre preuzimanja tabela**, uz upozorenje da 10⁴ nula po tabeli verovatno nije dovoljno da se H1 i H2 razlikuju.
+
+| tabela | L | **K** | ±1σ GUE | H1 | H2 | (K−H1)/σ | (K−H2)/σ |
+|---|---|---|---|---|---|---|---|
+| zeros3 (nula 10¹²) | 24,48 | **0,982** | 0,013 | 0,963 | 0,988 | +1,44 | −0,48 |
+| zeros4 (nula 10²¹) | 44,58 | **0,997** | 0,016 | 0,980 | 0,996 | +1,09 | +0,07 |
+| zeros5 (nula 10²²) | 46,83 | **0,977** | 0,015 | 0,981 | 0,997 | −0,26 | −1,32 |
+
+Ukupno: χ²(H1) = 3,3, χ²(H2) = 2,0 (za 3 tabele se očekuje oko 3). Težinski prosek **K = 0,984 ± 0,008**, naspram H1 0,973 i H2 0,993.
+
+**Zaključak, kako je unapred rečeno:**
+- **Između H1 i H2 nema odluke.** Obe su u skladu sa podacima (razlika 1,4σ i 1,0σ). Podaci blago naginju ka bržem slabljenju od H1, ali to nije značajno.
+- **H0 je ponovo odbačena, i to snažno:** K = 0,984 ± 0,008 je više od 11σ iznad 0,891. Kontrakcija na ogromnim visinama postoji, ako uopšte postoji, samo kao mali ostatak: 1 − K = 0,016 ± 0,008, oko 2σ od nule.
+- Do t = 6·10⁵ (L ≤ 11,3) zakon 1/L se odlično slaže. Na L ≈ 25–47 podaci ne mogu da razluče 1/L od 1/L². **Da li je 1/L pravi asimptotski zakon ili samo dobar opis na umerenim visinama, ostaje otvoreno.** Za odluku bi trebalo mnogo više nula na velikim visinama, za šta Odlizkove tabele od 10⁴ nula nisu dovoljne.
+
+### 4. Dirihle χ₄ do t = 10000 (11. decembar 2026)
+
+`dirichlet_delovi.py --t-max 10000 --radnika 16` na Srećkovom računaru (preko noći): **12349 nula, sve potvrđene brojanjem preko argumenta.**
+
+**Predviđanja zapisana pre merenja** (u razgovoru, 11. dec), izvedena iz dve stare tačke za χ₄ (K = 0,650 i 0,720 za t ≤ 1000), sa L = ln(4t/2π):
+- H1χ (1 − K ~ 1/L): K ≈ 0,78 oko t = 5000 i 0,80 oko t = 9000;
+- H2χ (1 − K ~ 1/L²): K ≈ 0,83 oko t = 5000 i 0,86 oko t = 9000.
+
+| t | n | L | **K** | ±3σ GUE | H1χ | H2χ |
+|---|---|---|---|---|---|---|
+| 10–500 | 378 | 5,20 | 0,648 | 0,221 | 0,665 | 0,600 |
+| 500–1000 | 489 | 6,18 | 0,716 | 0,194 | 0,718 | 0,717 |
+| 1000–2000 | 1089 | 6,87 | 0,746 | 0,130 | 0,746 | 0,771 |
+| 2000–3500 | 1780 | 7,47 | 0,788 | 0,102 | 0,767 | 0,806 |
+| 3500–5000 | 1886 | 7,91 | 0,804 | 0,099 | 0,780 | 0,827 |
+| 5000–7000 | 2623 | 8,25 | 0,807 | 0,084 | 0,789 | 0,841 |
+| 7000–10000 | 4102 | 8,60 | **0,824** | 0,067 | 0,797 | 0,854 |
+
+Ukupno K = 0,796, daleko van GUE šuma (±0,012 za 12347 razmaka).
+
+χ² samo na nezavisnim delovima (t > 1000, 5 delova): **H1χ 2,8, H2χ 4,3**, obe u skladu sa podacima. Slobodan fit: 1 − K = 3,80 · L^(−1,43).
+
+**Zaključak:**
+- **Kontrakcija postoji i kod L(s, χ₄), i slabi sa visinom** (0,65 → 0,82), kao kod zete.
+- **Između 1/L i 1/L² ovde nema odluke.** Podaci su između (eksponent 1,43), a šum je prevelik za 12000 nula.
+- **Zapažanje, ne zaključak:** pri istoj gustini nula (L ≈ 8,6) zeta ima K ≈ 0,895, a χ₄ K ≈ 0,824. χ₄ je, dakle, stegnutija za oko 0,07, što je otprilike 3σ za taj deo. Ako je razlika stvarna, kontrakcija zavisi od funkcije (preko karaktera, odnosno aritmetike), a ne samo od gustine nula. To je u skladu sa teorijom da korekcije potiču od prostih brojeva, ali ovde nije posebno testirano.
+
+Provera na Srećkovom računaru (`kontrakcija.py --ulaz dirichlet_delovi.npz --t-min 10`, 6 delova sa jednakim brojem nula): ukupno **K = 0,7957** (GUE šum 99 %: 0,974–1,032), po delovima 0,725 → 0,783 → 0,808 → 0,808 → 0,821 → 0,829, sve van šuma. **Trend rasta K sa visinom je statistički značajan: jednostrani p = 0,005**, Spirmanov ρ = 0,94. Za χ₄ je, dakle, potvrđeno da kontrakcija slabi sa visinom. Tačan zakon (1/L ili 1/L²) ostaje neodlučen.
+
+### 5. Prozor od 100291 nula oko t = 10⁸: 1/L naspram 1/L² (11. decembar 2026)
+
+Odlizkove tabele od 10⁴ nula nisu mogle da razluče H1 od H2 (odeljak 3). Zato je izračunat jedan veliki prozor na visini gde se predviđanja jasno razilaze.
+
+**Predviđanja zapisana u razgovoru 11. dec, pre pokretanja skena** (iste konstante kao ranije, iz merenja do t = 25000), za t = 10⁸ i L = ln(t/2π) = 16,58:
+- H1 (1 − K ~ 1/L): **K = 0,946**
+- H2 (1 − K ~ 1/L²): **K = 0,973**
+- očekivani šum oko ±0,004, pa razdvajanje od oko 6σ
+
+**Račun** (Claude, u oblaku, 2 jezgra, 6 min): `scan_delovi.py --t-min 100000000 --t-max 100038000 --korak 0.0035`.
+- Tačnost brze Riman–Zigelove formule na toj visini, u poređenju sa `mpmath.siegelz` u 7 tačaka: razlika ≤ 3,4·10⁻⁷.
+- **100291 prolazak kroz nulu = 100291 nula po brojanju preko argumenta. PROVERA PROSLA.**
+
+**Rezultat** (`python visoki_prozor.py --ulaz scan_1e8.npz`):
+
+| | K | odstupanje |
+|---|---|---|
+| **izmereno** | **0,9535** | ±0,0043 (GUE šum), ±0,0016 (rasipanje po 10 podblokova) |
+| H1 (1/L) | 0,9460 | +1,7σ |
+| H2 (1/L²) | 0,9733 | **−4,6σ** |
+| H0 (bez trenda, 0,891) | | +14,4σ |
+| GUE (K = 1) | | −10,8σ |
+
+K po podblokovima od po ~10000 nula: 0,957 0,944 0,961 0,955 0,957 0,952 0,957 0,951 0,948 0,953.
+
+**Reprodukcija:** Srećko je isti račun pokrenuo na svom računaru (16 radnika, 3,4 min) i dobio `scan_1e8_srecko.npz`: 100291 nula, PROVERA PROSLA, i **sve vrednosti iznad identične**. Isti kod, pa ovo potvrđuje ponovljivost, a ne metod.
+
+**Krutost spektra golim okom:** u 38 delova širine po ~1000 broj nula je uvek između 2638 i 2641. Kod nasumičnih (Poasonovih) tačaka rasipanje bi bilo oko ±51.
+
+**Zaključak:**
+- **H2 (1/L²) je odbačena:** 4,6σ uz konzervativni GUE šum.
+- **H1 (1/L) se slaže na 1,7σ, ali ne savršeno.** K je malo iznad H1, pa kontrakcija slabi malo brže od čistog 1/L. Eksponent iz ove tačke je p = 1,21, u skladu sa ranijim fitom p = 1,16 ± 0,14 (do t = 6·10⁵). Ovo je druga, nezavisna tačka sa istim nagibom.
+- **Kontrakcija i na 10⁸ postoji** (10,8σ ispod GUE) i **slabi** (14σ iznad H0).
+- **Ograda o šumu:** rasipanje po podblokovima (±0,0016) manje je od GUE šuma (±0,0043). Nule zete su, dakle, u ovoj statistici pravilnije od GUE niza iste dužine. Uz manji šum H1 bi odstupala oko 4,7σ, tj. ni čisti 1/L ne bi prolazio, a podaci bi bili između (p ≈ 1,2). Koji šum je pravi, nije ovde rešeno, pa je u tabeli naveden konzervativniji.
+- **Nije provereno:** poređenje sa teorijom Bogomolnog, Bohigasa, Leboefa i Monastre (2006) o efektivnoj veličini matrice za nule zete. To je sledeći korak pre bilo kakve tvrdnje o „zakonu“.
+
+### 6. Poređenje sa teorijom: Bogomolny, Bohigas, Leboeuf, Monastra (2006) (`bblm.py`)
+
+**Teorija** (J. Phys. A 39 (2006) 10743; konstante iz arXiv:2507.10193): nule na visini t se ponašaju kao CUE matrice efektivne veličine N_eff = ln(t/2π)/√(12Λ), Λ = 1,573151. Jezgro korelacija ima korekcije reda 1/N_eff² (iste kao kod CUE) i 1/N_eff³ (sa konstantom Q = 2,315846 iz suma po prostim brojevima). Iz jezgra se Fredholmovom determinantom (Bornemannov metod) dobija varijansa razmaka, pa i K. **Nema slobodnih parametara.**
+
+**Provera računa:** za N → ∞ daje Var = 0,179994 (tačna GUE: 0,17999). Razvijeno jezgro se sa tačnim CUE_N slaže na 4 decimale od N = 4 naviše.
+
+| deo | L | N_eff | **K izmereno** | ±sd | BBLM (do 1/N³) | H1 (1/L) | (K−BBLM)/sd |
+|---|---|---|---|---|---|---|---|
+| t 2·10⁴–5·10⁴ | 8,64 | 1,99 | 0,8949 | 0,0067 | 0,836 | 0,896 | (teorija ne važi) |
+| t 4·10⁵–6·10⁵ | 11,29 | 2,60 | 0,9241 | 0,0023 | 0,894 | 0,921 | (teorija ne važi) |
+| **t = 10⁸** | 16,58 | 3,82 | **0,9535** | 0,0043 | **0,944** | 0,946 | **+2,2** |
+| Odlyzko zeros3 | 24,48 | 5,63 | 0,9816 | 0,0136 | 0,972 | 0,963 | +0,7 |
+| Odlyzko zeros4 | 44,58 | 10,26 | 0,9974 | 0,0136 | 0,991 | 0,980 | +0,5 |
+| Odlyzko zeros5 | 46,83 | 10,78 | 0,9771 | 0,0136 | 0,992 | 0,981 | −1,1 |
+
+(Pun ispis sa svim delovima daje `python bblm.py`.)
+
+**Zaključak:**
+- **Za t ispod ~10⁶ (N_eff < 3) teorija nije primenljiva.** Razvoj po 1/N_eff tamo ne konvergira, a predviđanja skaču (npr. 11,4 i 0,42 za najniži deo). Ovo je ograničenje teorije, ne njeno obaranje. **Tu je naš empirijski zakon 1/L jedini dobar opis**, i odlično se slaže.
+- **Na t = 10⁸ teorija daje 0,944, gotovo isto kao naš H1 (0,946).** Izmereno 0,9535 je 2,2σ iznad, uz konzervativni GUE šum. Razlika članova 1/N² i 1/N³ tu je 0,019, pa je sledeći član (1/N⁴) verovatno reda 0,005, isto koliko i odstupanje. **Napetost se zato ne može tvrditi.**
+- **Na Odlizkovim tabelama (N_eff 5,6–10,8) teorija se slaže** (≤1,1σ).
+- **Ispravka ranijeg tumačenja:** teorija kaže da je *asimptotski* zakon 1/L² (vodeći član 1/N_eff²), uz dodatni član 1/L³. Naša H2 sa konstantom iz niskih visina (0,109·(8,21/L)²) je odbačena, ali **to ne obara teorijski 1/L² zakon**, jer on ima drugu konstantu i važi tek visoko. „Eksponent oko 1,2“ je efektivni nagib na umerenim visinama, gde se mešaju članovi različitih redova, a ne asimptotski zakon.
+- **Šta ostaje kao nalaz:** (1) kontrakcija K < 1 postoji i slabi, na svim visinama; (2) jednostavan empirijski opis 1 − K ≈ 0,9/L dobro radi od t = 10³ do 10⁸, gde teorija još ne važi; (3) na t = 10⁸ podaci i teorija se slažu u granicama nepoznatog člana višeg reda.
+- **Otvoreno:** koji šum je pravi (GUE ±0,0043 ili podblokovi ±0,0016). Uz manji šum odstupanje od teorije na 10⁸ bi bilo ~6σ, ali i tada u granicama neizračunatog člana 1/N⁴.
+

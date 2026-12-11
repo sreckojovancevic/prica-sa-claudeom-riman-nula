@@ -10,6 +10,8 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 >
 > **Šta to menja ovde:** tvrdnje u ovom repozitorijumu da je hipoteza „otvorena“ ili „nije dokazana“ pisane su 21. novembra i treba ih čitati uz ovo ažuriranje. Ako je dokaz tačan, onda je **Λ = 0** (Rogers–Tao: Λ ≥ 0; RH: Λ ≤ 0) i važi GRH, pa su na liniji i sve nule Dirihleovih L-funkcija (vidi `razmisljanje.md`). **Eksperimenti ostaju važeći**, jer se bave statistikom nula (Lemerovi parovi, GUE, kontrakcija K), a ne pitanjem da li hipoteza važi. Pitanje *zašto* su nule na konačnim visinama pravilnije od GUE ostaje otvoreno i posle dokaza.
 
+> **Ažuriranje, 10–11. decembar 2026.** Test P2 je urađen na 999508 nula (t do 6·10⁵), na Odlizkovim tabelama i na prozoru od 100291 nule oko t = 10⁸. Rezultat je poređen sa teorijom Bogomolnog, Bohigasa, Leboefa i Monastre (2006). Ukratko: **kontrakcija postoji na svim visinama i slabi**, „bez slabljenja“ (H0) je odbačeno sa više od 11σ, a do t = 10⁸ je dobro opisuje 1 − K ≈ 0,9/L. Teorija kaže da je asimptotski zakon 1/L², ali važi tek visoko (t ≳ 10⁸). Sve je u `kapric/milion/README.md`, sa kodom za reprodukciju.
+
 ---
 
 ## Autori
@@ -232,6 +234,38 @@ Grafik `grafici/scan_gue_tacno.png` pokazuje histogram razmaka i razlike kumulat
 
 Grafik: `grafici/scan25k_kontrakcija.png`.
 
+**Unapred zapisano predviđanje za P2 (23. novembar 2026, pre rezultata uzorka od oko 10⁶ nula).**
+
+Iz merenja do t = 25000: 1 − K je palo sa 0,145 (deo oko t ≈ 3400) na 0,109 (deo oko t ≈ 23000). Odnos 0,75 poklapa se sa odnosom 1/ln(t/2π) (0,77), a ne sa 1/ln²(t/2π) (0,59). Hipoteze, sa L = ln(t/2π):
+
+| hipoteza | formula | predviđen K na t ≈ 6·10⁵ (oko 10⁶ nula) |
+|---|---|---|
+| **H0** kontrakcija ne slabi | K ≈ 0,89 | ≈ 0,89 |
+| **H1** slabi kao 1/L | 1 − K = 0,109 · (8,21 / L) | ≈ 0,92 |
+| **H2** slabi kao 1/L² | 1 − K = 0,109 · (8,21 / L)² | ≈ 0,94 |
+
+- Očekivani šum za K na tom uzorku je reda ±0,01, pa podaci mogu da razlikuju hipoteze.
+- Ako K završi blizu 1, padaju sve tri.
+- **Ograde:** H1 i H2 su izvedene iz samo dve tačke, pa je ovo predviđanje, a ne zaključak. Vrednosti važe za gornju granicu t ≈ 6·10⁵. Za drugu granicu se računaju istom formulom.
+- **Kontrola pre analize:** broj prolazaka kroz 0 mora da se poklopi sa N(T). Na tim visinama preskočen tesan par na mreži lako prođe neprimećeno.
+
+*Napomena o datumu:* predviđanje je zapisano 23. novembra (fajl `P2_predvidjanje.md`), ali je na GitHub stiglo tek 11. decembra, zajedno sa rezultatima. Datum zapisa potvrđuje razgovor, a ne istorija repozitorijuma.
+
+**Rezultat P2 (10–11. dec 2026; detalji, kod i grafici u `kapric/milion/README.md`):**
+
+| uzorak | L | K izmereno | H0 | H1 (1/L) | H2 (1/L²) |
+|---|---|---|---|---|---|
+| 999508 nula, deo t 4·10⁵–6·10⁵ | 11,3 | **0,924** | 0,891 | 0,921 | 0,943 |
+| ceo milion, 9 delova po visini | 7–11 | 0,839 → 0,924 | χ² = 416 | **χ² = 4,1** | χ² = 147 |
+| 100291 nula oko t = 10⁸ | 16,6 | **0,9535 ± 0,0043** | +14σ | +1,7σ | −4,6σ |
+| Odlizko, 10⁴ nula oko 10¹², 10²¹, 10²² | 24–47 | 0,982, 0,997, 0,977 | odbačeno (>11σ) | slaže se | slaže se |
+
+- **P2: POTVRĐENO.** Kontrakcija slabi sa visinom. H0 je odbačena na svakom uzorku.
+- **Broj nula proveren tačno** (brojanje preko argumenta) na svakom uzorku: 999508 i 100291, bez preskočenog para. Položaji se slažu sa Odlizkovom tabelom (medijana razlike 5·10⁻⁶).
+- **Ponovljeno na Srećkovom računaru**, sa identičnim rezultatom na svim ciframa.
+- **H2 sa konstantom iz niskih visina je odbačena, ali to ne obara teorijski 1/L².** Teorija BBLM (N_eff = ln(t/2π)/√(12Λ)) predviđa vodeći član 1/L², uz član 1/L³. Ispod t ≈ 10⁶ ne važi (N_eff < 3), na t = 10⁸ daje K = 0,944 (izmereno 0,9535, +2,2σ, u granicama neizračunatog člana višeg reda), a na Odlizkovim tabelama se slaže. Izmereni nagib oko 1,2 je efektivni nagib na umerenim visinama. Po teoriji raste ka 2.
+- **Dirihle χ₄ do t = 10⁴ (12349 nula):** i tu kontrakcija postoji i slabi (0,65 → 0,82, p = 0,005). Između 1/L i 1/L² tu nema odluke.
+
 **Šta ovo znači za termin:** „kontrakcija“ je potvrđena kao **merljiv, stvaran efekat** (raspodela razmaka nula je uža od GUE). Slabljenje sa visinom je za sada samo naznaka. Izvor kontrakcije ovim merenjem nije određen.
 
 **Tvrdnja „plava linija je unutar sivog omotača, pa je razlika samo šum“** (Qwen, o prvoj verziji grafika na kome je bila prikazana samo *jedna* GUE realizacija): proverena pravim omotačem iz 400 realizacija i **ne stoji** (tačka 3). Qwen-ov naknadni zaključak, da je reč o realnom signalu, verovatno korekcijama konačne veličine koje asimptotski nestaju, u skladu je sa podacima. Deo „asimptotski nestaju“ ovde nije pokazan.
@@ -281,6 +315,10 @@ Zapisano radi proverljivosti, sa obe strane.
 - U razgovoru je Claude rekao da Lemerovom paru treba „oko 2000 puta manje glačanja“ nego običnom paru. Provera konvergencije (eksperiment 5) pokazala je da je vrednost za običan par nepouzdana, pa ta tvrdnja **ne stoji**.
 - Zaključak „tesni prolasci nemaju trend po visini“ (eksperiment 3, do t = 7100) oboren je na većem uzorku.
 - Pri uvođenju argumenata (argparse) Qwen-ov predlog je predviđao da `scan.py` piše `scan_t{t_max}.npz`, dok `pattern.py` i `gue.py` podrazumevano čitaju `scan.npz`. Pokretanje bez argumenata bi zato puklo. Ispravljeno pre objave: sve skripte podrazumevano koriste `scan.npz`.
+- **(11. dec.)** Posle merenja na t = 10⁸ Claude je prvo napisao da je „1/L² oboren“. Oborena je samo H2, tj. 1/L² sa konstantom iz niskih visina. Poređenje sa teorijom BBLM pokazalo je da je asimptotski zakon upravo 1/L², sa drugom konstantom. Ispravljeno istog dana (`kapric/milion/README.md`, odeljak 6).
+- **(11. dec.)** `visoki_prozor.py` je, kao ranije `gue_omotac.py`, preko deljenog koda pregazio sopstvene argumente. Primećeno na prvom pokretanju (pao je, nije dao pogrešan rezultat) i ispravljeno pre objave.
+
+**Greške u spoljnim predlozima (dec. 2026):** Qwen-ov `dirichlet_scan.py` (pokrenut za „milion nula“, prekinut nestankom struje posle dve nedelje) ništa nije upisivao do kraja, koristio je pogrešan fazni faktor (Γ(¼ + it/2) umesto Γ(¾ + it/2)), udvostručavao je nule pri `flatten()`, a bio bi i prespor (reda veličine godina). Ispravke su u `kapric/milion/dirichlet_delovi.py` i opisane u `kapric/milion/README.md`.
 
 **Srećkove pretpostavke koje nisu prošle** navedene su u tabeli u odeljku 2.
 
@@ -289,10 +327,11 @@ Zapisano radi proverljivosti, sa obe strane.
 - ~~Ponoviti eksperiment 4 sa tačnom GUE raspodelom~~: urađeno (4b). Odstupanje **nije nestalo**.
 - ~~Proširiti eksperiment 2 na veće visine~~: urađeno do t = 25000.
 - ~~Eksperiment 5 sa većim prozorom~~: urađeno, model **ne konvergira** za obične parove. Potrebna je druga metoda (npr. jednačine kretanja nula ili tačan H_t).
-- Uporediti odstupanje iz 4b sa formulom za korekcije konačne visine (Bogomolni, Bohigas, Leboef, Monastra 2006): da li opada onoliko koliko teorija predviđa.
-- P2 (slabljenje kontrakcije sa visinom) proveriti na većim visinama, gde bi trend morao postati statistički jasan ako postoji.
+- ~~Uporediti odstupanje sa teorijom Bogomolnog, Bohigasa, Leboefa i Monastre (2006)~~: urađeno (`kapric/milion/bblm.py`). Slaže se gde teorija važi (t ≳ 10⁸). Otvoreno: na t = 10⁸ izmereno je 2,2σ iznad teorije, što je u granicama člana 1/N⁴, koji nije izračunat.
+- ~~P2 proveriti na većim visinama~~: urađeno, **potvrđeno** (do 10⁶ nula, t = 10⁸ i Odlizkove tabele do 10²²).
+- Koji šum je pravi za K: GUE (±0,0043 na 10⁵ razmaka) ili rasipanje po podblokovima (±0,0016)? Nule su u tome pravilnije od GUE niza (krutost). Od toga zavisi da li je odstupanje od teorije na 10⁸ značajno.
 - Izmeriti varijansu broja nula Σ²(L) i Δ₃ (spektralnu krutost) i uporediti sa GUE i Berijevom saturacijom (1988). To je test koji bi „oscilatorne kontrakcije“ vezao za standardnu veličinu.
-- Ići na veće visine (10⁵ i više) radi trenda odstupanja. Zahteva bržu implementaciju Z(t) (npr. Odlizko–Šenhage).
+- ~~Ići na veće visine~~: urađeno, prozor od 100291 nule oko t = 10⁸ (vektorizovana Riman–Zigelova formula, 6 min na 2 jezgra). Za t ≫ 10¹⁰ i dalje treba Odlizko–Šenhage ili gotove tabele.
 - Postulat „0 je referentna tačka i početak“ formulisati tako da daje **proverljivo predviđanje** koje ne sledi iz postojeće teorije. Bez toga ostaje dobar jezik za opis, ali ne i nova teorija.
 
 ---
@@ -320,6 +359,8 @@ python3 kontrakcija.py --ulaz scan25k.npz                                 (~9 mi
 # provera konvergencije toplotnog toka
 python3 heatflow.py --parovi 6700,6709 --polusirina 4.0 --stepen 60 --izlaz heat_4.pkl
 ```
+
+Računi iz decembra (milion nula, otporni na prekid; t = 10⁸; poređenje sa teorijom) pokreću se iz `kapric/milion/`. Komande su u tamošnjem README-u.
 
 Bez argumenata svaka skripta ponavlja rezultate iz ovog README-a. Sve imaju `--help`. Najvažniji argumenti:
 
