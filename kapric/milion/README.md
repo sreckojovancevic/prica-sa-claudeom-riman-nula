@@ -16,6 +16,7 @@ Račun „za milion nula“ pokrenut je Qwen-ovom skriptom `../dirichlet_scan.py
 | fajl | šta radi |
 |---|---|
 | `scan_delovi.py` | sken Z(t) Rimanove zete **po delovima**: svaki deo se odmah upisuje na disk (atomski), ponovno pokretanje nastavlja od prvog nedostajućeg dela, delovi se računaju paralelno, a na kraju se nule **tačno prebroje** preko argumenta |
+| (opcija `--brzo` u `scan_delovi.py`) | brže računanje Z na ravnomernoj mreži, 30–60× za t ≥ 10⁸, ista tačnost |
 | `dirichlet_delovi.py` | isto za L(s, χ₄), uz ispravke Qwen-ove skripte (vidi ispod) |
 | `p2_analiza.py` | test P2 na izlazu `scan_delovi.py` |
 | `bblm.py` | poređenje izmerenog K sa teorijom Bogomolny–Bohigas–Leboeuf–Monastra (bez slobodnih parametara) |
@@ -283,4 +284,41 @@ K po podblokovima od po ~10000 nula: 0,957 0,944 0,961 0,955 0,957 0,952 0,957 0
 **Ponovo: K na 10⁸ naspram teorije.** Uz realan šum, izmereno K = 0,9535 je oko 0,0095, odnosno **~5,5σ, iznad teorije BBLM** (0,944). Proverio sam da to ne dolazi od skraćivanja CUE dela: sa tačnim CUE jezgrom svih redova (uz član sa Q) teorija daje 0,9436, praktično isto. Ostaje član reda 1/N_eff⁴ specifičan za zetu, koji nije poznat. Gruba procena njegove veličine je ≈ 0,019/3,8 ≈ 0,005 (član 1/N³ podeljen sa N_eff), dakle istog reda kao odstupanje, ali manji.
 
 **Zaključak:** na t = 10⁸ (N_eff = 3,8) teorija skraćena na 1/N_eff³ **ne opisuje K u potpunosti**. Razlika je statistički jasna, ali je istog reda kao sledeći, neizračunati član teorije. Nova pojava se iz ovoga **ne može tvrditi**. Ovo je, međutim, sada najoštrije otvoreno pitanje u celom radu: proverljivo je drugim prozorom na 10⁹–10¹⁰ (N_eff 4,3–4,8), gde bi se odstupanje, ako potiče od člana 1/N⁴, moralo smanjiti otprilike kao 1/N_eff⁴.
+
+### 8. Prozori na 10⁹ i 10¹⁰: da li razlika od teorije nestaje? (11. decembar 2026)
+
+**Brže računanje (`--brzo`).** Na ravnomernoj mreži glavna suma Riman–Zigelove formule računa se po blokovima od 64 tačke kao proizvod vektora i matrice R[n, j] = e^(−i·j·korak·ln n), bez kosinusa po tački. Na svakih 16384 tačke vektor se ponovo računa tačno, pa se greška ne gomila. **Provera:**
+- prema `mpmath.siegelz`, ista tačnost kao stara metoda (≤ 10⁻⁵ na 10⁹, ≤ 5·10⁻⁵ na 10¹⁰);
+- ponovljen prozor na 10⁸ daje istih 100291 nula, položaje do 1,3·10⁻⁵ i K = 0,9535 na svim ciframa;
+- brzina: 4 µs po tački na 10⁸ (bilo je 59–129), 11 na 10⁹ (540) i 38 na 10¹⁰ (1786).
+
+**Predviđanja zapisana u razgovoru 11. dec, pre računa.** Polazna razlika od teorije na 10⁸ je Δ = 0,0095:
+- **A** (razlika je neizračunat član 1/N_eff⁴, teorija važi): Δ opada kao 1/N_eff⁴, pa K = 0,9608 na 10⁹ i 0,9669 na 10¹⁰.
+- **B** (razlika opada sporo, kao 1/L, što teorija u ovom obliku ne opisuje): K = 0,9635 i 0,9708.
+- Ako je izmereno blizu H1 ili ispod BBLM, obe slike su pogrešne.
+
+**Račun** (Claude, 2 jezgra, `--brzo`, korak ≈ 0,009 srednjeg razmaka kao na 10⁸):
+
+| prozor | nula (tačno prebrojano) | L | N_eff | **K izmereno** | ±sd (iz samih nula) | BBLM | A | B | H1 |
+|---|---|---|---|---|---|---|---|---|---|
+| t 10⁸ + [0, 38000] | 100291 ✓ | 16,58 | 3,82 | **0,9535** | 0,0017 | 0,9440 | (polazna tačka) | | 0,9460 |
+| t 10⁹ + [0, 100000] | 300572 ✓ | 18,89 | 4,35 | **0,9628** | 0,0016 | 0,9552 | 0,9608 | 0,9635 | 0,9526 |
+| t 10¹⁰ + [0, 89000] | 300123 ✓ | 21,19 | 4,88 | **0,9699** | 0,0017 | 0,9634 | 0,9669 | 0,9708 | 0,9578 |
+
+Razlika od teorije: Δ = 0,0095 → 0,0076 → 0,0065 (svaka oko 4–6σ). Ako je Δ ~ N_eff^(−p), fit daje **p = 1,6 ± 1,3**.
+
+**Zaključak:**
+- **H1 (1 − K ≈ 0,9/L) je oboren** na 10⁹ (+4,1σ) i 10¹⁰ (+4,9σ, GUE šum). Kontrakcija iznad 10⁸ slabi brže od 1/L. Empirijski zakon iz odeljaka 2–3 važi samo do oko t ~ 10⁸, kako je teorija i nagoveštavala.
+- **Teorija BBLM skraćena na 1/N_eff³ potcenjuje K na sve tri visine** (Δ ≈ 0,007–0,010, 4–6σ). Razlika se smanjuje sa visinom.
+- **B se slaže bolje od A** (χ² = 0,5 naspram 4,5 za dve nove tačke). Razlika se, dakle, smanjuje sporije nego što bi bilo da je u pitanju samo član 1/N⁴. **A ipak nije odbačeno** (p ≈ 0,1), a nagib p = 1,6 ± 1,3 obuhvata i 3, pa jedva i 4.
+- **Šta se ne tvrdi:** da teorija „ne važi“. N_eff = 3,8–4,9 je malo, pa zbir viših članova sa velikim koeficijentima može na ovom opsegu izgledati kao spor pad. Literatura (Bornemann, Forrester, Mays 2017) nalazi dobro slaganje na N_eff ≈ 11 (nule oko 10²³).
+- **Šta se tvrdi:** na t = 10⁸–10¹⁰ izmereno K je sistematski iznad teorije skraćene na 1/N³ za 0,007–0,010, a razlika se smanjuje sa visinom. Prvi korak ka razrešenju je izračunati sledeći član BBLM razvoja ili otići na N_eff ≥ 6 (t ≥ 10¹³) sa velikim uzorkom.
+
+**Za ponavljanje** (kod tebe sa 16 radnika oko 5 i 15 minuta):
+```bash
+python scan_delovi.py --t-min 1e9 --t-max 1000100000 --korak 0.003 --brzo --folder delovi_1e9 --izlaz scan_1e9.npz --radnika 16
+python visoki_prozor.py --ulaz scan_1e9.npz
+python scan_delovi.py --t-min 1e10 --t-max 10000089000 --korak 0.0027 --brzo --folder delovi_1e10 --izlaz scan_1e10.npz --radnika 16
+python visoki_prozor.py --ulaz scan_1e10.npz
+```
 

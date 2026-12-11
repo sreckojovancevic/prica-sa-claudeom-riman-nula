@@ -10,7 +10,7 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 >
 > **Šta to menja ovde:** tvrdnje u ovom repozitorijumu da je hipoteza „otvorena“ ili „nije dokazana“ pisane su 21. novembra i treba ih čitati uz ovo ažuriranje. Ako je dokaz tačan, onda je **Λ = 0** (Rogers–Tao: Λ ≥ 0; RH: Λ ≤ 0) i važi GRH, pa su na liniji i sve nule Dirihleovih L-funkcija (vidi `razmisljanje.md`). **Eksperimenti ostaju važeći**, jer se bave statistikom nula (Lemerovi parovi, GUE, kontrakcija K), a ne pitanjem da li hipoteza važi. Pitanje *zašto* su nule na konačnim visinama pravilnije od GUE ostaje otvoreno i posle dokaza.
 
-> **Ažuriranje, 10–11. decembar 2026.** Test P2 je urađen na 999508 nula (t do 6·10⁵), na Odlizkovim tabelama i na prozoru od 100291 nule oko t = 10⁸. Rezultat je poređen sa teorijom Bogomolnog, Bohigasa, Leboefa i Monastre (2006). Ukratko: **kontrakcija postoji na svim visinama i slabi**, „bez slabljenja“ (H0) je odbačeno sa više od 11σ, a do t = 10⁸ je dobro opisuje 1 − K ≈ 0,9/L. Teorija kaže da je asimptotski zakon 1/L², ali važi tek visoko (t ≳ 10⁸). Sve je u `kapric/milion/README.md`, sa kodom za reprodukciju.
+> **Ažuriranje, 10–11. decembar 2026.** Test P2 je urađen na 999508 nula (t do 6·10⁵), na Odlizkovim tabelama i na prozoru od 100291 nule oko t = 10⁸. Rezultat je poređen sa teorijom Bogomolnog, Bohigasa, Leboefa i Monastre (2006). Ukratko: **kontrakcija postoji na svim visinama i slabi**, „bez slabljenja“ (H0) je odbačeno sa više od 11σ, a do t ≈ 10⁸ je dobro opisuje 1 − K ≈ 0,9/L, koji je na 10⁹ i 10¹⁰ oboren (kontrakcija dalje slabi brže). Teorija kaže da je asimptotski zakon 1/L²; skraćena na 1/N³, ona na 10⁸–10¹⁰ potcenjuje K za 0,007–0,010. Sve je u `kapric/milion/README.md`, sa kodom za reprodukciju.
 
 ---
 
@@ -258,6 +258,8 @@ Iz merenja do t = 25000: 1 − K je palo sa 0,145 (deo oko t ≈ 3400) na 0,109 
 | 999508 nula, deo t 4·10⁵–6·10⁵ | 11,3 | **0,924** | 0,891 | 0,921 | 0,943 |
 | ceo milion, 9 delova po visini | 7–11 | 0,839 → 0,924 | χ² = 416 | **χ² = 4,1** | χ² = 147 |
 | 100291 nula oko t = 10⁸ | 16,6 | **0,9535 ± 0,0043** | +14σ | +1,7σ | −4,6σ |
+| 300572 nula oko t = 10⁹ | 18,9 | **0,9628 ± 0,0016** | | **+4,1σ** (oboren) | |
+| 300123 nula oko t = 10¹⁰ | 21,2 | **0,9699 ± 0,0017** | | **+4,9σ** (oboren) | |
 | Odlizko, 10⁴ nula oko 10¹², 10²¹, 10²² | 24–47 | 0,982, 0,997, 0,977 | odbačeno (>11σ) | slaže se | slaže se |
 
 - **P2: POTVRĐENO.** Kontrakcija slabi sa visinom. H0 je odbačena na svakom uzorku.
@@ -330,6 +332,7 @@ Zapisano radi proverljivosti, sa obe strane.
 - ~~Uporediti odstupanje sa teorijom Bogomolnog, Bohigasa, Leboefa i Monastre (2006)~~: urađeno (`kapric/milion/bblm.py`). Slaže se gde teorija važi (t ≳ 10⁸). Otvoreno: na t = 10⁸ izmereno je 2,2σ iznad teorije, što je u granicama člana 1/N⁴, koji nije izračunat.
 - ~~P2 proveriti na većim visinama~~: urađeno, **potvrđeno** (do 10⁶ nula, t = 10⁸ i Odlizkove tabele do 10²²).
 - ~~Koji šum je pravi za K~~: izmeren iz samih nula (`kapric/milion/README.md`, odeljak 7). Nule su krutije od GUE, pa je realan šum oko 0,4 GUE šuma. Uz njega je K na t = 10⁸ oko 5,5σ iznad teorije BBLM skraćene na 1/N³, a to je istog reda kao neizračunati sledeći član. **Otvoreno:** prozor na 10⁹–10¹⁰ bi pokazao da li se odstupanje smanjuje kao 1/N_eff⁴.
+- **Najoštrije otvoreno pitanje (11. dec):** na t = 10⁸, 10⁹ i 10¹⁰ izmereno K je iznad teorije BBLM skraćene na 1/N³ za 0,0095, 0,0076 i 0,0065 (4–6σ). Razlika se smanjuje sporije od 1/N⁴, ali to ne obara teoriju (vidi odeljak 8 u `kapric/milion/README.md`). Potreban je sledeći član teorije ili N_eff ≥ 6 (t ≥ 10¹³).
 - ~~Izmeriti varijansu broja nula Σ²~~: urađeno (odeljak 7 u `kapric/milion/README.md`). Saturacija potvrđena (S2). Moje predviđanje S1 (poklapanje sa GUE na kratkim intervalima) **nije prošlo**, a S3 je prošlo delimično. Otvoreno: kvantitativno poređenje talasanja na velikim ℓ sa Berijevom formulom (mali prosti brojevi).
 - ~~Ići na veće visine~~: urađeno, prozor od 100291 nule oko t = 10⁸ (vektorizovana Riman–Zigelova formula, 6 min na 2 jezgra). Za t ≫ 10¹⁰ i dalje treba Odlizko–Šenhage ili gotove tabele.
 - Postulat „0 je referentna tačka i početak“ formulisati tako da daje **proverljivo predviđanje** koje ne sledi iz postojeće teorije. Bez toga ostaje dobar jezik za opis, ali ne i nova teorija.
