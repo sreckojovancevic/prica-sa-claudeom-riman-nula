@@ -23,6 +23,7 @@ Račun „za milion nula“ pokrenut je Qwen-ovom skriptom `../dirichlet_scan.py
 | `kontrakcija.py`, `gue_tacno.py` | kopije iz `kod/`, dopunjene da čitaju novi format (ključ `z`) i, za Dirihlea, gustinu sa konduktorom q = 4 |
 | `odlyzko_poredjenje.py` | poređenje naših nula sa Odlizkovom tabelom `zeros6` |
 | `visoke_nule.py` | K na Odlizkovim tabelama `zeros3`, `zeros4` i `zeros5` (nule oko 10¹², 10²¹, 10²²) |
+| `krutost.py` | krutost spektra Σ²(ℓ) i stvarni šum za K, izmeren iz samih nula |
 
 **Podaci nisu u repozitorijumu.** Izlazi računa (`*.npz`) se ne čuvaju na GitHub-u: ponovo se dobijaju komandama ispod (milion nula za oko 5 min na 16 jezgara). Odlizkove tabele (`zeros6` je 36 MB) preuzimaju se sa izvora: www-users.cse.umn.edu/~odlyzko/zeta_tables.
 
@@ -235,4 +236,51 @@ K po podblokovima od po ~10000 nula: 0,957 0,944 0,961 0,955 0,957 0,952 0,957 0
 - **Ispravka ranijeg tumačenja:** teorija kaže da je *asimptotski* zakon 1/L² (vodeći član 1/N_eff²), uz dodatni član 1/L³. Naša H2 sa konstantom iz niskih visina (0,109·(8,21/L)²) je odbačena, ali **to ne obara teorijski 1/L² zakon**, jer on ima drugu konstantu i važi tek visoko. „Eksponent oko 1,2“ je efektivni nagib na umerenim visinama, gde se mešaju članovi različitih redova, a ne asimptotski zakon.
 - **Šta ostaje kao nalaz:** (1) kontrakcija K < 1 postoji i slabi, na svim visinama; (2) jednostavan empirijski opis 1 − K ≈ 0,9/L dobro radi od t = 10³ do 10⁸, gde teorija još ne važi; (3) na t = 10⁸ podaci i teorija se slažu u granicama nepoznatog člana višeg reda.
 - **Otvoreno:** koji šum je pravi (GUE ±0,0043 ili podblokovi ±0,0016). Uz manji šum odstupanje od teorije na 10⁸ bi bilo ~6σ, ali i tada u granicama neizračunatog člana 1/N⁴.
+
+### 7. Krutost spektra Σ²(ℓ) i stvarni šum za K (11. decembar 2026) (`krutost.py`)
+
+Σ²(ℓ) je varijansa broja nula u intervalu dužine ℓ srednjih razmaka. Za GUE je poznata tačno (sinusno jezgro) i raste kao (1/π²)·ln ℓ bez kraja. Beri (1988) je pokazao da kod nula zete, zbog prostih brojeva, Σ² na velikim intervalima prestaje da raste (saturacija).
+
+**Predviđanja zapisana u razgovoru 11. dec, pre računa:**
+- **S1:** za ℓ ≲ 2 zeta se poklapa sa GUE u okviru šuma.
+- **S2:** za velike ℓ Σ² zete prestaje da raste i ostaje ispod GUE.
+- **S3:** saturacija počinje oko ℓ ≈ L/(2 ln 2): ≈ 8 na t ≈ 5·10⁵ i ≈ 12 na t = 10⁸, dakle kasnije na većoj visini.
+- **Šum:** rasipanje K po blokovima iz samih nula biće manje od GUE šuma na svim veličinama bloka, u približno istom odnosu (≈ 0,4).
+
+**Provera metoda:** 400000 simuliranih GUE tačaka daju Σ² u skladu sa tačnom formulom na svim ℓ (sva odstupanja ≤ 1,9σ).
+
+**Rezultat** (grafik `krutost.png`):
+
+| ℓ | GUE tačno | zeta t 4·10⁵–6·10⁵ (L = 11,3) | zeta t = 10⁸ (L = 16,6) |
+|---|---|---|---|
+| 0,5 | 0,280 | 0,277 | 0,278 |
+| 1 | 0,344 | 0,328 | 0,335 |
+| 2 | 0,416 | 0,381 | 0,392 |
+| 6 | 0,528 | 0,433 | 0,462 |
+| 8 | 0,557 | 0,425 | 0,475 |
+| 16 | 0,627 | 0,371 | 0,440 |
+| 32 | 0,697 | 0,338 | 0,423 |
+| 128 | 0,838 | 0,388 | 0,473 |
+
+- **S1: NIJE PROŠLO.** Već na ℓ = 1–2 zeta je ispod GUE, daleko van šuma (−18σ do −83σ). Isti efekat kao kontrakcija K: korekcije konačne visine deluju i na kratkim intervalima. Na 10⁸ je odstupanje manje nego na 5·10⁵ (0,335 naspram 0,328 kod ℓ = 1, a GUE je 0,344), u skladu sa slabljenjem kontrakcije. Predviđanje je bilo pogrešno, jer je zanemarilo da je i K < 1 posledica istog efekta.
+- **S2: POTVRĐENO.** Σ² zete prestaje da raste i ostaje u pojasu oko 0,32–0,48, dok GUE raste do 0,84. Na velikim ℓ vrednosti talasaju (npr. 0,45 na ℓ = 24, a 0,34 na ℓ = 32 za L = 11,3). To nije šum, nego oscilacije od malih prostih brojeva (2, 3, 5…), koje Berijeva teorija i predviđa. Ovde nisu kvantitativno upoređene.
+- **S3: DELIMIČNO.** Prvi maksimum Σ² je na ℓ ≈ 5,5 (L = 11,3) i ℓ ≈ 9,5 (L = 16,6). Smer je ispravan (kasnije na većoj visini), a vrednosti su 0,67 i 0,79 od grube procene. Na manjoj visini (t 2·10⁴–5·10⁴) „prvi maksimum“ nije dobro određen, jer kriva talasa. Definicija početka saturacije u predviđanju nije bila dovoljno precizna za strogi test, a ovde nije naknadno menjana.
+
+**Šum za K** (sd od K po blokovima od n razmaka iz samih nula, uz uklonjen linearni trend, naspram GUE nizova iste dužine):
+
+| n | zeta 4·10⁵–6·10⁵ | zeta 10⁸ | GUE | odnos (4·10⁵) | odnos (10⁸) |
+|---|---|---|---|---|---|
+| 2000 | 0,0097 | 0,0174 | 0,0330 | 0,29 | 0,53 |
+| 5000 | 0,0038 | 0,0088 | 0,0221 | 0,17 | 0,40 |
+| 10000 | 0,0022 | 0,0058 | 0,0156 | 0,14 | 0,37 |
+| 20000 | 0,0016 | 0,0039 | 0,0104 | 0,15 | 0,38 |
+| 50000 | 0,0004 | 0,0028 | 0,0066 | 0,06 | 0,41 (2 bloka) |
+
+- **Rasipanje je manje od GUE šuma na svim veličinama: POTVRĐENO.** Nule su toliko krute da se i varijansa razmaka u bloku manje koleba nego kod GUE.
+- **„U istom odnosu“: na 10⁸ da (≈ 0,4), na 5·10⁵ ne.** Tamo odnos pada sa veličinom bloka (0,29 → 0,06). Kolebanja se, dakle, gase brže od 1/√n, što je u skladu sa saturacijom (S2). Na 10⁸ ima malo blokova, pa je taj red nesiguran.
+- **Posledica za odeljak 5:** realan šum za K na prozoru oko 10⁸ je oko 0,4 · 0,0043 ≈ 0,0017, a ne 0,0043.
+
+**Ponovo: K na 10⁸ naspram teorije.** Uz realan šum, izmereno K = 0,9535 je oko 0,0095, odnosno **~5,5σ, iznad teorije BBLM** (0,944). Proverio sam da to ne dolazi od skraćivanja CUE dela: sa tačnim CUE jezgrom svih redova (uz član sa Q) teorija daje 0,9436, praktično isto. Ostaje član reda 1/N_eff⁴ specifičan za zetu, koji nije poznat. Gruba procena njegove veličine je ≈ 0,019/3,8 ≈ 0,005 (član 1/N³ podeljen sa N_eff), dakle istog reda kao odstupanje, ali manji.
+
+**Zaključak:** na t = 10⁸ (N_eff = 3,8) teorija skraćena na 1/N_eff³ **ne opisuje K u potpunosti**. Razlika je statistički jasna, ali je istog reda kao sledeći, neizračunati član teorije. Nova pojava se iz ovoga **ne može tvrditi**. Ovo je, međutim, sada najoštrije otvoreno pitanje u celom radu: proverljivo je drugim prozorom na 10⁹–10¹⁰ (N_eff 4,3–4,8), gde bi se odstupanje, ako potiče od člana 1/N⁴, moralo smanjiti otprilike kao 1/N_eff⁴.
 

@@ -263,7 +263,7 @@ Iz merenja do t = 25000: 1 − K je palo sa 0,145 (deo oko t ≈ 3400) na 0,109 
 - **P2: POTVRĐENO.** Kontrakcija slabi sa visinom. H0 je odbačena na svakom uzorku.
 - **Broj nula proveren tačno** (brojanje preko argumenta) na svakom uzorku: 999508 i 100291, bez preskočenog para. Položaji se slažu sa Odlizkovom tabelom (medijana razlike 5·10⁻⁶).
 - **Ponovljeno na Srećkovom računaru**, sa identičnim rezultatom na svim ciframa.
-- **H2 sa konstantom iz niskih visina je odbačena, ali to ne obara teorijski 1/L².** Teorija BBLM (N_eff = ln(t/2π)/√(12Λ)) predviđa vodeći član 1/L², uz član 1/L³. Ispod t ≈ 10⁶ ne važi (N_eff < 3), na t = 10⁸ daje K = 0,944 (izmereno 0,9535, +2,2σ, u granicama neizračunatog člana višeg reda), a na Odlizkovim tabelama se slaže. Izmereni nagib oko 1,2 je efektivni nagib na umerenim visinama. Po teoriji raste ka 2.
+- **H2 sa konstantom iz niskih visina je odbačena, ali to ne obara teorijski 1/L².** Teorija BBLM (N_eff = ln(t/2π)/√(12Λ)) predviđa vodeći član 1/L², uz član 1/L³. Ispod t ≈ 10⁶ ne važi (N_eff < 3), na t = 10⁸ daje K = 0,944 (izmereno 0,9535, +2,2σ, u granicama neizračunatog člana višeg reda; uz realan šum iz samih nula oko 5,5σ, vidi odeljak 7 tamo), a na Odlizkovim tabelama se slaže. Izmereni nagib oko 1,2 je efektivni nagib na umerenim visinama. Po teoriji raste ka 2.
 - **Dirihle χ₄ do t = 10⁴ (12349 nula):** i tu kontrakcija postoji i slabi (0,65 → 0,82, p = 0,005). Između 1/L i 1/L² tu nema odluke.
 
 **Šta ovo znači za termin:** „kontrakcija“ je potvrđena kao **merljiv, stvaran efekat** (raspodela razmaka nula je uža od GUE). Slabljenje sa visinom je za sada samo naznaka. Izvor kontrakcije ovim merenjem nije određen.
@@ -329,8 +329,8 @@ Zapisano radi proverljivosti, sa obe strane.
 - ~~Eksperiment 5 sa većim prozorom~~: urađeno, model **ne konvergira** za obične parove. Potrebna je druga metoda (npr. jednačine kretanja nula ili tačan H_t).
 - ~~Uporediti odstupanje sa teorijom Bogomolnog, Bohigasa, Leboefa i Monastre (2006)~~: urađeno (`kapric/milion/bblm.py`). Slaže se gde teorija važi (t ≳ 10⁸). Otvoreno: na t = 10⁸ izmereno je 2,2σ iznad teorije, što je u granicama člana 1/N⁴, koji nije izračunat.
 - ~~P2 proveriti na većim visinama~~: urađeno, **potvrđeno** (do 10⁶ nula, t = 10⁸ i Odlizkove tabele do 10²²).
-- Koji šum je pravi za K: GUE (±0,0043 na 10⁵ razmaka) ili rasipanje po podblokovima (±0,0016)? Nule su u tome pravilnije od GUE niza (krutost). Od toga zavisi da li je odstupanje od teorije na 10⁸ značajno.
-- Izmeriti varijansu broja nula Σ²(L) i Δ₃ (spektralnu krutost) i uporediti sa GUE i Berijevom saturacijom (1988). To je test koji bi „oscilatorne kontrakcije“ vezao za standardnu veličinu.
+- ~~Koji šum je pravi za K~~: izmeren iz samih nula (`kapric/milion/README.md`, odeljak 7). Nule su krutije od GUE, pa je realan šum oko 0,4 GUE šuma. Uz njega je K na t = 10⁸ oko 5,5σ iznad teorije BBLM skraćene na 1/N³, a to je istog reda kao neizračunati sledeći član. **Otvoreno:** prozor na 10⁹–10¹⁰ bi pokazao da li se odstupanje smanjuje kao 1/N_eff⁴.
+- ~~Izmeriti varijansu broja nula Σ²~~: urađeno (odeljak 7 u `kapric/milion/README.md`). Saturacija potvrđena (S2). Moje predviđanje S1 (poklapanje sa GUE na kratkim intervalima) **nije prošlo**, a S3 je prošlo delimično. Otvoreno: kvantitativno poređenje talasanja na velikim ℓ sa Berijevom formulom (mali prosti brojevi).
 - ~~Ići na veće visine~~: urađeno, prozor od 100291 nule oko t = 10⁸ (vektorizovana Riman–Zigelova formula, 6 min na 2 jezgra). Za t ≫ 10¹⁰ i dalje treba Odlizko–Šenhage ili gotove tabele.
 - Postulat „0 je referentna tačka i početak“ formulisati tako da daje **proverljivo predviđanje** koje ne sledi iz postojeće teorije. Bez toga ostaje dobar jezik za opis, ali ne i nova teorija.
 
