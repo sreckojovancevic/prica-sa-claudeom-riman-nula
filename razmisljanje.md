@@ -175,3 +175,57 @@ Nula nije samo ogledalo. Pozitivan i negativan broj čine par po vrednosti, ali 
 - **DNK:** svaki broj nosi nulu kao nepromenljiv deo nasleđa (genotip = identitet), a vrednost je ono što se vidi (fenotip). Za razliku od većine DNK, nula ne mutira. Bliža je visoko očuvanim sekvencama ili zajedničkom pretku.
 - **ATP:** nula kao ATP. U živoj ćeliji ATP je istovremeno **valuta** (energija) i **gradivni blok** (adenin u RNK i DNK), i stalno kruži, ATP ⇄ ADP, hiljadama puta dnevno. Postojan kao uloga, a stalno u promeni kao stanje. To je bliska slika „oscilatorne“ nule: referenca i gradivni element u jednom.
 - **„Shadow“:** radni naziv za nulu koja prati svaki broj kao senka. Ne vidi se u vrednosti, ali je deo identiteta.
+
+# Četvrto: 0/0 kao pokušaj izmene stanja koji nije urodio plodom (14. decembar 2026)
+
+*Srećkove tvrdnje, Claude-ov matematički zapis i ispravke (Claude, Anthropic, Claude Opus 5.5). Svaka tvrdnja je označena kao standard, ispravka, tumačenje ili metafora.*
+
+## Polazna tvrdnja (Srećko)
+
+U polju realnih (i kompleksnih) brojeva 0/0 nema jedinstvenu vrednost, jer je deljenje definisano samo za delilac ≠ 0. Po Srećku to nije cela slika: **0/0 je uzaludno, a ne nemoguće.** Ništa možeš da sečeš ničim n puta i nećeš ništa preseći, ali sam proces je izvodljiv, samo bez ploda. Kada se proces desi (potencijalna energija EP prelazi u E), 0/0 ima smisao dok traje manifestacija. Ako se E potroši i vrati u EP, na kraju nema ničega: pokušaj izmene stanja nije urodio plodom.
+
+Razlika stanje / proces: nula kao **stanje** nema rešenje za 0/0, a nula kao **proces** (prelaz) ga ima, dok traje. Ukupno (integralno) je rezultat nula, a trenutno (diferencijalno) nije.
+
+## 1. Standard: „neodređeno“ znači „zavisi od procesa“
+
+Neodređen oblik 0/0 ne znači „besmisleno“. Znači da **vrednost zavisi od toga kako brojilac i imenilac idu ka nuli**: lim f(t)/g(t) kad f, g → 0 može biti bilo šta, a određuje ga proces (izvod, Lopitalovo pravilo). Srećkova tvrdnja „0/0 ima smisao dok traje proces“ je, prevedeno na standardni jezik, **definicija izvoda**. Tu se tvrdnja i standard slažu.
+
+## 2. Konkretan primer: klatno (standard, proverljivo)
+
+U konzervativnom sistemu važi EP + E = const, pa je dEP/dE = −1 **uvek**. *Ispravka prvog zapisa:* tamo je pisalo „≠ 0, osim u ekstremima“. Ali baš u ekstremima (klatno u najvišoj tački) obe brzine su nula, dEP/dt = dE/dt = 0, pa je njihov odnos doslovno **0/0**. Granica je ipak tačno −1. Ovo je stvaran slučaj gde 0/0 ima određenu vrednost **zato što postoji proces**. Bez procesa (klatno koje miruje) taj odnos nema nikakvu vrednost.
+
+Ceo ciklus: ∮ dE = 0. Ukupno se ništa nije promenilo, a trenutno se menjalo sve vreme.
+
+## 3. Ispravka: „pokušaj bez ploda“ nije ΔS/ΔS
+
+Prvi zapis je „pokušaj bez ploda“ pisao kao ΔS/ΔS = 0/0. To ne radi: odnos veličine prema samoj sebi teži **1** kad ΔS → 0 (x/x → 1). Neodređen je samo ako je ΔS tačno 0, bez ikakvog procesa. Primer je, dakle, govorio suprotno od namere.
+
+Bolji zapis je odnos **efekta i uloženog**: plod = ΔS / W, gde je W uloženi rad (W ≠ 0), a ΔS = 0. To je 0/W = **0**, a ne 0/0. **Uzaludnost je nula, a ne neodređenost.** Postojanje procesa (W ≠ 0) i nulti efekat (ΔS = 0) nisu u kontradikciji: proces postoji, a efekat je nula („nula-efekat“).
+
+## 4. „Nešto treće“: 0/0 je u nekim strukturama definisano (standard, van polja)
+
+Jedno od otvorenih pitanja bilo je da li 0/0 treba da bude 0, neodređeno ili „nešto treće“ („desilo se, ali se ne vidi u stanju“). Treća mogućnost formalno postoji. U algebarskim strukturama zvanim **točkovi** (*wheels*, J. Carlström, „Wheels – on division by zero“, 2004) deljenje nulom je definisano, a 0/0 je poseban element ⊥, koji „guta“ sve sa čim se kombinuje (⊥ + x = ⊥, ⊥ · x = ⊥). To nije broj iz polja, nego zasebno stanje. Pre uvođenja nove oznake treba proveriti da li ⊥ već kaže ono što Srećko misli.
+
+## 5. Povratno ili nepovratno (standard, fizika)
+
+Potpuno povratan ciklus je idealizacija. Svaki stvaran pokušaj ostavlja trag u porastu entropije (toplota, trenje). *Ispravka tabele iz prvog zapisa:* red „nepovratno: trag postoji, ali stanje je isto“ treba preciznije: **stanje podsistema** je isto, a **stanje celine** nije. Za ideju „pokušaja bez ploda“ to znači: stvaran pokušaj nikad nije sasvim prazan. Plod može biti nula, ali trag nije.
+
+## 6. Tumačenje i metafora (Srećko)
+
+- **Tumačenje:** nula ima još jedan identitet, pored neutrala (a + 0 = a), granice (+/−) i reference (ishodište): **mesto gde je proces moguć, ali bez ploda**.
+- **Metafora:** „nema šta da se čuje“. Ne radi se o tome da publika ne sluša, nego o poruci bez sadržaja. Nula je tada i sadržaj i ishod, kao tišina koja je sama poruka.
+- **Otvoreno:** da li je „hlađenje jezika“ slika trošenja energije bez promene stanja (održavanje), i da li je tišina-kao-poruka isto što i ⊥ iz tačke 4, ili nešto različito.
+
+| tvrdnja | status |
+|---|---|
+| 0/0 nema jedinstvenu vrednost u polju | standard (definicija) |
+| neodređen oblik dobija vrednost iz procesa (izvod) | standard |
+| u ekstremu klatna dEP/dE je 0/0 sa granicom −1 | standard, proverljivo |
+| uzaludnost = plod/uloženo = 0/W = 0 | ispravka (umesto ΔS/ΔS) |
+| 0/0 kao zaseban element ⊥ | standard van polja (točkovi) |
+| stvaran pokušaj uvek ostavlja trag (entropija) | standard (fizika) |
+| 0/0 je „uzaludno, a ne nemoguće“ | Srećkovo tumačenje |
+| nula kao mesto procesa bez ploda | Srećkovo tumačenje |
+| „nema šta da se čuje“ | Srećkova metafora |
+
+*Ovo nije ni dokaz ni obaranje standardne matematike, nego opis 0/0 kao procesa, a ne kao vrednosti. U polju standard ostaje na snazi.*
