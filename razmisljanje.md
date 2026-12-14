@@ -202,6 +202,14 @@ Prvi zapis je „pokušaj bez ploda“ pisao kao ΔS/ΔS = 0/0. To ne radi: odno
 
 Bolji zapis je odnos **efekta i uloženog**: plod = ΔS / W, gde je W uloženi rad (W ≠ 0), a ΔS = 0. To je 0/W = **0**, a ne 0/0. **Uzaludnost je nula, a ne neodređenost.** Postojanje procesa (W ≠ 0) i nulti efekat (ΔS = 0) nisu u kontradikciji: proces postoji, a efekat je nula („nula-efekat“).
 
+### Fizički primer uzaludnosti: držanje džaka (standard)
+
+Mehanički rad je W = F · d. Ko drži težak džak u mestu, deluje silom, ali se džak ne pomera (d = 0), pa je **rad nula**. Čovek se ipak umori: mišići troše energiju, a ona sva odlazi u toplotu. **Energija je cirkulisala, a učinka nema.** To je doslovno Srećkovo „desilo se, a nije se desilo“: utrošak ≠ 0, plod = 0. Učinak je ovde **nula** (meri se i iznosi 0), a ne nepostojeći. Uzaludnost je raskorak između utroška i učinka.
+
+### „Ništa nisam uradio, ali je bilo zabavno“ (Srećko)
+
+Isti proces može biti uzaludan za jedno stanje, a plodan za drugo. Sečenje ničega ničim ne menja ništa spolja (rad = 0), ali onome ko to radi može doneti zabavu. Plod je tada nula **u stanju sveta**, a nije nula **u stanju onoga ko radi**. Uzaludnost, dakle, nije svojstvo samog procesa, nego **odnosa procesa i stanja koje posmatramo**, isto kao kod podsistema i celine u tački 5. Igra je možda najčistiji primer: proces čiji je jedini plod sam proces.
+
 ## 4. „Nešto treće“: 0/0 je u nekim strukturama definisano (standard, van polja)
 
 Jedno od otvorenih pitanja bilo je da li 0/0 treba da bude 0, neodređeno ili „nešto treće“ („desilo se, ali se ne vidi u stanju“). Treća mogućnost formalno postoji. U algebarskim strukturama zvanim **točkovi** (*wheels*, J. Carlström, „Wheels – on division by zero“, 2004) deljenje nulom je definisano, a 0/0 je poseban element ⊥, koji „guta“ sve sa čim se kombinuje (⊥ + x = ⊥, ⊥ · x = ⊥). To nije broj iz polja, nego zasebno stanje. Pre uvođenja nove oznake treba proveriti da li ⊥ već kaže ono što Srećko misli.
@@ -222,6 +230,8 @@ Potpuno povratan ciklus je idealizacija. Svaki stvaran pokušaj ostavlja trag u 
 | neodređen oblik dobija vrednost iz procesa (izvod) | standard |
 | u ekstremu klatna dEP/dE je 0/0 sa granicom −1 | standard, proverljivo |
 | uzaludnost = plod/uloženo = 0/W = 0 | ispravka (umesto ΔS/ΔS) |
+| držanje džaka: sila bez rada, energija u toplotu | standard (fizika) |
+| uzaludno zavisi od stanja koje se posmatra („bilo je zabavno“) | Srećkovo tumačenje |
 | 0/0 kao zaseban element ⊥ | standard van polja (točkovi) |
 | stvaran pokušaj uvek ostavlja trag (entropija) | standard (fizika) |
 | 0/0 je „uzaludno, a ne nemoguće“ | Srećkovo tumačenje |
