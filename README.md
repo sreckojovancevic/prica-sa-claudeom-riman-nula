@@ -64,10 +64,16 @@ Formalno jezgro: **0 je element koji ništa ne menja (a + 0 = a)**. Ostale osobi
 ## 3. Rimanova hipoteza tvojim jezikom
 
 - Na kritičnoj liniji zeta se može napisati kao **realna** funkcija Z(t) = e^(iθ(t))·ζ(½+it). Z(t) je **linijski oscilator**: ide na + i −.
-- Svaka nula na liniji je **prolazak Z(t) kroz 0**.
+- Svaka **prosta** nula na liniji je **prolazak Z(t) kroz 0** (promena znaka). Dvostruka nula bi Z(t) samo dodirnula, bez promene znaka. Sve do sada izračunate nule su proste, ali to nije dokazano za sve. Zato tačno brojanje u `kapric/milion/` ide preko argumenta, a ne preko promena znaka.
 - U pomerenim koordinatama w = s − ½ ogledalo s ↔ 1−s postaje w ↔ −w, a hipoteza glasi: *sve netrivijalne nule imaju realni deo tačno 0, na pragu između + i − strane.*
 
 Ovo je **preformulacija, ne dokaz**. Centriranje ogledala na nulu je izbor koordinata, odnosno konvencija.
+
+**Ogledalo i transformator (dopuna, 11. decembar 2026).**
+- **ξ je čisto ogledalo:** ξ(s) = ξ(1−s), gde je ξ(s) = ½·s(s−1)·π^(−s/2)·Γ(s/2)·ζ(s). U koordinati w = s − ½, ξ je parna funkcija.
+- **Sama zeta prolazi kroz transformator:** ζ(s) = χ(s)·ζ(1−s), gde je χ(s) = 2^s·π^(s−1)·sin(πs/2)·Γ(1−s). Faktor χ prenosi vrednost sa jedne strane na drugu i usput je menja.
+- **Na kritičnoj liniji transformator je čista faza:** |χ(½+it)| = 1. Zato je Z(t) = e^(iθ(t))·ζ(½+it) realna, a θ(t) je upravo ta faza.
+- Srećkovim jezikom: ogledalo važi za ξ, transformator za ζ, a na pragu (Re s = ½) transformator ne menja intenzitet, nego samo okreće fazu. *Ispravka predloga iz razgovora:* tvrdnja da ξ „povezuje, ali ne simetrično“ nije tačna. Za ζ jeste (vidi `razmisljanje.md`, treći deo).
 
 ### Model: lenjir kroz prsten (Srećko)
 
