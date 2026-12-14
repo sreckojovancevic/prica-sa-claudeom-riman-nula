@@ -73,7 +73,8 @@ Ovo je **preformulacija, ne dokaz**. Centriranje ogledala na nulu je izbor koord
 - **ξ je čisto ogledalo:** ξ(s) = ξ(1−s), gde je ξ(s) = ½·s(s−1)·π^(−s/2)·Γ(s/2)·ζ(s). U koordinati w = s − ½, ξ je parna funkcija.
 - **Sama zeta prolazi kroz transformator:** ζ(s) = χ(s)·ζ(1−s), gde je χ(s) = 2^s·π^(s−1)·sin(πs/2)·Γ(1−s). Faktor χ prenosi vrednost sa jedne strane na drugu i usput je menja.
 - **Na kritičnoj liniji transformator je čista faza:** |χ(½+it)| = 1. Zato je Z(t) = e^(iθ(t))·ζ(½+it) realna, a θ(t) je upravo ta faza.
-- Srećkovim jezikom: ogledalo važi za ξ, transformator za ζ, a na pragu (Re s = ½) transformator ne menja intenzitet, nego samo okreće fazu. *Ispravka predloga iz razgovora:* tvrdnja da ξ „povezuje, ali ne simetrično“ nije tačna. Za ζ jeste (vidi `razmisljanje.md`, treći deo).
+- Srećkovim jezikom: ogledalo važi za ξ, transformator za ζ, a na pragu (Re s = ½) transformator ne menja intenzitet, nego samo okreće fazu.
+- **„Povezuje simetrično kao celina, a nesimetrično u delovima identiteta“ (Srećko, 14. dec):** ξ je kao celina tačno simetrična, ali njeni delovi pojedinačno nisu. Ni π^(−s/2), ni Γ(s/2), ni ζ(s) sami za sebe ne ostaju isti pri s ↔ 1−s, a njihove nesimetrije se u proizvodu tačno poništavaju. Ovo zamenjuje raniju formulaciju „ξ povezuje, ali ne simetrično“, koja za ξ kao celinu nije tačna (vidi `razmisljanje.md`, treći deo).
 
 ### Model: lenjir kroz prsten (Srećko)
 
