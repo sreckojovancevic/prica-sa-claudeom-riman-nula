@@ -76,6 +76,12 @@ Ovo je **preformulacija, ne dokaz**. Centriranje ogledala na nulu je izbor koord
 - Srećkovim jezikom: ogledalo važi za ξ, transformator za ζ, a na pragu (Re s = ½) transformator ne menja intenzitet, nego samo okreće fazu.
 - **„Povezuje simetrično kao celina, a nesimetrično u delovima identiteta“ (Srećko, 14. dec):** ξ je kao celina tačno simetrična, ali njeni delovi pojedinačno nisu. Ni π^(−s/2), ni Γ(s/2), ni ζ(s) sami za sebe ne ostaju isti pri s ↔ 1−s, a njihove nesimetrije se u proizvodu tačno poništavaju. Ovo zamenjuje raniju formulaciju „ξ povezuje, ali ne simetrično“, koja za ξ kao celinu nije tačna (vidi `razmisljanje.md`, treći deo).
 
+**Zeta na negativnoj strani (14. decembar 2026).**
+- Na desnoj strani (Re s > 1) zeta je direktno zbir 1 + 1/2^s + 1/3^s + …, koji tamo konvergira. Na levoj strani (Re s < 0) taj zbir ne konvergira.
+- Vrednost levo daje funkcionalna jednačina ζ(s) = χ(s)·ζ(1−s): uzima se sa desne strane (1−s) i provodi kroz transformator χ. Tako je ζ(0) = −½, ζ(−1) = −1/12 i ζ(−2) = ζ(−4) = ζ(−6) = … = 0.
+- **Trivijalne nule** na −2, −4, −6… ne potiču od zete sa druge strane, nego od samog transformatora: faktor sin(πs/2) u χ je tu nula.
+- Srećkovim jezikom: zeta ima učinak i na negativnoj strani, ali taj učinak nije njen sopstveni. Izgrađen je sa pozitivne strane i prenet kroz transformator. *Ograda:* „negativna strana“ ovde znači levu polovinu kompleksne ravni, a ne negativne brojeve na brojevnoj pravoj.
+
 ### Model: lenjir kroz prsten (Srećko)
 
 Prsten stoji, a kroz njegovu rupu se gura lenjir, odnosno brojevna prava. Ispred prstena su pozitivni podeoci, a sa druge strane izlaze negativni. Lenjir ne dodiruje prsten, nego prolazi kroz rupu. Prsten je nacrtan kao znak „0“.
