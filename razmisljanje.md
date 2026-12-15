@@ -239,3 +239,55 @@ Potpuno povratan ciklus je idealizacija. Svaki stvaran pokušaj ostavlja trag u 
 | „nema šta da se čuje“ | Srećkova metafora |
 
 *Ovo nije ni dokaz ni obaranje standardne matematike, nego opis 0/0 kao procesa, a ne kao vrednosti. U polju standard ostaje na snazi.*
+
+# Peto: nula nije samo ogledalo, nego otvor (15. decembar 2026)
+
+*Srećkove formulacije; matematički oslonci i dopune: Claude (Anthropic, Claude Opus 5.5). Svaka tvrdnja je označena kao tumačenje, metafora ili standard.*
+
+## Polazni tekst (Srećko)
+
+Ogledalo je jedna uloga nule: statička simetrija, preslikavanje + ↔ −. Ali nula je i **otvor rezonatora za −**: dinamičko mesto kroz koje negativna strana ulazi i učestvuje, gde se pojačava ili gasi.
+- ogledalo: parnost, simetrija, funkcionalna jednačina;
+- otvor rezonatora: aktivni prelaz, ulazak − strane, rezonanca;
+- nula je oboje, i više od toga (neutral, granica, prelaz, uzaludni proces).
+
+## Redosled: pre nule → nula → gradnja (Srećko; mesto na osi: standard)
+
+| faza | oblast realne ose zete | šta se tamo dešava |
+|---|---|---|
+| **pre nule** | Re s < 0 | trivijalne nule (−2, −4, …); vrednosti dolaze kroz transformator χ |
+| **nula (otvor)** | 0 < Re s < 1, kritična traka | sve netrivijalne nule, sa linijom ½ u sredini; nijedan zapis zete (ni zbir ni proizvod) ovde ne konvergira sam od sebe |
+| **gradnja** | Re s > 1 | Ojlerov proizvod: zeta se gradi direktno od prostih brojeva |
+
+U zvuku (`kapric/prosti_u_nule/zvuk_zete_-2_10.wav`): zvono na −2 (pre nule), ton tone kroz traku, skok kroz pol, pa smirivanje (gradnja). *Ograda:* „kreće pre nule“ je redosled čitanja ose sleva nadesno. Sama zeta nema vreme ni smer, a funkcionalna jednačina važi u oba pravca, jer smer zavisi samo od toga koja strana je poznata.
+
+## 0 kao prolaz dodaje sposobnost (Srećko)
+
+Na − strani su elementi koji se spremaju, ali proizvod tamo ne može da postoji. Tek posle prolaska kroz otvor (nulu, kritičnu traku) proizvod postaje moguć. **Matematički oslonci (standard):**
+- Ojlerov proizvod ∏ 1/(1 − p^(−s)) konvergira **samo za Re s > 1**. Levo od tog zida vrednosti zete postoje samo kao produženje kroz χ, a ne kao proizvod.
+- Faktor π^(−s/2)·Γ(s/2), koji pravi trivijalne nule, u adelskom pogledu (Tejtova teza) se zove **Ojlerov faktor u beskonačnosti**, kao „beskonačni prost broj“ pored 2, 3, 5, 7, … Na − strani je, dakle, zaista sastojak proizvoda koji još nije proizvod prostih. Tek sa njima, u ξ(s), daje celinu.
+- Iz trećeg dela: množenje dva negativna broja izlazi na pozitivnu stranu, pa ni kod brojeva negativni nemaju sopstveni multiplikativni svet.
+
+## Dopuna 1: transformator pojačava ili gasi (standard)
+
+Jačina transformatora je otprilike |χ(σ + it)| ≈ (t/2π)^(½ − σ):
+- levo od linije (σ < ½) **pojačava**;
+- desno od linije (σ > ½) **gasi**;
+- tačno na liniji je |χ| = 1, pa samo **okreće fazu**.
+
+Otvor je, dakle, kritična linija: mesto gde − strana ulazi bez gubitka i bez pojačanja.
+
+## Dopuna 2: rezonanca i antirezonanca (standard, uz upozorenje na reč)
+
+U teoriji filtera i akustike **polovi su rezonance** (vrhovi, pojačanje), a **nule su antirezonance** (zarezi, gašenje). Kod zete je pol u s = 1 rezonanca („zvuk iz ponora“, skok u beskonačnost), a nule zete su antirezonance, mesta gde se zvuk gasi do tišine. Otvor rezonatora ima oba, kao u polaznom tekstu: „gde se pojačava ili gasi“.
+
+| tvrdnja | status |
+|---|---|
+| nula je i ogledalo i otvor | Srećkovo tumačenje |
+| pre nule → nula → gradnja kao redosled | Srećkovo tumačenje (smer čitanja) |
+| podela ose: Re s < 0, kritična traka, Re s > 1 | standard |
+| proizvod postoji tek posle prolaska | standard (konvergencija Ojlerovog proizvoda) |
+| Γ-faktor kao Ojlerov faktor u beskonačnosti | standard (Tejt) |
+| χ pojačava levo, gasi desno, na liniji samo faza | standard |
+| polovi = rezonance, nule = antirezonance | standard (teorija filtera) |
+| „otvor rezonatora za −“ | Srećkova metafora |
