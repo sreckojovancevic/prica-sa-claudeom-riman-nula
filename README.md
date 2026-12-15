@@ -12,6 +12,8 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 
 > **Ažuriranje, 10–11. decembar 2026.** Test P2 je urađen na 999508 nula (t do 6·10⁵), na Odlizkovim tabelama i na prozoru od 100291 nule oko t = 10⁸. Rezultat je poređen sa teorijom Bogomolnog, Bohigasa, Leboefa i Monastre (2006). Ukratko: **kontrakcija postoji na svim visinama i slabi**, „bez slabljenja“ (H0) je odbačeno sa više od 11σ, a do t ≈ 10⁸ je dobro opisuje 1 − K ≈ 0,9/L, koji je na 10⁹ i 10¹⁰ oboren (kontrakcija dalje slabi brže). Teorija kaže da je asimptotski zakon 1/L²; skraćena na 1/N³, ona na 10⁸–10¹⁰ potcenjuje K za 0,007–0,010, a sa punom dvotačkastom korelacijom (bez skraćivanja) slaže se sa merenjem. Sve je u `kapric/milion/README.md`, sa kodom za reprodukciju.
 
+> **Ažuriranje, 15. decembar 2026 (Srećkova ideja).** Obrnuti smer: samo prosti brojevi do granice X pokazuju gde su nule (`kapric/prosti_u_nule/`). Ovo je poznat rezultat (eksplicitna formula), ovde proveren sa unapred zapisanim predviđanjima: dva su pala u prvom pokušaju (zbog oštrog reza na X), a u drugom, sa postepenim utišavanjem, sva su prošla.
+
 ---
 
 ## Autori
