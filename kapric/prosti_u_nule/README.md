@@ -104,3 +104,92 @@ python prosti_u_nule.py --nule ../milion/scan_milion.npz           # prvi pokuš
 python prosti_u_nule.py --nule ../milion/scan_milion.npz --fejer   # drugi pokušaj
 ```
 Oko 30 s po pokretanju. `scan_milion.npz` se dobija iz `../milion/` (`scan_delovi.py --t-max 600000`).
+
+---
+
+# Nastavak 15. decembra: prsten, pojas, torus i zvučnik (`prsten_i_talasi.py`)
+
+*Ideje i slike: Srećko Jovančević. Kod, provere i tumačenja: Claude (Anthropic, Claude Opus 5.5).*
+
+```bash
+python prsten_i_talasi.py --nule ../milion/scan_milion.npz
+```
+
+## Lenjir kroz prsten (`lenjir_prsten.png`)
+
+![lenjir](lenjir_prsten.png)
+
+G_X(t) za t od −60 do 60, sa prstenom na nuli (Srećkov model lenjira kroz prsten):
+- **Sa obe strane je ista slika.** G_X je zbir kosinusa, pa je G_X(−t) = G_X(t). Na ovoj osi nula radi kao čisto ogledalo (za razliku od množenja, gde ogledalo puca).
+- **U prstenu je najjači signal, ali nije nula zete.** Duboka dolina oko t = 0 je odjek pola zete u s = 1, odnosno glatkog dela raspodele prostih.
+- **Oko prstena je prazan pojas:** nijedne nule za |t| < 14,13. To je poznata činjenica o zeti, a ovde je viđena samo iz prostih brojeva.
+- **t = 0 je osa ogledala:** nule dolaze u parovima ½ ± iγ, a na samoj osi nule nema (ζ(½) ≈ −1,46).
+
+## Prazan pojas kao kosinus pola (`pojas_pol.png`)
+
+![pojas](pojas_pol.png)
+
+Srećkovo pitanje: može li se prazan pojas napisati kao sinusna ili kosinusna funkcija? Može. Iz teoreme o prostim brojevima (Σ Λ(n) ≈ ∫ dx) pol u s = 1 daje
+
+G_pol(t) = −∫₀^U e^(u/2)·(1 − u/U)·cos(t·u) du = −Re[ (e^(cU) − 1)/c − (e^(cU)(cU − 1) + 1)/(U·c²) ],  c = ½ + it,  U = ln X
+
+(zatvoren oblik proveren numerički, razlika 2·10⁻⁷).
+- U pojasu |t| < 12 sam pol objašnjava **99,7 %** varijacije G_X. Kad se oduzme, sa obe strane ostaju čisti vrhovi na nulama.
+- Talasanje u prstenu je kosinus frekvencije ln X. Određuje ga granica X („otvor sočiva“), a ne nule.
+- Ostatak u pojasu (blago ispupčenje) je treći sastojak eksplicitne formule: doprinos transformatora χ, odnosno trivijalnih nula. G_X se tako raspada na **pol (prsten) + transformator (trivijalne nule) + netrivijalne nule (vrhovi)**.
+
+## Pol i nule kao vrtlozi
+
+Oko svake nule zete faza napravi pun krug u jednom smeru (namotaj +1). Oko pola u s = 1 napravi krug u suprotnom smeru (namotaj −1): pol je antivrtlog. Princip argumenta zato broji nule minus polove; pol je u brojanju uračunat kroz θ(t).
+
+## Ojlerov proizvod puca na zidu Re s = 1
+
+Ojlerov proizvod Σ n^(−s) = ∏ 1/(1 − p^(−s)) važi samo za Re s > 1. Proizvod faktora različitih od nule nikad nije nula, pa tamo zeta nema nula: **nule postoje samo tamo gde proizvod puca.** G_X je logaritamski izvod tog proizvoda računat na liniji ½, gde ne konvergira. Zato su u prvom pokušaju pala predviđanja G3 i G4, a postepeno utišavanje je „krpljenje“ proizvoda tamo gde ne važi.
+
+## Ritam 2, 3, 5, 7 i torus (`torus_5_7.png`)
+
+![torus](torus_5_7.png)
+
+- **Obrazac deljivosti sa 2, 3, 5 i 7 ponavlja se tačno na svakih 210 brojeva.** U svakom krugu od 210 samo 48 mesta nije deljivo ni sa jednim od njih, i samo tamo mogu biti prosti veći od 7. Ova periodičnost je osnovna aritmetika (pitagorejci, Euklid), a ne Ojler. Ojlerov doprinos je proizvod iz prethodnog odeljka.
+- **Torus (kineska teorema o ostacima):** broj je tačka (n mod 2, n mod 3, n mod 5, n mod 7) na proizvodu četiri prstena. Na slici su dva, mod 7 × mod 5: put brojeva je čvor koji se zatvara posle 35 koraka. **Nula na prstenu znači „deljiv sa p“**, i to je mesto koje prosti zaobilaze.
+- **Provera:** svih 24 dozvoljena mesta dobija od prostih do 10⁵ između 388 i 407, praktično jednako (Dirihleova teorema). Ritam ne bira gde će prost pasti, samo isključuje nule.
+- **Neprekidni torus (Bor):** za zetu je svaki prost okretanje e^(−it·ln p). Pošto su ln 2, ln 3, ln 5, ln 7 međusobno nesamerljivi, to kretanje se nikad tačno ne ponavlja, nego gusto prekriva torus. Na brojevnoj pravoj ritam se tačno ponavlja (210), a na liniji nula se samo približno vraća. Kretanje koje se ne zatvara u krug, pa ne staje.
+
+## Zvučnik 2, 3, 5, 7 (`zvucnik_2357.wav`, `zvucnik_2357.png`)
+
+Svaki mali prost je ton frekvencije 110 Hz · ln p / ln 2 (2 → 110, 3 → 174, 5 → 255, 7 → 309 Hz) i jačine ln p/√p, kao u eksplicitnoj formuli. Snimak traje 12 s: 3 s samo dvojka, pa se dodaju 3, 5 i 7. Zajedno tonovi „tuku“, ali se obrazac nikad tačno ne ponovi (iracionalni odnosi ln p, Borov torus kao zvuk).
+
+*Ispravka tokom razgovora:* „dvojka je bas sa najvećom amplitudom“ važi za kontrakciju i talase Σ², gde su težine ~ ln²p/p². U ovom zvučniku (eksplicitna formula) težina je ln p/√p, pa je dvojka najtiša, a sedmica najglasnija. Isti prosti, dve različite „smeše“, zavisno od toga šta se meri.
+
+**Zvuk zete kao voz (veza sa idejom od 7. decembra).** Z(t) = Σ n^(−1/2)·cos(θ(t) − t·ln n). Nosilac θ′(t) = ½·ln(t/2π) stalno raste, i to je „ubrzanje voza“. Član n ima frekvenciju ½·ln(t/2π) − ln n, pa su 2, 3, 5 i 7 prisutni na svakoj visini, uvek na istom rastojanju (ln p) od nosioca: **intervali akorda se ne menjaju, menja se samo visina tona.** Broj članova raste kao √(t/2π) (na 10¹⁰ oko 40 000), pa je akord malih prostih sve tiši u ukupnoj masi. Srećkov sažetak: **„isti voz, duža relacija“.**
+
+## Ko „steže“ nule: doprinos svakog prostog kontrakciji (`../milion/ko_stize.py`)
+
+U modelu koji je dao tačan K na 10⁸–10¹⁰ (`../milion/k_iz_r2.py`, puna R2) iz aritmetičkog dela formule (suma i proizvod po prostim) izbacuje se jedan po jedan prost broj. |ζ(1+iε)|² (pol) ostaje netaknut, jer se ne može razdvojiti po prostima bez narušavanja formule, pa je podela delimično stvar izbora.
+
+**Predviđanja zapisana u razgovoru 15. dec, pre računa:**
+- **P1:** izbacivanje bilo kog prostog smanjuje kontrakciju.
+- **P2:** redosled 2 > 3 > 5 > 7 > …, srazmerno ln²p/(p−1)².
+- **P3:** svi prosti veći od 100 zajedno nose manje od 10 %.
+
+**Rezultat na t = 10¹⁰** (`python ko_stize.py 1e10` u `../milion/`, oko 2,5 min): ukupna kontrakcija 1 − K = 0,0323. Od toga aritmetički deo nosi 0,0268 (83 %), a deo vezan za samu ζ (pol i konstante) 0,0055 (17 %).
+
+| izbačen | K | udeo u aritmetičkom delu | prosta težina ln²p/(p−1)² (udeo) |
+|---|---|---|---|
+| 2 | 0,9797 | **45 %** | 35 % |
+| 3 | 0,9746 | 26 % | 22 % |
+| 5 | 0,9710 | 12 % | 12 % |
+| 7 | 0,9697 | 8 % | 8 % |
+| 11 | 0,9686 | 3 % | 4 % |
+| 13 | 0,9684 | 3 % | 3 % |
+| svi ≤ 13 | 0,9936 | 97 % | |
+| svi ≤ 100 | 0,9951 | 102 % | |
+| svi > 100 | 0,9672 | −2 % | |
+
+- **P1: prošlo** za svaki mali prost. Za grupu iznad 100 efekat je praktično nula (−0,0005), sa suprotnim znakom.
+- **P2: prošlo po redosledu, po srazmeri delimično.** Dvojka steže jače od proste težine (45 % naspram 35 %). *Ispravka zapisa:* u predviđanju su kao „udeli“ stajale sirove težine (0,48 : 0,30 : 0,16); udeli su 0,35 : 0,22 : 0,12.
+- **P3: prošlo.**
+
+**Zaključak:** kontrakciju na ovim visinama skoro u potpunosti prave najmanji prosti. Svi prosti do 10 (2, 3, 5, 7) nose oko 91 % aritmetičkog dela, a sama dvojka skoro polovinu. Granica 10 nije posebna, jer udeli opadaju postepeno (11 i 13 po 3 %). Kontrakcija slabi sa visinom jer se uticaj malih prostih razređuje (težina 1/ρ²).
+
+**Dve različite „visine“** (iz razgovora): na brojevnoj pravoj ritam 2, 3, 5, 7 nikad ne slabi (period 210 zauvek), a na visokim brojevima ređi su prosti, jer se dodaju novi slojevi (11, 13, …). Na lenjiru nula otisak malih prostih slabi sa visinom. Eksplicitna formula prevodi jedno u drugo.
