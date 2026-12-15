@@ -193,3 +193,19 @@ U modelu koji je dao tačan K na 10⁸–10¹⁰ (`../milion/k_iz_r2.py`, puna R
 **Zaključak:** kontrakciju na ovim visinama skoro u potpunosti prave najmanji prosti. Svi prosti do 10 (2, 3, 5, 7) nose oko 91 % aritmetičkog dela, a sama dvojka skoro polovinu. Granica 10 nije posebna, jer udeli opadaju postepeno (11 i 13 po 3 %). Kontrakcija slabi sa visinom jer se uticaj malih prostih razređuje (težina 1/ρ²).
 
 **Dve različite „visine“** (iz razgovora): na brojevnoj pravoj ritam 2, 3, 5, 7 nikad ne slabi (period 210 zauvek), a na visokim brojevima ređi su prosti, jer se dodaju novi slojevi (11, 13, …). Na lenjiru nula otisak malih prostih slabi sa visinom. Eksplicitna formula prevodi jedno u drugo.
+
+## Zvuk nule: 24 rasporeda 2, 3, 5, 7 (`zvuk_nule_24.wav`, `zvuk_nule_24.py`)
+
+**Zvuk nule** (Srećkov naziv): inicijalni talas malih prostih 2, 3, 5, 7, prvi zvuk posle početka, koji se čuje celim putem kao izvor oscilatorne kontrakcije. Srećkova ideja: ta četiri tona mogu se rasporediti na 4! = 24 načina, dakle 24 zvuka nule do 10. Snimak (≈ 53 s) ih pušta redom, a spisak sa vremenima je u `zvuk_nule_24.txt`. *Ograda:* u eksplicitnoj formuli sva četiri tona sviraju istovremeno (akord), pa je raspored jedan za drugim kompozicija nad tim tonovima, a ne nešto što formula daje.
+
+Koliko „zvukova“ grade 2, 3, 5, 7, zavisno od toga šta se broji: 24 redosleda, 15 akorda (koji tonovi sviraju zajedno) ili beskonačno mnogo brojeva 2ᵃ·3ᵇ·5ᶜ·7ᵈ (do 10: 10, do 100: 46, do 1000: 141, do 10⁶: 1273). Svaki takav broj ima svoj ton a·ln 2 + b·ln 3 + c·ln 5 + d·ln 7, i nijedna dva nisu ista, što garantuje jedinstvena faktorizacija. Muzika isti skup prostih koristi u prirodnom štimovanju („7-limit“: 2/1, 3/2, 5/4, 7/4).
+
+## Zvuk iz ponora: zeta po realnoj osi od −2 do 10 (`zvuk_zete_-2_10.wav`, `zvuk_zete_osa.py`)
+
+![osa](zvuk_zete_-2_10.png)
+
+Jedna sekunda je jedna jedinica s. Vrednost ζ(s) se preslikava u visinu tona f = 220 Hz · 2^(arctan ζ / (π/2)), u opsegu 110–440 Hz, pri čemu je nula 220 Hz (preslikavanje je izbor, ne posledica formule). Zvono je na s = −2 (trivijalna nula), a klikovi samo na prostim 2, 3, 5, 7.
+- Od −2 do 1 ton tone: ζ(−1) = −1/12 → 212 Hz, ζ(0) = −½ → 179 Hz. Pred s = 1 zeta ide u −∞, pa ton pada na dno.
+- **U s = 1 (pol) ton skače sa dna (110 Hz) na vrh (438 Hz).** Srećkov naziv: *zvuk iz ponora*. Pol je dno i vrh u jednoj tački.
+- Od 1 do 10, gde vlada Ojlerov proizvod, ton se smiruje oko 311 Hz (ζ → 1): ζ(2) = π²/6 → 346 Hz, a 5, 7 i 10 se gotovo ne razlikuju.
+- Od brojeva 2, 3, 5, 7 i −2, −3, −5, −7 zeta je nula samo u −2, i to zato što je paran (faktor sin(πs/2) u χ), a ne zato što je prost.
