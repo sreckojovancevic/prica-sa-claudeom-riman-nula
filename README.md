@@ -58,6 +58,7 @@ Tokom razgovora postulat je preformulisan više puta. Tabela pokazuje sve verzij
 | **0 je osnovni mod oscilacije** | **stoji** | Broj n kao oscilacija e^(inθ). n = 0 je mod bez okretanja (DC komponenta). |
 | **Nule su neuništive** | **stoji (teorema)** | Nula je fazni vrtlog sa celobrojnim namotajem +1, a ceo broj se ne menja neprekidno. Kod analitičkih funkcija ne postoje „anti-nule“ koje bi ih poništile. |
 | **0 je referentna tačka i početak** | **stoji** | Završna formulacija razgovora: nula stoji dok se sadržaj kreće u odnosu na nju. |
+| **0 je zvuk** (15. dec) | **stoji** (kao opis) | U talasu je nula istovremeno tišina (amplituda 0), osnovni mod (frekvencija 0) i mesto kroz koje talas prolazi. Visina tona se meri brojanjem prolazaka kroz nulu (*zero-crossing rate*, standardna akustika). Zvuk zete Z(t) je sastavljen od njenih nula: one mu daju ritam i visinu. Vidi `kapric/prosti_u_nule/` (zvuk nule, zvuk iz ponora). |
 
 **Završni oblik:** *nula je referentna tačka i početak; nepomičan okvir u odnosu na koji se definiše svaka promena; ono oko čega se faza okreće i kroz šta amplituda menja znak.*
 
