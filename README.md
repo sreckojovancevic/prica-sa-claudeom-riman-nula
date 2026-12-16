@@ -14,6 +14,12 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 
 > **Ažuriranje, 15. decembar 2026 (Srećkova ideja).** Obrnuti smer: samo prosti brojevi do granice X pokazuju gde su nule (`kapric/prosti_u_nule/`). Ovo je poznat rezultat (eksplicitna formula), ovde proveren sa unapred zapisanim predviđanjima: dva su pala u prvom pokušaju (zbog oštrog reza na X), a u drugom, sa postepenim utišavanjem, sva su prošla.
 
+> **Ažuriranje, 16. decembar 2026.** Nastavak u `kapric/prosti_u_nule/`, ponovo sa predviđanjima zapisanim pre računa:
+> - **Granica sočiva:** prosti do X razlikuju dve susedne nule ako su na razmaku većem od oko 2π/ln X (jasan vrh), a slabim vrhom već od oko **0,82·2π/ln X** (prag c ≈ 0,82, isti za X = 10⁶, 10⁷ i 10⁸). Pretpostavka exp(2π/d) je pala, ali joj je oblik ostao, sa izmerenim faktorom.
+> - **Zeta naspram ritma 210 (Srećkova ideja):** ritam 2·3·5·7 je omotač zete. Visine talasa prate ritam (korelacija 0,63), a nule se proređuju gde je ritam na vrhu, jer tamo usporava faza (nagib 1,003 ± 0,002 na milion nula). Zeta je Furijeova transformacija na množenju, pa ritam deljivosti postaje niz frekvencija ln p.
+> - Primedbe **Perplexity-ja** su proverene računom, a ishodi su zapisani i kad su pali (V1, V4).
+> - Novi identiteti nule u tabeli: **0 je zvuk** i **0 je oslonac**. Fizičke paralele (prag vezivanja, komutator, Bolcano) su u `razmisljanje.md`.
+
 ---
 
 ## Autori
