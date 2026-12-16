@@ -256,3 +256,52 @@ Srećko je README dao na pregled Perplexity-ju. Od njegovih primedbi, tri su se 
 - **Ograda (greška u postavci):** ovaj kriterijum (bilo koja dva lokalna maksimuma) blaži je od detektora u glavnom eksperimentu (istaknutost ≥ 0,5·sd). Zato su kod X = 10⁶ tri para „razdvojena“ ovde, a „nenađena“ u V2. Moć razlučivanja zavisi od toga šta se računa kao vrh: **slab vrh se pojavi oko 0,82·2π/ln X, a jasno istaknut tek oko 2π/ln X.**
 - **Provera brojki iz V2** (primedba Perplexity-ja): odnosi 0,24–0,31 i razmaci 0,3106–0,4361 su tačne vrednosti iz izlaza `provera_ppl.py`. Usklađivanje nije bilo potrebno.
 
+
+## Zeta naspram ritma 210 (16. dec 2026, Srećkova ideja) (`ritam_210.py`, `faza_ritma.py`)
+
+![ritam](ritam_210.png)
+
+**Pitanje (Srećko):** obrazac deljivosti sa 2, 3, 5, 7 ponavlja se na svakih 210 = 2·3·5·7 brojeva. Da li se zeta poklapa sa tim ritmom?
+
+**Kako ritam ulazi u zetu (standard).**
+
+ζ(s) = [∏_{p = 2, 3, 5, 7} 1/(1 − p^(−s))] × Σ n^(−s) po n bez delioca 2, 3, 5, 7
+
+Drugi činilac je zbir samo po **48 slobodnih mesta** u svakom krugu od 210. Na liniji ½ svaki od četiri faktora je periodičan u t, sa periodom 2π/ln p (9,06; 5,72; 3,90; 3,23). Ti periodi se nikad ne poklope (Borov torus). Faktori **nemaju nula** na liniji, jer je |1 − p^(−½−it)| ≥ 1 − 1/√p > 0, pa su **sve nule zete tačno nule zbira po 48 mesta**.
+
+**Zeta je Furijeova transformacija na množenju (Srećko: „liči mi na Furijea“ — tačno).** Σ n^(−½)·e^(−it·ln n) je Furijeov red u promenljivoj ln n (Melinova transformacija). Logaritam pretvara množenje u sabiranje, pa ritam 2, 3, 5, 7 sa brojevne prave u t postaje niz frekvencija k·ln p:
+
+ln R(t) = Σ_p Σ_k p^(−k/2)·cos(k·t·ln p)/k,  R(t) = |∏_{p ≤ 7} 1/(1 − p^(−½−it))|
+
+To je doslovno Furijeov red ritma. Zeta i ritam 210 se ponašaju kao signal i (deo) njegovog spektra.
+
+**Predviđanja (Claude, zapisana u razgovoru pre računa):**
+- **R1:** korelacija ln|ζ(½+it)| i ln R(t) na t od 1000 do 10 000 je između 0,4 i 0,8;
+- **R2:** R(t) u nulama je raspoređen kao R(t) uopšte (ritam ne pomera nule);
+- **R3:** najviši talasi zete na t od 10 do 100 padaju tamo gde je R visok.
+
+**Rezultati:**
+- **R1: POTVRĐENO**, korelacija **0,63**. Na slici se talas zete kreće unutar omotača ±R(t).
+- **R3: POTVRĐENO.** Svih 5 najviših talasa (t ≈ 45,6; 63,1; 73,8; 81,1; 90,7) pada gde je R u gornjih 8 % svojih vrednosti.
+- **R2: PALO.** U 9493 nule (t od 1000 do 10 000) srednja vrednost ln R je −0,24, a uopšte 0,00 (KS p < 0,001). **Nule se češće javljaju gde je ritam slab.**
+
+**Objašnjenje za R2: faza ritma (F1–F3).** Broj nula do visine t je N(t) = θ(t)/π + 1 + (1/π)·arg ζ(½+it), a arg ζ = φ_R(t) + faza zbira po 48 mesta. Za faktor jednog prostog važi tačna veza: ln|f| = Σ_k a^k·cos(kωt)/k, a d(arg f)/dt = −ω·Σ_k a^k·cos(kωt) (a = p^(−½), ω = ln p). **Gde je faktor najveći, faza najbrže opada, pa se nule proređuju.**
+
+**Predviđanja (zapisana pre računa):** lenjir je podeljen na prozore dužine 2. U svakom se broje nule i oduzima glatki deo θ/π, pa ostaje „višak nula“, koji se poredi sa promenom faze ritma Δφ_R/π u istom prozoru (999 508 nula, t do 6·10⁵, 299 949 prozora).
+- **F1:** višak nula i Δφ_R/π su pozitivno korelisani;
+- **F2:** nagib je između 0,8 i 1,2, ako je faza zbira po 48 mesta nezavisna od ritma;
+- **F3:** u prozorima sa najviših 10 % R višak je negativan.
+
+**Rezultati:**
+- **F1: POTVRĐENO**, korelacija **0,66**. Samo 2, 3, 5 i 7 objašnjavaju oko 44 % kolebanja broja nula po prozoru dužine 2.
+- **F2: POTVRĐENO**, nagib **1,003 ± 0,002**.
+- **F3: POTVRĐENO.** Gde je ritam na vrhu, višak je −0,761 (faza predviđa −0,760). Gde je najniži, višak je +0,659 (faza predviđa +0,659).
+
+**Šta je ovde novo, a šta ne.** Da višak ide sa fazom sledi iz same formule za N(t), pa je to delimično tautologija. Netrivijalan je **nagib tačno 1**: faza zbira po 48 slobodnih mesta je **nezavisna** od faze ritma 2, 3, 5, 7. Faze se samo sabiraju, kao nezavisni signali. To je poznata nezavisnost Ojlerovih faktora (Bor, Selberg), ovde izmerena na milion nula.
+
+**Zaključak:** ritam 210 je čista Euklidova aritmetika (deljivost), a zeta se kreće u njegovom okviru. On je **omotač** zete: diktira visine talasa (R1, R3) i preko faze lokalnu gustinu nula (F1–F3), ali ne određuje gde je koja nula. Nule su u rupama okvira.
+
+```bash
+python ritam_210.py ../milion/scan_milion.npz    # R1-R3 i slika (nekoliko sekundi)
+python faza_ritma.py ../milion/scan_milion.npz   # F1-F3 (oko 1 s)
+```
