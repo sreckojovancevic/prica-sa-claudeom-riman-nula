@@ -1,0 +1,32 @@
+N1  zeta(1-k) = -B_k/k
+   zeta(  -1) =                  -1/12
+   zeta(  -3) =                  1/120
+   zeta(  -5) =                 -1/252
+   zeta(  -7) =                  1/240
+   zeta(  -9) =                 -1/132
+   zeta( -11) =              691/32760
+   zeta( -13) =                  -1/12
+   zeta( -15) =              3617/8160
+   maks. relativna razlika k<=60: 4.33e-41
+   znaci se smenjuju (k=4m pozitivno): True
+
+N2  imenilac B_k (fon Štaut-Klauzen)
+   k=  2  imenilac B_k = 6
+   k=  4  imenilac B_k = 30
+   k=  6  imenilac B_k = 42
+   k= 12  imenilac B_k = 2730
+   k= 24  imenilac B_k = 2730
+   k= 60  imenilac B_k = 56786730
+   formula tačna za sve parne k<=200: True;  210 | imenilac za 12|k: True
+
+N3  brojioci
+   B_12 = -691/2730   691 | brojilac: True
+   B_16 = -3617/510   3617 | brojilac: True
+   neregularni < 100: [37, 59, 67]
+
+N4  neregularnih 121 od 301 prostih (3<p<2000): udeo 0.4020  (heuristika 1-e^-1/2 = 0.3935)
+   prvih 20: [37, 59, 67, 101, 103, 131, 149, 157, 233, 257, 263, 271, 283, 293, 307, 311, 347, 353, 379, 389]
+
+N5  Kumer: 6383 parova proveren, izuzetaka: 0
+
+ISHOD: N1 POTVRĐENO, N2 POTVRĐENO, N3 POTVRĐENO, N4 POTVRĐENO, N5 POTVRĐENO

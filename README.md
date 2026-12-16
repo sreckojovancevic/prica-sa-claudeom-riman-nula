@@ -20,6 +20,7 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 > - **Ponovno „paljenje“ ritma:** na lenjiru zete nema stalnog koraka kao 210, nego naizmenična paljenja (prvo veliko na t ≈ 1550, 95 %) koja su sve preciznija po zakonu 1 − R/R(0) ~ t^(−2/3) (izmereno −0,615 ± 0,049). Isto pitanje skoro-poklapanja frekvencija prostih je u Kolacovoj hipotezi i u muzičkoj komi.
 > - Primedbe **Perplexity-ja** su proverene računom, a ishodi su zapisani i kad su pali (V1, V4).
 > - Novi identiteti nule u tabeli: **0 je zvuk** i **0 je oslonac**. Fizičke paralele (prag vezivanja, komutator, Bolcano) su u `razmisljanje.md`.
+> - **Negativna strana zete i aritmetika** (`kapric/negativna_strana/`): ζ(1−k) = −B_k/k. Ritam 2·3·5·7 se javlja i levo od nule, u imeniocima (210 deli imenilac za svako k deljivo sa 12), a brojioci nose neregularne proste (691, 3617, 37…), čiju veličinu mere teoreme iz Lean fajlova koje je doneo Srećko. Te teoreme ne mogu ni da potvrde ni da obore RH, jer se tiču vrednosti van kritične trake, a ne nula. Svih pet predviđanja je potvrđeno, ali to su poznate teoreme. Zapisana je i Claude-ova greška u prvoj verziji testa.
 
 ---
 
@@ -343,6 +344,7 @@ Zapisano radi proverljivosti, sa obe strane.
 - Pri uvođenju argumenata (argparse) Qwen-ov predlog je predviđao da `scan.py` piše `scan_t{t_max}.npz`, dok `pattern.py` i `gue.py` podrazumevano čitaju `scan.npz`. Pokretanje bez argumenata bi zato puklo. Ispravljeno pre objave: sve skripte podrazumevano koriste `scan.npz`.
 - **(11. dec.)** Posle merenja na t = 10⁸ Claude je prvo napisao da je „1/L² oboren“. Oborena je samo H2, tj. 1/L² sa konstantom iz niskih visina. Poređenje sa teorijom BBLM pokazalo je da je asimptotski zakon upravo 1/L², sa drugom konstantom. Ispravljeno istog dana (`kapric/milion/README.md`, odeljak 6).
 - **(11. dec.)** `visoki_prozor.py` je, kao ranije `gue_omotac.py`, preko deljenog koda pregazio sopstvene argumente. Primećeno na prvom pokretanju (pao je, nije dao pogrešan rezultat) i ispravljeno pre objave.
+- **(16. dec.)** U `kapric/negativna_strana/` je prva nezavisna provera ζ(1−k) odsecala Ojlerov proizvod na p ≤ 2000, pa je za k = 4 dala razliku 5·10⁻¹² i lažno „PALO“. Zamenjena je alternirajućim redom η(k), posle čega je razlika 4·10⁻⁴¹.
 
 **Greške u spoljnim predlozima (dec. 2026):** Qwen-ov `dirichlet_scan.py` (pokrenut za „milion nula“, prekinut nestankom struje posle dve nedelje) ništa nije upisivao do kraja, koristio je pogrešan fazni faktor (Γ(¼ + it/2) umesto Γ(¾ + it/2)), udvostručavao je nule pri `flatten()`, a bio bi i prespor (reda veličine godina). Ispravke su u `kapric/milion/dirichlet_delovi.py` i opisane u `kapric/milion/README.md`.
 
@@ -539,6 +541,7 @@ Prema Srećku, Perplexity je pregledao matematičke delove rada i nije imao zame
 - Anthropic, *Riemann zeta* (avgust 2026), [anthropic.com/research/riemann-zeta](https://www.anthropic.com/research/riemann-zeta)
 - G. Frege, *Die Grundlagen der Arithmetik* (1884): broj kao osobina pojma
 - Brahmagupta, *Brāhmasphuṭasiddhānta* (628): pravila za nulu, imetak i dug
+- E. Kummer (1850); K. Ribet, Invent. Math. 34 (1976); J. Coates, W. Sinnott, Invent. Math. 24 (1974); K. Rubin, *Euler Systems* (2000): vrednosti zete u negativnim celim brojevima i aritmetika (`kapric/negativna_strana/`)
 
 ## Zahvalnice
 
