@@ -10,7 +10,7 @@ Rimanova eksplicitna formula radi u oba smera: nule zete određuju raspored pros
 
   G_X(t) = −Σ_{n ≤ X} Λ(n) · n^(−1/2) · cos(t · ln n),  gde je Λ(p^k) = ln p,
 
-ima vrhove na visinama t = γ nula zete ½ + iγ. **Ovo je poznat rezultat** (eksplicitna formula viđena „unazad“, prikazano npr. kod Mazura i Štajna, *Prime Numbers and the Riemann Hypothesis*), a ne otkriće. Ovde je proveren na našim nulama (`../milion/`, uporedo sa Odlizkovom tabelom), sa unapred zapisanim predviđanjima.
+ima vrhove na visinama t = γ nula zete ½ + iγ. **Ovo je poznat rezultat** (eksplicitna formula viđena „unazad“, prikazano npr. kod Mazura i Štajna, *Prime Numbers and the Riemann Hypothesis*), a ne otkriće. Srodan je i Landauov rezultat (1911; u uniformnom obliku Gonek), koji ide u suprotnom smeru: zbir po nulama, Σ x^ρ, ima istaknute vrednosti na stepenima prostih. *(Dopuna po primedbi Perplexity-ja, 16. dec.)* Ovde je proveren na našim nulama (`../milion/`, uporedo sa Odlizkovom tabelom), sa unapred zapisanim predviđanjima.
 
 Znak (−) i prag za vrh (istaknutost ≥ 0,5·sd(G_X)) izabrani su pre računa: oko nule ρ realni deo ζ′/ζ ima pozitivan vrh, a ζ′/ζ = −Σ Λ(n) n^(−s).
 
@@ -144,7 +144,7 @@ Oko svake nule zete faza napravi pun krug u jednom smeru (namotaj +1). Oko pola 
 
 ## Ojlerov proizvod puca na zidu Re s = 1
 
-Ojlerov proizvod Σ n^(−s) = ∏ 1/(1 − p^(−s)) važi samo za Re s > 1. Proizvod faktora različitih od nule nikad nije nula, pa tamo zeta nema nula: **nule postoje samo tamo gde proizvod puca.** G_X je logaritamski izvod tog proizvoda računat na liniji ½, gde ne konvergira. Zato su u prvom pokušaju pala predviđanja G3 i G4, a postepeno utišavanje je „krpljenje“ proizvoda tamo gde ne važi.
+Ojlerov proizvod Σ n^(−s) = ∏ 1/(1 − p^(−s)) važi samo za Re s > 1. Proizvod faktora različitih od nule nikad nije nula, pa tamo zeta nema nula: **nule postoje samo tamo gde proizvod puca.** *Ograda (primedba Perplexity-ja, 16. dec):* obrnuto ne važi. Na samoj liniji Re s = 1 proizvod više ne konvergira, a zeta ipak nema nula (Hadamard i de la Vallée Poussin, 1896; to je ekvivalent teoreme o prostim brojevima). Sve netrivijalne nule su u traci 0 < Re s < 1. G_X je logaritamski izvod tog proizvoda računat na liniji ½, gde ne konvergira. Zato su u prvom pokušaju pala predviđanja G3 i G4, a postepeno utišavanje je „krpljenje“ proizvoda tamo gde ne važi.
 
 ## Ritam 2, 3, 5, 7 i torus (`torus_5_7.png`)
 
@@ -209,3 +209,28 @@ Jedna sekunda je jedna jedinica s. Vrednost ζ(s) se preslikava u visinu tona f 
 - **U s = 1 (pol) ton skače sa dna (110 Hz) na vrh (438 Hz).** Srećkov naziv: *zvuk iz ponora*. Pol je dno i vrh u jednoj tački.
 - Od 1 do 10, gde vlada Ojlerov proizvod, ton se smiruje oko 311 Hz (ζ → 1): ζ(2) = π²/6 → 346 Hz, a 5, 7 i 10 se gotovo ne razlikuju.
 - Od brojeva 2, 3, 5, 7 i −2, −3, −5, −7 zeta je nula samo u −2, i to zato što je paran (faktor sin(πs/2) u χ), a ne zato što je prost.
+
+## Provera primedbi Perplexity-ja (16. decembar 2026) (`provera_ppl.py`)
+
+Srećko je README dao na pregled Perplexity-ju. Od njegovih primedbi, tri su se mogle proveriti računom. **Predviđanja (Claude, zapisana u razgovoru pre računa):**
+- **V1:** ako je plato greške (≈ 0,0022) artefakt mreže po t, sa korakom 0,001 umesto 0,005 medijana pada bar 3 puta.
+- **V2:** 8 nenađenih nula (T = 1000, X = 10⁶) su nule iz tesnih parova, sa razmakom do suseda manjim od polovine srednjeg razmaka.
+- **V3:** oduzimanje pola (zatvoren oblik G_pol) pre traženja vrhova kod T = 1000 menja malo, a kod T = 100 i malog X više.
+
+**Rezultati** (Fejer), medijana greške:
+
+| | korak 0,005 | korak 0,001 | odnos |
+|---|---|---|---|
+| T = 100, X = 10⁴ | 0,00235 | 0,00222 | 1,1× |
+| T = 100, X = 10⁶ | 0,00216 | 0,00130 | 1,7× |
+| T = 1000, X = 10⁴ | 0,00722 | 0,00687 | 1,1× |
+| T = 1000, X = 10⁶ | 0,00280 | 0,00253 | 1,1× |
+
+- **V1: PALO.** Finija mreža skoro ne menja grešku, pa plato nije artefakt mreže, nego svojstvo metode na tom X: susedni vrhovi se preklapaju i pomeraju jedan drugog.
+- **V2: POTVRĐENO.** Svih 8 nenađenih nula (γ ≈ 415,02; 540,21; 564,51; 630,47; 728,41; 750,97; 947,08; 963,57) ima suseda na samo **0,24–0,31 srednjeg razmaka**. Njihovi razmaci (0,31–0,44) su ispod moći razlučivanja prostih do 10⁶, a ona je 2π/ln X ≈ 0,455. „Verovatno tesni parovi“ je sada izmeren rezultat: **prosti do X ne mogu da razdvoje nule bliže od oko 2π/ln X.**
+- **V3: DELIMIČNO.** Broj nađenih nula se ni u jednom slučaju ne menja, pa je deo predviđanja za mali X pao. Ali nestaju lažni vrhovi: kod T = 100, X = 10⁶ sa 4 na 0, a kod T = 1000, X = 10⁶ sa 2 na 1. Lažni vrhovi su bili odjek pola.
+
+**Napomena o dve „smeše“ težina** (premešteno ovde po predlogu, da se ne mešaju): u zvučniku i u G_X (eksplicitna formula) težina prostog je **ln p/√p**, koja raste do p ≈ 7. U kontrakciji i talasima Σ² (tabela „ko steže“) težina je **~ ln²p/p²**, pa tamo dominira dvojka.
+
+**Ostale primedbe:** predlog da se granica G1 zapiše kao X ≈ (T/2π)^c sa fitovanim c, i da se README podeli na dva fajla (rezultat i prsten, torus, zvuk), nije urađen; to je uredničko pitanje, ostavljeno Srećku. „Zvuk nule“ i „zvuk iz ponora“ su Srećkovi nazivi, a ne standardni termini.
+
