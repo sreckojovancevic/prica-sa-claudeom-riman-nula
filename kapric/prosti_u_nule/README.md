@@ -305,3 +305,54 @@ To je doslovno Furijeov red ritma. Zeta i ritam 210 se ponašaju kao signal i (d
 python ritam_210.py ../milion/scan_milion.npz    # R1-R3 i slika (nekoliko sekundi)
 python faza_ritma.py ../milion/scan_milion.npz   # F1-F3 (oko 1 s)
 ```
+
+## Kada se ritam ponovo „upali“ (16. dec 2026, Srećkova ideja) (`ritam_paljenje.py`)
+
+**Srećkova slika:** ritam 2, 3, 5, 7 se „upali“ i drži zetu kao motor; pitanje je kada se ponovo upali, „čekaj, pa opet“.
+
+**Na brojevnoj pravoj** korak se ne menja: za 2, 3, 5, 7 je uvek 210. Uključivanjem sledećih prostih korak raste: 2310 (sa 11), 30 030 (sa 13), 510 510 (sa 17). To su primorijali.
+
+**Na lenjiru zete** u t = 0 sva četiri ritma su u istoj fazi, pa je R(0) = ∏ 1/(1 − p^(−½)) = **23,49**, najveća moguća vrednost: „paljenje“ u prstenu. Posle toga se faze razilaze, a pošto su ln 2, ln 3, ln 5 i ln 7 nesamerljivi (posledica jedinstvene faktorizacije), nikad se više ne slože tačno, nego samo približno (Kroneker).
+
+**Predviđanja (zapisana pre računa, iz simulacije na torusu sa nezavisnim fazama):**
+- **K1:** prvi ponovni prelaz praga 10, 15, 18, 20 oko t ≈ 60, 370, 1300, 4000, do faktora 2–3;
+- **K2:** svaki viši prag dolazi 3–4 puta kasnije od prethodnog;
+- **K3:** R(0) se nikad ne dostiže, ali se rekordni vrhovi približavaju;
+- **Z1:** nedostatak 1 − R/R(0) na rekordima opada kao t^(−2/3) (Dirihleova simultana aproksimacija za četiri ritma: greška faza ε ~ t^(−1/3), nedostatak ~ ε²), nagib −0,67 ± 0,2.
+
+**Ispravka tokom računa:** prvo pokretanje je merilo prelaz od t = 0,01, dok je R još na početnom vrhu, pa je javilo besmislen prelaz. Sada se meri posle silaska sa početnog vrha.
+
+| prag R | predviđeno | izmereno |
+|---|---|---|
+| 10 | ~60 | 171,5 |
+| 15 | ~370 | 897,6 |
+| 18 | ~1300 | 1549,8 |
+| 20 | ~4000 | 1549,8 |
+
+| t (rekord) | R | od R(0) |
+|---|---|---|
+| 1 549,93 | 22,397 | 95,3 % |
+| 28 327 | 22,964 | 97,7 % |
+| 105 731 | 23,011 | 97,9 % |
+| 166 383 | 23,316 | 99,2 % |
+| 768 815 | 23,394 | 99,6 % |
+| 935 198 | 23,478 | 99,9 % |
+| 2,04·10⁷ | 23,484 | 99,96 % |
+| 5,17·10⁷ | 23,490 | 99,99 % |
+| 1,52·10⁸ — 4,77·10⁸ | 23,490–23,492 | 99,99 % |
+
+- **K1: POTVRĐENO.** Svi prvi prelazi su u okviru faktora 3 od procene.
+- **K2: PALO.** Pragovi ne dolaze ravnomerno. Na **t ≈ 1549,93** ritam se odjednom skoro potpuno upali (R = 22,4, 95 % početnog) i preskoči i 18 i 20 u istom trenutku. Ponovno paljenje je **događaj**, a ne postepen rast. U tom t su sva četiri ritma skoro tačno u fazi: dvojka je napravila 171 pun krug, trojka 271, petica 397, a sedmica 480.
+- **K3: POTVRĐENO.** Rekordi se sve više približavaju R(0), a nikad ga ne dostignu.
+- **Z1: POTVRĐENO.** Nagib log(1 − R/R(0)) prema log t na 11 rekorda od t = 1550 do 4,8·10⁸ je **−0,615 ± 0,049** (predviđeno −0,67). *Ograda:* rekordi nisu nezavisne tačke, pa je stvarna greška nagiba verovatno veća.
+
+**Zaključak:** na lenjiru zete nema stalnog koraka kao 210 na brojevnoj pravoj, nego **naizmenična paljenja na sve većim rastojanjima, svako preciznije od prethodnog**, po zakonu nedostatak ~ t^(−2/3). Trenuci paljenja nisu slučajni, nego se mogu tačno izračunati: to su t u kojima su t·ln p/2π za p = 2, 3, 5, 7 istovremeno skoro celi brojevi. Zbog jedinstvene faktorizacije postoji period 210 na brojevnoj pravoj, i zbog iste te faktorizacije nema perioda na lenjiru zete.
+
+**Isto pitanje drugde (iz razgovora; standardne činjenice):**
+- **Kolacova hipoteza (3n + 1):** motor dvojke i trojke (×3 + 1, ÷2). U proseku ×¾ po ciklusu, pa nizovi opadaju (heuristika; Tao 2019: „skoro svi“ nizovi). Netrivijalan ciklus bi zahtevao 2^a ≈ 3^b, a to je isto „skoro poklapanje faza“ ln 2 i ln 3. Time su isključeni kratki ciklusi (Štajner; Simons i de Veger). Srećkov „predah“: krug 1 → 4 → 2 → 1, iz koga se ne izlazi. Na pozitivnoj strani poznat je samo taj krug (provereno do oko 2⁷¹), na negativnoj tri (počinju sa −1, −5, −17), a **0 je nepomična tačka** (0/2 = 0). Isto pravilo se sa dve strane nule ponaša nesimetrično.
+- **Muzika:** 12 kvinti (3/2) daju skoro tačno 7 oktava, 3¹² ≈ 2¹⁹; razlika od oko 1,4 % je pitagorejska koma. Najbolja poklapanja daje razvoj log₂3 u verižni razlomak: 2/1, 3/2, 8/5, **19/12**, 65/41, 84/53, … Otuda 12 tonova (19/12), a skale od 41 i 53 tona su precizniji sistemi.
+- Srećko: *„it's freakin frequency“*. Zeta (faze ln p), Kolac (2^a naspram 3^b) i muzika (koma) su tri pojave istog pitanja: koliko blizu mogu da se slože frekvencije prostih brojeva, a da se nikad ne slože tačno.
+
+```bash
+python ritam_paljenje.py    # oko 3 min
+```
