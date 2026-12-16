@@ -59,6 +59,7 @@ Tokom razgovora postulat je preformulisan više puta. Tabela pokazuje sve verzij
 | **Nule su neuništive** | **stoji (teorema)** | Nula je fazni vrtlog sa celobrojnim namotajem +1, a ceo broj se ne menja neprekidno. Kod analitičkih funkcija ne postoje „anti-nule“ koje bi ih poništile. |
 | **0 je referentna tačka i početak** | **stoji** | Završna formulacija razgovora: nula stoji dok se sadržaj kreće u odnosu na nju. |
 | **0 je zvuk** (15. dec) | **stoji** (kao opis) | U talasu je nula istovremeno tišina (amplituda 0), osnovni mod (frekvencija 0) i mesto kroz koje talas prolazi. Visina tona se meri brojanjem prolazaka kroz nulu (*zero-crossing rate*, standardna akustika). Zvuk zete Z(t) je sastavljen od njenih nula: one mu daju ritam i visinu. Vidi `kapric/prosti_u_nule/` (zvuk nule, zvuk iz ponora). |
+| **0 je oslonac (fulkrum)** (15. dec) | **stoji** (kao opis) | Kao oslonac poluge: moment u njemu je nula, a nosi celo opterećenje. Od nje se meri sve, ona se ne pomera, a kroz nju prolazi teret. Srodno: komutator menja smer struje u neutralnoj zoni (napon = 0) i tako održava obrtanje motora; neprekidna promena znaka mora proći kroz nulu (Bolcano). Vidi `razmisljanje.md`, dopuna petom delu. |
 
 **Završni oblik:** *nula je referentna tačka i početak; nepomičan okvir u odnosu na koji se definiše svaka promena; ono oko čega se faza okreće i kroz šta amplituda menja znak.*
 

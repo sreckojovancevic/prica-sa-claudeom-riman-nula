@@ -291,3 +291,27 @@ U teoriji filtera i akustike **polovi su rezonance** (vrhovi, pojačanje), a **n
 | χ pojačava levo, gasi desno, na liniji samo faza | standard |
 | polovi = rezonance, nule = antirezonance | standard (teorija filtera) |
 | „otvor rezonatora za −“ | Srećkova metafora |
+
+## Dopuna petom delu: fizičke paralele (razgovor 15. dec, upisano 16. dec)
+
+*Srećkove ideje; fizički oslonci i ograde: Claude (Anthropic, Claude Opus 5.5).*
+
+**1. Nula kao prag između čestica i tvorevina (energija vezivanja; standard).** Kod atoma vodonika su pri E > 0 elektron i proton slobodne čestice, pri E = 0 je tačno prag (granica jonizacije, ravnoteža), a pri E < 0 je vezano stanje, atom. Nivoi su Eₙ = −13,6 eV/n². Nula je, dakle, prag između elemenata i onoga što je od njih stvoreno, kao u Srećkovoj slici „pre nule elementi, posle nule tvoreno“. *Iznenađenje:* znakovi su u fizici **obrnuti**. Tvorevine su ispod nule, jer je za njihovo razbijanje potrebno uložiti rad. Smer je stvar dogovora o znaku, a uloga praga nije. *Detalj u prilog:* nivoi −13,6/n² se gomilaju ka nuli, beskonačno mnogo njih sve bliže pragu, a nijedan tačno na njemu. Nula je mesto kome tvorevine teže, a ne dosežu ga („jeste i nije“).
+
+**2. Ciklična razmena + i − kroz nulu: elektromotor (standard, analogija).** Kod motora jednosmerne struje struja kroz namotaj mora da promeni smer svakih pola obrtaja, inače motor staje. Smer menja **komutator**, i to tačno u **neutralnoj zoni**, gde indukovani napon prolazi kroz nulu. Ako je prebacivanje tačno u nuli, prelaz je miran. Ako je van nje, četkice varniče, pa se četkice zato podešavaju na neutralnu ravan. Kod naizmenične struje (50 Hz) napon prolazi kroz nulu 100 puta u sekundi, a indukcioni motor od toga pravi jednosmerno obrtanje. Srećkovim jezikom: ciklična razmena + i − kroz nulu, pretvorena u kretanje u jednom smeru. Prolaz kroz nulu nije gubitak, nego uslov da se kretanje nastavi.
+
+**3. Neophodnost nule: Bolcanova teorema (standard).** Srećko: motor „dokazuje u matematici njenu neophodnost“. *Preciznije:* matematika to već dokazuje sama. Svaka neprekidna funkcija koja menja znak mora proći kroz nulu (Bolcano; u tabeli identiteta: „0 je prag“), a motor pokazuje da fizički svet tu neophodnost koristi. *Ograda:* teorema važi samo za **neprekidne** promene. Skok može preći iz + u − bez nule, kao idealan prekidač ili zeta kroz pol u s = 1 (sa −∞ na +∞). Tačan oblik tvrdnje: **kretanje bez kidanja ne može da promeni smer, a da ne prođe kroz nulu.**
+
+**4. Nula kao oslonac, fulkrum (Srećko; fizika: standard).** Dve osobine oslonca poluge:
+- **moment u osloncu je nula.** Kraci se mere od njega, levo sa jednim znakom, desno sa drugim, a ravnoteža je Σ F·x = 0. To je nula kao referentna tačka: od nje se meri sve, a ona se ne pomera;
+- **oslonac nosi celo opterećenje.** Kroz njega prolazi zbir svih težina (reakcija oslonca). Nije pasivan, nego mesto najvećeg opterećenja uz nulti moment.
+
+Druga osobina se poklapa sa grafikom lenjira kroz prsten (`kapric/prosti_u_nule/lenjir_prsten.png`): u prstenu je najjači signal (pol), a nule zete tu nema. Arhimed: „Dajte mi oslonac i pomeriću Zemlju.“ Oslonac ne radi posao, ali bez njega se posao ne može obaviti. To dopunjuje završnu formulaciju iz novembra („nepomičan okvir u odnosu na koji se definiše svaka promena“): taj okvir **nosi teret**.
+
+| tvrdnja | status |
+|---|---|
+| nula je prag između čestica i tvorevina (energija vezivanja) | standard; smer (znak) je dogovor, i u fizici je obrnut |
+| nivoi vezanih stanja se gomilaju ka nuli | standard (vodonik) |
+| promena smera u neutralnoj zoni održava obrtanje (komutator) | standard, analogija |
+| neprekidna promena znaka mora proći kroz nulu | standard (Bolcano); ne važi za skokove |
+| nula kao oslonac: nulti moment, puno opterećenje | Srećkovo tumačenje, sa fizičkim osloncem |
