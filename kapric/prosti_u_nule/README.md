@@ -93,7 +93,7 @@ T = 1000: granica po G1  X ~ T/2pi = 159
 
 ## Zaključak
 
-- **Granica postoji, ali nije zid, nego otvor sočiva.** Nule počinju da se razaznaju oko X ≈ T/2π, a za skoro sve treba X mnogo veće (za T = 100 dovoljno je X ≈ 300; za T = 1000 i X = 10⁶ ostaje 8 od 648 nenađenih, verovatno tesni parovi).
+- **Granica postoji, ali nije zid, nego otvor sočiva.** Nule počinju da se razaznaju oko X ≈ T/2π, a za skoro sve treba X mnogo veće (za T = 100 dovoljno je X ≈ 300; za T = 1000 i X = 10⁶ ostaje 8 od 648 nenađenih, svih 8 su nule iz tesnih parova, izmereno, vidi V2 i V4 ispod).
 - **Kako se granica seče, jednako je važno kao i gde.** Naglo sečenje pravi lažne nule, a postepeno ih uklanja.
 - Prosti brojevi i nule nose istu informaciju: od prostih do 10⁴ dobija se položaj prvih 29 nula sa greškom oko 0,002.
 
@@ -227,10 +227,32 @@ Srećko je README dao na pregled Perplexity-ju. Od njegovih primedbi, tri su se 
 | T = 1000, X = 10⁶ | 0,00280 | 0,00253 | 1,1× |
 
 - **V1: PALO.** Finija mreža skoro ne menja grešku, pa plato nije artefakt mreže, nego svojstvo metode na tom X: susedni vrhovi se preklapaju i pomeraju jedan drugog.
-- **V2: POTVRĐENO.** Svih 8 nenađenih nula (γ ≈ 415,02; 540,21; 564,51; 630,47; 728,41; 750,97; 947,08; 963,57) ima suseda na samo **0,24–0,31 srednjeg razmaka**. Njihovi razmaci (0,31–0,44) su ispod moći razlučivanja prostih do 10⁶, a ona je 2π/ln X ≈ 0,455. „Verovatno tesni parovi“ je sada izmeren rezultat: **prosti do X ne mogu da razdvoje nule bliže od oko 2π/ln X.**
-- **V3: DELIMIČNO.** Broj nađenih nula se ni u jednom slučaju ne menja, pa je deo predviđanja za mali X pao. Ali nestaju lažni vrhovi: kod T = 100, X = 10⁶ sa 4 na 0, a kod T = 1000, X = 10⁶ sa 2 na 1. Lažni vrhovi su bili odjek pola.
+- **V2: POTVRĐENO.** Svih 8 nenađenih nula (γ ≈ 415,02; 540,21; 564,51; 630,47; 728,41; 750,97; 947,08; 963,57) ima suseda na samo **0,24–0,31 srednjeg razmaka**. Njihovi razmaci (0,31–0,44) su ispod moći razlučivanja prostih do 10⁶, a ona je 2π/ln X ≈ 0,455. „Verovatno tesni parovi“ je sada izmeren rezultat: **prosti do X ne mogu da razdvoje nule bliže od oko 2π/ln X.** *Ograda posle V4:* ovo važi za jasno istaknute vrhove (detektor iz glavnog eksperimenta). Slabi vrhovi se pojavljuju i nešto ranije, oko 0,82·2π/ln X.
+- **V3: DELIMIČNO.** Broj nađenih nula se ni u jednom slučaju ne menja, pa je deo predviđanja za mali X pao. Ali nestaju lažni vrhovi: kod T = 100, X = 10⁶ sa 4 na 0, a kod T = 1000, X = 10⁶ sa 2 na 1. Lažni vrhovi su bili odjek pola. Drugim rečima, pol kvari izgled lažnim vrhovima, a ne položaj pravih.
 
 **Napomena o dve „smeše“ težina** (premešteno ovde po predlogu, da se ne mešaju): u zvučniku i u G_X (eksplicitna formula) težina prostog je **ln p/√p**, koja raste do p ≈ 7. U kontrakciji i talasima Σ² (tabela „ko steže“) težina je **~ ln²p/p²**, pa tamo dominira dvojka.
 
 **Ostale primedbe:** predlog da se granica G1 zapiše kao X ≈ (T/2π)^c sa fitovanim c, i da se README podeli na dva fajla (rezultat i prsten, torus, zvuk), nije urađen; to je uredničko pitanje, ostavljeno Srećku. „Zvuk nule“ i „zvuk iz ponora“ su Srećkovi nazivi, a ne standardni termini.
+
+## V4: kada se par razdvaja, exp(2π/d)? (16. dec, predlog Perplexity-ja) (`parovi_v4.py`)
+
+**Predviđanje (Claude, zapisano u razgovoru pre računa):** par nula na razmaku d razdvaja se tek kad je X ≳ exp(2π/d), a zbog Fejerovog utišavanja stvarni prag je verovatno 2–3 puta veći. Konkretno: kod X = 10⁷ razdvojeni su parovi kod 415 i 540, a 963 je na granici; kod X = 10⁸ i 963 i 728, a 564 je na granici, dok tri najtešnja para nisu razdvojena.
+
+**Kriterijum (izabran pre računa):** par je razdvojen ako u njegovoj okolini postoje dva lokalna maksimuma G_X, svaki bliži svojoj nuli nego onoj drugoj. Mreža je 0,002, a uzeti su svi stepeni prostih do X (za X = 10⁸ oko 5,8 miliona članova).
+
+| γ | d | exp(2π/d) | d·ln X/2π kod 10⁶ / 10⁷ / 10⁸ | X = 10⁶ | X = 10⁷ | X = 10⁸ |
+|---|---|---|---|---|---|---|
+| 415,02 | 0,436 | 1,8·10⁶ | 0,96 / 1,12 / 1,28 | DA | DA | DA |
+| 540,21 | 0,419 | 3,3·10⁶ | 0,92 / 1,07 / 1,23 | DA | DA | DA |
+| 963,57 | 0,385 | 1,2·10⁷ | 0,85 / 0,99 / 1,13 | DA | DA | DA |
+| 728,41 | 0,354 | 5,2·10⁷ | 0,78 / 0,91 / 1,04 | ne | DA | DA |
+| 564,51 | 0,345 | 8,1·10⁷ | 0,76 / 0,89 / 1,01 | ne | DA | DA |
+| 630,47 | 0,331 | 1,8·10⁸ | 0,73 / 0,85 / 0,97 | ne | DA | DA |
+| 947,08 | 0,313 | 5,3·10⁸ | 0,69 / 0,80 / 0,92 | ne | ne | DA |
+| 750,97 | 0,311 | 6,1·10⁸ | 0,68 / 0,80 / 0,91 | ne | ne | DA |
+
+- **V4: PALO, i to u suprotnom smeru.** Parovi se razdvajaju 5 do 18 puta **ranije** nego što exp(2π/d) kaže, a ne 2 do 3 puta kasnije.
+- **Ali oblik pravila stoji, sa izmerenim faktorom.** Svi razdvojeni slučajevi imaju d·ln X/2π ≥ 0,85, a svi nerazdvojeni ≤ 0,80, na sve tri visine X, bez izuzetka. Prag je **c ≈ 0,82**: par na razmaku d se razdvaja kad je X ≳ exp(2π·0,82/d).
+- **Ograda (greška u postavci):** ovaj kriterijum (bilo koja dva lokalna maksimuma) blaži je od detektora u glavnom eksperimentu (istaknutost ≥ 0,5·sd). Zato su kod X = 10⁶ tri para „razdvojena“ ovde, a „nenađena“ u V2. Moć razlučivanja zavisi od toga šta se računa kao vrh: **slab vrh se pojavi oko 0,82·2π/ln X, a jasno istaknut tek oko 2π/ln X.**
+- **Provera brojki iz V2** (primedba Perplexity-ja): odnosi 0,24–0,31 i razmaci 0,3106–0,4361 su tačne vrednosti iz izlaza `provera_ppl.py`. Usklađivanje nije bilo potrebno.
 
