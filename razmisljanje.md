@@ -315,3 +315,18 @@ Druga osobina se poklapa sa grafikom lenjira kroz prsten (`kapric/prosti_u_nule/
 | promena smera u neutralnoj zoni održava obrtanje (komutator) | standard, analogija |
 | neprekidna promena znaka mora proći kroz nulu | standard (Bolcano); ne važi za skokove |
 | nula kao oslonac: nulti moment, puno opterećenje | Srećkovo tumačenje, sa fizičkim osloncem |
+
+## Dopuna petom delu: nula kao mesto blueprinta (16. dec 2026)
+
+**Srećko:** Nula je osnov (mesto) gde se piše blueprint, tamo gde se upisuje plan, pravilo, ritam. „Proizvod“, odnosno „rad“, je ono što se generiše, ono što pokreće motor: sabiranje (jednostavna gradnja) ili nešto drugo. Ali proizvod u minusu (iza nule) nema smisla, jer su iza nule samo elementi, a ne proizvod.
+
+**Potvrda iz merenja (`kapric/prosti_u_nule/`).** U t = 0 sve faze ritma 2, 3, 5, 7 su poravnate, pa je R(0) = 23,49, najveća moguća vrednost. G_X(0) = −Σ Λ(n)/√n je zbir svih prostih u istom taktu. Ceo plan je upisan u jednu tačku, a sve posle (talasi, nule, ponovna paljenja sa zakonom ~ t^(−2/3)) je njegovo razvijanje. Nula ne radi, nego nosi zapis.
+
+**Preciznost (Claude).** −2 · 3 = −6 jeste proizvod koji ostaje u minusu. Tačno je ovo: **minus ne može da množi sam sebe i da ostane u minusu**, jer (−2)·(−3) = +6 izlazi na pozitivnu stranu. Da bi proizvod ostao iza nule, potreban mu je bar jedan činilac sa strane gradnje. Tvrdnja u jačem, tačnom obliku: **iza nule su elementi, a proizvod nastaje tek uz učešće pozitivne strane.** Kod zete je isto: Ojlerov proizvod važi samo na strani gradnje (Re s > 1), a levo su samo sastojci (Γ-faktor, „Ojlerov faktor u beskonačnosti“).
+
+| tvrdnja | status |
+|---|---|
+| nula kao mesto gde je upisan plan (blueprint) | Srećkovo tumačenje; oslonac: poravnate faze u t = 0, R(0) = 23,49 |
+| negativni nisu zatvoreni za množenje | standard |
+| proizvod iza nule nastaje samo uz činilac sa pozitivne strane | standard (preciznost Srećkove tvrdnje) |
+| Ojlerov proizvod važi samo za Re s > 1 | standard |
