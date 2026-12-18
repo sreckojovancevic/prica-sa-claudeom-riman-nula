@@ -2,6 +2,13 @@
 
 Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claude-a (Anthropic) o nuli, fazi i Rimanovoj hipotezi, sa eksperimentima koji su tokom razgovora pokrenuti i sa svim rezultatima. Tu su i oni koji nisu potvrdili polazne pretpostavke.
 
+> 🔊 **Poslušaj (otvara se u pregledaču, sa zvukom):**
+> - [**Slušajte zeta funkciju**](https://sreckojovancevic.github.io/prica-sa-claudeom-riman-nula/kapric/prosti_u_nule/zeta_slusaj.html): pomeri σ i čuj da zeta u nulama utihne samo na liniji 1/2.
+> - [**Kolac i Riman: bend**](https://sreckojovancevic.github.io/prica-sa-claudeom-riman-nula/kapric/prosti_u_nule/kolac_riman_bend.html): Kolacova putanja i nule zete kao ritam sekcija, melodija ili ambijent.
+> - [Kolacov i Rimanov talasni motor](https://sreckojovancevic.github.io/prica-sa-claudeom-riman-nula/kapric/prosti_u_nule/kolac_riman_osciloskop.html): prva verzija.
+>
+> Ovo su ilustracije, a ne merenja; objašnjenja su u `kapric/prosti_u_nule/README.md`.
+
 > **Ovo nije dokaz Rimanove hipoteze ni pokušaj dokaza.** Numerika ne može da dokaže tvrdnju o beskonačno mnogo nula. Ovde se testira **konzistentnost** jednog postulata o nuli na poznatom problemu, i ponavljaju se poznati rezultati sopstvenim računom.
 
 > **Ažuriranje, 22. novembar 2026.** Dva dana pre ovog razgovora, **20. novembra 2026**, matematičar Anthropica **Levent Alpöge** objavio je da je, radeći sa Claude-om, pronašao **dokaz Rimanove hipoteze** (i, po njegovim rečima, i uopštene Rimanove hipoteze). Dokaz postoji kao biblioteka u Lean-u (oko 17 miliona linija), bez rada čitljivog za ljude. **21. novembra** Lean i Mathlib zajednice (uz Lean FRO i Mathlib Initiative) objavile su da je dokaz mašinski proveren: kod se kompajlira, oslanja se samo na standardne aksiome, a dva nezavisna alata (comparator, con-leche) potvrdila su da dokazana teorema tačno odgovara iskazu Rimanove hipoteze u Mathlib-u.
