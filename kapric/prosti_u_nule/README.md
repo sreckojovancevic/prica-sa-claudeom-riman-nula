@@ -373,3 +373,11 @@ Claude-ove ispravke Srećkove prve verzije:
 2. Posle „Zaustavi“ i ponovnog „Pokreni“ dron je ostajao nem. Ispravljeno.
 
 *Ograda:* dva motora se ne utiču međusobno, nego samo zvuče zajedno. Stranica je ilustracija („oba su motori frekvencija, ali različiti motori“), a ne merenje.
+
+### Bend: Kolac i Riman u ulogama (`kolac_riman_bend.html`)
+
+Nastavak iste igre, na Srećkovu ideju: Kolac kao **ritam sekcija (bubanj)**, a Riman kao **ambijent, pozadinska melodija**. Stranica dozvoljava i obrnute uloge, pa svaki deo može biti ritam, melodija ili ambijent:
+- **Kolac kao bubanj:** n/2 je bas-bubanj, 3n+1 je doboš, a 1 je činela i predah, posle kog kreće novi talas od N + broj koraka. **Kolac kao melodija:** visina tona prati log₂ n, na izabranoj lestvici.
+- **Riman kao ritam:** prvih 2000 nula (Odlyzko), raspoređenih po odmotanoj visini, pa je u proseku jedna nula po taktu, ali sa stvarnim razmacima. Kratki razmaci (< 0,5) zvuče kao činelica, duži kao tom. Pošto se nule odbijaju (GUE), ritam je neravan, ali se ne zgušnjava. To je ista osobina koju smo merili kao kontrakciju, ovde pretvorena u zvuk. **Riman kao melodija:** svaka nula je jedna nota; razmak do sledeće nule određuje visinu i trajanje. **Riman kao ambijent:** dron prostih, Λ(n)/√n na 110·ln n.
+
+Srećkova ocena posle prvog slušanja: „ovo još i zvuči“. *Ograda* je ista kao gore: motori se ne utiču međusobno, a stranica je ilustracija, ne merenje. Claude je stranicu proverio u Chrome-u bez ekrana (headless; bez grešaka, brojači idu očekivanom brzinom), ali sam zvuk nije mogao da čuje.
