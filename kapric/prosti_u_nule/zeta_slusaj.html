@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slušajte zeta funkciju</title>
+<style>
+  :root { --bg:#0b0f17; --panel:#131a29; --border:#23304a; --text:#e2e8f0; --muted:#94a3b8;
+          --re:#38bdf8; --im:#f472b6; --nula:#facc15; --riman:#a855f7; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; }
+  body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; justify-content:center; padding:20px; }
+  .container { width:100%; max-width:960px; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:24px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+  h1 { font-size:1.4rem; font-weight:600; color:var(--riman); }
+  .subtitle { font-size:.85rem; color:var(--muted); margin-top:4px; max-width:640px; }
+  a.nazad { color:var(--muted); font-size:.85rem; text-decoration:none; border:1px solid var(--border); padding:7px 12px; border-radius:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:16px; }
+  .card { background:rgba(11,15,23,.7); border:1px solid var(--border); border-radius:10px; padding:10px 14px; }
+  .lbl { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+  .val { font-size:1.3rem; font-weight:700; margin-top:3px; font-variant-numeric:tabular-nums; }
+  .ekrani { display:grid; grid-template-columns:260px 1fr; gap:12px; margin-bottom:16px; }
+  @media (max-width:700px) { .ekrani { grid-template-columns:1fr; } }
+  canvas { width:100%; background:#06090f; border:1px solid var(--border); border-radius:12px; display:block; }
+  #xy { height:260px; } #vreme { height:260px; }
+  .cap { font-size:.75rem; color:var(--muted); margin-top:4px; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:16px; }
+  .group { background:rgba(11,15,23,.5); padding:12px; border-radius:10px; border:1px solid var(--border); }
+  label { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin:6px 0; }
+  label span { color:var(--text); font-weight:600; }
+  input[type=range], select { width:100%; }
+  select { background:var(--bg); border:1px solid var(--border); color:var(--text); padding:7px 9px; border-radius:6px; font-size:.95rem; }
+  .row { display:flex; gap:8px; margin-top:8px; }
+  .mali { flex:1; padding:7px; border-radius:8px; border:1px solid var(--border); background:#1e293b; color:var(--text); cursor:pointer; font-size:.85rem; }
+  .chk { display:flex; gap:8px; align-items:center; font-size:.85rem; color:var(--muted); margin-top:8px; }
+  .buttons { display:flex; gap:12px; flex-wrap:wrap; }
+  button.vel { flex:1; min-width:140px; padding:13px 18px; border:none; border-radius:10px; font-size:1rem; font-weight:600; cursor:pointer; }
+  #btnStart { background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff; }
+  #btnStop { background:#1e293b; color:var(--text); border:1px solid var(--border); }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  .note { margin-top:14px; font-size:.78rem; color:var(--muted); line-height:1.55; }
+  .re { color:var(--re); } .im { color:var(--im); } .nu { color:var(--nula); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Slušajte zeta funkciju</h1>
+      <div class="subtitle">Ton od 220 Hz čija jačina prati ζ(σ + it) dok t teče. Na σ = 1/2 ton u nulama potpuno utihne, a čuje se i klik. Pomerite σ sa linije i tišine nestaju.</div>
+    </div>
+    <a class="nazad" href="kolac_riman_bend.html">← Bend</a>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="lbl">σ</div><div class="val" id="vSigma">0.50</div></div>
+    <div class="card"><div class="lbl">t</div><div class="val" id="vT">–</div></div>
+    <div class="card"><div class="lbl">|ζ| sada</div><div class="val" id="vAbs">–</div></div>
+    <div class="card"><div class="lbl">Najmanje |ζ| u prozoru</div><div class="val" id="vMin">–</div></div>
+    <div class="card"><div class="lbl">Prolazi kroz 0</div><div class="val nu" id="vProl">–</div></div>
+    <div class="card"><div class="lbl">Prave nule u prozoru</div><div class="val" id="vPrave">–</div></div>
+  </div>
+
+  <div class="ekrani">
+    <div>
+      <canvas id="xy"></canvas>
+      <div class="cap">Ravan: <span class="re">Re</span> vodoravno, <span class="im">Im</span> uspravno, krst je 0. Na 1/2 tačka klizi po pravoj i prolazi kroz krst; van linije pravi petlje koje ga zaobilaze.</div>
+    </div>
+    <div>
+      <canvas id="vreme"></canvas>
+      <div class="cap"><span class="re">Re</span> i <span class="im">Im</span> od e^{iθ(t)}·ζ(σ + it) kroz ceo prozor; <span class="nu">žute crtice</span> su prave nule (Odlyzko), a bela linija je trenutni t.</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="group">
+      <label>σ (realni deo): <span id="lSigma">0.50</span></label>
+      <input type="range" id="sigma" min="0.20" max="0.80" step="0.01" value="0.50">
+      <div class="row">
+        <button class="mali" data-s="0.30">0,30</button>
+        <button class="mali" data-s="0.45">0,45</button>
+        <button class="mali" data-s="0.50">1/2</button>
+        <button class="mali" data-s="0.55">0,55</button>
+      </div>
+    </div>
+    <div class="group">
+      <label>Prozor visine t</label>
+      <select id="prozor"></select>
+      <label>Brzina: <span id="lBrz">6 t/s</span></label>
+      <input type="range" id="brzina" min="1" max="30" value="6">
+    </div>
+    <div class="group">
+      <label>Jačina: <span id="lJac">70 %</span></label>
+      <input type="range" id="jac" min="0" max="100" value="70">
+      <label class="chk"><input type="checkbox" id="klik" checked> Klik kad |ζ| padne na 0</label>
+      <label class="chk"><input type="checkbox" id="stereo" checked> Stereo: levo Re, desno Im (slušalice)</label>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="vel" id="btnStart">▶ Slušaj</button>
+    <button class="vel" id="btnStop" disabled>■ Stani</button>
+  </div>
+
+  <div class="note">
+    <b>Šta se čuje.</b> Signal je F(t) = e^{iθ(t)}·ζ(σ + it). Ton od 220 Hz dobija jačinu Re F (levo) i Im F (desno); u mono režimu jačina je |F| = |ζ|.
+    <b>Na σ = 1/2</b> F je tačno realan (to je Hardijeva funkcija Z(t)), pa je desni kanal nem, a levi menja znak i <b>u svakoj nuli prolazi kroz tišinu</b>.
+    <b>Van linije</b> F više nije realan: javlja se desni kanal, i |ζ| u ovim prozorima ne pada ispod oko 0,07 (za σ = 0,45) ili 0,33 (za σ = 0,3), pa potpune tišine i klika nema.
+    <br><b>Šta je teorema, a šta Riman.</b> Da je Z(t) realna na liniji 1/2 sledi iz funkcionalne jednačine i važi za svako t. Rimanova hipoteza tvrdi nešto drugo: da |ζ| pada na nulu <i>samo</i> na liniji. Ovde se to vidi u šest prozora (t od 56 do 509, ukupno 264 nule), što je ilustracija, a ne dokaz.
+    <br><b>Računanje.</b> Približna funkcionalna jednačina sa N = ⌊√(t/2π)⌋ članova, a χ(s) ≈ (t/2π)^{1/2−σ}·e^{−2iθ(t)}. Na liniji je dodat prvi Riman–Zigelov popravni član; sa njim se broj prolazaka kroz 0 tačno poklapa sa pravim nulama u svih šest prozora. Svaki prozor je izabran tako da je N u njemu stalno, pa nema skokova. Van linije vrednosti su približne (isti popravni član, greška reda t^(−1/4)), ali dovoljno tačne da se vidi da |ζ| ne prolazi kroz nulu.
+    <br>Ideja: Srećko Jovančević („Slušajte zeta funkciju“). Kod: Claude (Anthropic).
+  </div>
+</div>
+
+<script>
+const NULE = [14.1347,21.022,25.0109,30.4249,32.9351,37.5862,40.9187,43.3271,48.0052,49.7738,52.9703,56.4462,59.347,60.8318,65.1125,67.0798,69.5464,72.0672,75.7047,77.1448,79.3374,82.9104,84.7355,87.4253,88.8091,92.4919,94.6513,95.8706,98.8312,101.3179,103.7255,105.4466,107.1686,111.0295,111.8747,114.3202,116.2267,118.7908,121.3701,122.9468,124.2568,127.5167,129.5787,131.0877,133.4977,134.7565,138.116,139.7362,141.1237,143.1118,146.001,147.4228,150.0535,150.9253,153.0247,156.1129,157.5976,158.85,161.189,163.0307,165.5371,167.1844,169.0945,169.912,173.4115,174.7542,176.4414,178.3774,179.9165,182.2071,184.8745,185.5988,187.2289,189.4162,192.0267,193.0797,195.2654,196.8765,198.0153,201.2648,202.4936,204.1897,205.3947,207.9063,209.5765,211.6909,213.3479,214.547,216.1695,219.0676,220.7149,221.4307,224.007,224.9833,227.4214,229.3374,231.2502,231.9872,233.6934,236.5242,237.7698,239.5555,241.0492,242.8233,244.0709,247.137,248.102,249.5737,251.0149,253.07,255.3063,256.3807,258.6104,259.8744,260.8051,263.5739,265.5579,266.615,267.9219,269.9704,271.4941,273.4596,275.5875,276.452,278.2507,279.2293,282.4651,283.2112,284.836,286.6674,287.9119,289.5799,291.8463,293.5584,294.9654,295.5733,297.9793,299.8403,301.6493,302.6967,304.8644,305.7289,307.2195,310.1095,311.1651,312.4278,313.9853,315.4756,317.7348,318.8531,321.1601,322.1446,323.467,324.8629,327.4439,329.0331,329.9532,331.4745,333.6454,334.2114,336.8419,338.34,339.8582,341.0423,342.0549,344.6617,346.3479,347.2727,349.3163,350.4084,351.8786,353.4889,356.0176,357.1513,357.9527,359.7438,361.2894,363.3313,364.736,366.2127,367.9936,368.9684,370.0509,373.0619,373.8649,375.8259,376.3241,378.4367,379.873,381.4845,383.4435,384.9561,385.8613,387.2229,388.8461,391.4561,392.2451,393.4277,395.5829,396.3819,397.9187,399.9851,401.8392,402.8619,404.2364,405.1344,407.5815,408.9472,410.5139,411.9723,413.2627,415.0188,415.4552,418.3877,419.8614,420.6438,422.0767,423.7166,425.0699,427.2088,428.1279,430.3287,431.3013,432.1386,433.8892,436.161,437.5817,438.6217,439.9184,441.6832,442.9045,444.3193,446.8606,447.4417,449.1485,450.1269,451.4033,453.9867,454.9747,456.3284,457.9039,459.5134,460.0879,462.0654,464.0573,465.6715,466.5703,467.439,469.536,470.7737,472.7992,473.8352,475.6003,476.769,478.0753,478.9422,481.8303,482.8348,483.8514,485.5391,486.5287,488.3806,489.6618,491.3988,493.3144,493.958,495.3588,496.4297,498.5808,500.3091,501.6044,502.2763,504.4998,505.4152,506.4642,508.8007,510.2642,511.5623,512.6231,513.669,515.4351,517.5897,518.2342];
+const $ = id => document.getElementById(id);
+const SR = 44100, NOSAC = 220, EPS = 0.02;
+
+const PROZORI = [3, 4, 5, 6, 7, 8].map(N => ({ N, a: 2 * Math.PI * N * N + 0.01, b: 2 * Math.PI * (N + 1) * (N + 1) - 0.01 }));
+PROZORI.forEach((p, i) => {
+  const k = NULE.filter(g => g > p.a && g < p.b).length;
+  p.prave = k;
+  const o = document.createElement('option');
+  o.value = i; o.textContent = `t od ${p.a.toFixed(0)} do ${p.b.toFixed(0)} (${k} nula)`;
+  if (p.N === 4) o.selected = true;
+  $('prozor').appendChild(o);
+});
+
+function theta(t) { return t / 2 * Math.log(t / (2 * Math.PI)) - t / 2 - Math.PI / 8 + 1 / (48 * t) + 7 / (5760 * t * t * t); }
+
+// F(t) = e^{iθ}ζ(σ+it) približnom funkcionalnom jednačinom + Riman–Zigel C0
+function F(t, s, N, LN) {
+  const th = theta(t);
+  let ar = 0, ai = 0, br = 0, bi = 0;
+  for (let n = 1; n <= N; n++) {
+    const ln = LN[n], c = Math.cos(t * ln), d = Math.sin(t * ln);
+    const m1 = Math.exp(-s * ln), m2 = Math.exp((s - 1) * ln);
+    ar += m1 * c; ai -= m1 * d;      // n^{-s}
+    br += m2 * c; bi += m2 * d;      // n^{s-1}
+  }
+  const ct = Math.cos(th), st = Math.sin(th), X = Math.pow(t / (2 * Math.PI), 0.5 - s);
+  let re = ct * ar - st * ai + X * (ct * br + st * bi);
+  let im = ct * ai + st * ar + X * (ct * bi - st * br);
+  const q = Math.sqrt(t / (2 * Math.PI)), p = q - N;
+  let den = Math.cos(2 * Math.PI * p);
+  if (Math.abs(den) < 1e-6) den = den < 0 ? -1e-6 : 1e-6;
+  re += (N % 2 ? 1 : -1) * Math.pow(q, -0.5) * Math.cos(2 * Math.PI * (p * p - p - 1 / 16)) / den;
+  return [re, im];
+}
+
+let ac = null, master = null, izvor = null, svira = false, anim = null;
+let pod = null;            // izračunat prozor
+let pocetak = 0, tPocetni = 0;
+
+function izracunaj() {
+  const pr = PROZORI[+$('prozor').value], s = +$('sigma').value, v = +$('brzina').value;
+  const LN = [0]; for (let n = 1; n <= pr.N; n++) LN.push(Math.log(n));
+  // tačke za crtanje i normalizacija
+  const M = 3000, re = new Float32Array(M), im = new Float32Array(M);
+  let mx = 0, mn = Infinity;
+  for (let i = 0; i < M; i++) {
+    const t = pr.a + (pr.b - pr.a) * i / (M - 1);
+    const [r, j] = F(t, s, pr.N, LN); re[i] = r; im[i] = j;
+    const ab = Math.hypot(r, j); if (ab < mn) mn = ab;
+    const [r5] = F(t, 0.5, pr.N, LN); mx = Math.max(mx, Math.abs(r5), ab);
+  }
+  // zvuk
+  const trajanje = (pr.b - pr.a) / v, n = Math.floor(trajanje * SR);
+  const buf = ac.createBuffer(2, n, SR), L = buf.getChannelData(0), R = buf.getChannelData(1);
+  const stereo = $('stereo').checked, klik = $('klik').checked, sk = 0.9 / mx;
+  let prolazi = 0, prev = Infinity, opada = false, minAbs = Infinity;
+  const korak = Math.max(1, Math.round(SR / (v * 400)));   // F na ~400 tačaka po jedinici t, između linearno
+  let f0 = F(pr.a, s, pr.N, LN), f1 = f0, i0 = 0;
+  for (let i = 0; i < n; i++) {
+    if (i % korak === 0) {
+      f0 = f1; i0 = i;
+      f1 = F(pr.a + (i + korak) / SR * v, s, pr.N, LN);
+      const ab = Math.hypot(f0[0], f0[1]);
+      minAbs = Math.min(minAbs, ab);
+      if (ab > prev) { if (opada && prev < EPS) { prolazi++; if (klik) dodajKlik(L, R, i - korak); } opada = false; }
+      else opada = true;
+      prev = ab;
+    }
+    const u = (i - i0) / korak, r = f0[0] + (f1[0] - f0[0]) * u, j = f0[1] + (f1[1] - f0[1]) * u;
+    const c = Math.sin(2 * Math.PI * NOSAC * i / SR);
+    if (stereo) { L[i] += sk * r * c; R[i] += sk * j * c; }
+    else { const a = sk * Math.hypot(r, j) * c; L[i] += a; R[i] += a; }
+  }
+  pod = { pr, s, v, re, im, sk, buf, trajanje, prolazi, minAbs: Math.min(minAbs, mn) };
+  $('vMin').textContent = pod.minAbs.toFixed(3);
+  $('vProl').textContent = prolazi;
+  $('vPrave').textContent = pr.prave;
+}
+function dodajKlik(L, R, i0) {
+  const d = Math.floor(0.006 * SR);
+  for (let k = 0; k < d && i0 + k < L.length; k++) {
+    const x = 0.35 * Math.exp(-k / (d / 5)) * Math.sin(2 * Math.PI * 2200 * k / SR);
+    L[i0 + k] += x; R[i0 + k] += x;
+  }
+}
+
+function trenutniT() {
+  if (!pod || !svira) return null;
+  const el = ((ac.currentTime - pocetak) % pod.trajanje + pod.trajanje) % pod.trajanje;
+  return pod.pr.a + el * pod.v;
+}
+function pusti(odT) {
+  if (izvor) { try { izvor.stop(); } catch (e) {} izvor.disconnect(); }
+  izvor = ac.createBufferSource(); izvor.buffer = pod.buf; izvor.loop = true; izvor.connect(master);
+  const off = Math.max(0, Math.min(pod.trajanje - 0.01, (odT - pod.pr.a) / pod.v));
+  pocetak = ac.currentTime - off; izvor.start(0, off);
+}
+let odlozeno = null;
+function promena() {
+  $('lSigma').textContent = (+$('sigma').value).toFixed(2); $('vSigma').textContent = (+$('sigma').value).toFixed(2);
+  $('lBrz').textContent = $('brzina').value + ' t/s';
+  if (!ac) return;
+  clearTimeout(odlozeno);
+  odlozeno = setTimeout(() => {
+    const t = trenutniT();
+    const isti = pod && PROZORI[+$('prozor').value] === pod.pr;
+    izracunaj();
+    if (svira) pusti(isti && t !== null ? t : pod.pr.a);
+  }, 120);
+}
+['sigma', 'brzina', 'prozor', 'stereo', 'klik'].forEach(id => $(id).addEventListener('input', promena));
+$('jac').addEventListener('input', () => { $('lJac').textContent = $('jac').value + ' %'; if (master) master.gain.value = +$('jac').value / 100; });
+document.querySelectorAll('.mali').forEach(b => b.addEventListener('click', () => { $('sigma').value = b.dataset.s; promena(); }));
+
+// crtanje
+const xy = $('xy'), cxy = xy.getContext('2d'), vr = $('vreme'), cvr = vr.getContext('2d');
+function vel() { [xy, vr].forEach(c => { c.width = c.clientWidth * devicePixelRatio; c.height = c.clientHeight * devicePixelRatio; }); }
+addEventListener('resize', vel); vel();
+function crtaj() {
+  anim = requestAnimationFrame(crtaj);
+  if (!pod) return;
+  const t = trenutniT() ?? pod.pr.a, M = pod.re.length, pr = pod.pr;
+  const idx = Math.round((t - pr.a) / (pr.b - pr.a) * (M - 1));
+  // ravan
+  let w = xy.width, h = xy.height, sc = Math.min(w, h) * 1.2 * pod.sk;   // uvećano oko 0 (krst)
+  cxy.fillStyle = '#06090f'; cxy.fillRect(0, 0, w, h);
+  cxy.strokeStyle = 'rgba(250,204,21,.7)'; cxy.lineWidth = 1.5 * devicePixelRatio;
+  cxy.beginPath(); cxy.moveTo(w / 2 - 10, h / 2); cxy.lineTo(w / 2 + 10, h / 2); cxy.moveTo(w / 2, h / 2 - 10); cxy.lineTo(w / 2, h / 2 + 10); cxy.stroke();
+  const rep = Math.round(M * 4 / (pr.b - pr.a));       // poslednje ~4 jedinice t
+  for (let k = Math.max(0, idx - rep); k < idx; k++) {
+    const a = (k - idx + rep) / rep;
+    cxy.strokeStyle = `rgba(168,85,247,${a})`; cxy.lineWidth = 2 * devicePixelRatio;
+    cxy.beginPath(); cxy.moveTo(w / 2 + pod.re[k] * sc, h / 2 - pod.im[k] * sc); cxy.lineTo(w / 2 + pod.re[k + 1] * sc, h / 2 - pod.im[k + 1] * sc); cxy.stroke();
+  }
+  if (idx >= 0 && idx < M) {
+    cxy.fillStyle = '#fff'; cxy.beginPath(); cxy.arc(w / 2 + pod.re[idx] * sc, h / 2 - pod.im[idx] * sc, 4 * devicePixelRatio, 0, 7); cxy.fill();
+    $('vAbs').textContent = Math.hypot(pod.re[idx], pod.im[idx]).toFixed(3);
+  }
+  $('vT').textContent = t.toFixed(2);
+  // vreme
+  w = vr.width; h = vr.height;
+  cvr.fillStyle = '#06090f'; cvr.fillRect(0, 0, w, h);
+  cvr.strokeStyle = 'rgba(148,163,184,.25)'; cvr.lineWidth = 1; cvr.beginPath(); cvr.moveTo(0, h / 2); cvr.lineTo(w, h / 2); cvr.stroke();
+  cvr.strokeStyle = 'rgba(250,204,21,.8)';
+  NULE.forEach(g => { if (g > pr.a && g < pr.b) { const x = (g - pr.a) / (pr.b - pr.a) * w; cvr.beginPath(); cvr.moveTo(x, h / 2 - 8); cvr.lineTo(x, h / 2 + 8); cvr.stroke(); } });
+  [[pod.re, '#38bdf8'], [pod.im, '#f472b6']].forEach(([arr, boja]) => {
+    cvr.strokeStyle = boja; cvr.lineWidth = 1.5 * devicePixelRatio; cvr.beginPath();
+    for (let k = 0; k < M; k++) { const x = k / (M - 1) * w, y = h / 2 - arr[k] * pod.sk * h * 0.45; k ? cvr.lineTo(x, y) : cvr.moveTo(x, y); }
+    cvr.stroke();
+  });
+  const xt = (t - pr.a) / (pr.b - pr.a) * w;
+  cvr.strokeStyle = '#fff'; cvr.beginPath(); cvr.moveTo(xt, 0); cvr.lineTo(xt, h); cvr.stroke();
+}
+
+$('btnStart').addEventListener('click', () => {
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination); }
+  if (ac.state === 'suspended') ac.resume();
+  master.gain.value = +$('jac').value / 100;
+  izracunaj(); svira = true; pusti(pod.pr.a);
+  $('btnStart').disabled = true; $('btnStop').disabled = false;
+  cancelAnimationFrame(anim); crtaj();
+});
+$('btnStop').addEventListener('click', () => {
+  svira = false; if (izvor) { try { izvor.stop(); } catch (e) {} }
+  $('btnStart').disabled = false; $('btnStop').disabled = true;
+});
+</script>
+</body>
+</html>

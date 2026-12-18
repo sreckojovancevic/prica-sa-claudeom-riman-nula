@@ -381,3 +381,23 @@ Nastavak iste igre, na Srećkovu ideju: Kolac kao **ritam sekcija (bubanj)**, a 
 - **Riman kao ritam:** prvih 2000 nula (Odlyzko), raspoređenih po odmotanoj visini, pa je u proseku jedna nula po taktu, ali sa stvarnim razmacima. Kratki razmaci (< 0,5) zvuče kao činelica, duži kao tom. Pošto se nule odbijaju (GUE), ritam je neravan, ali se ne zgušnjava. To je ista osobina koju smo merili kao kontrakciju, ovde pretvorena u zvuk. **Riman kao melodija:** svaka nula je jedna nota; razmak do sledeće nule određuje visinu i trajanje. **Riman kao ambijent:** dron prostih, Λ(n)/√n na 110·ln n.
 
 Srećkova ocena posle prvog slušanja: „ovo još i zvuči“. *Ograda* je ista kao gore: motori se ne utiču međusobno, a stranica je ilustracija, ne merenje. Claude je stranicu proverio u Chrome-u bez ekrana (headless; bez grešaka, brojači idu očekivanom brzinom), ali sam zvuk nije mogao da čuje.
+
+### Slušajte zeta funkciju (`zeta_slusaj.html`, 18. dec 2026)
+
+Srećko je na osciloskopu bend stranice video uzanu prugu oko sredine i pitao da li je to 1/2. **Nije:** pruga je bila samo jačina zvuka iz koda, a ta stranica uopšte ne zna za realni deo nula. Da bi se 1/2 zaista videla i čula, napravljena je posebna stranica (Srećkov naziv: „Slušajte zeta funkciju“; link je na vrhu bend stranice):
+- Signal je F(t) = e^{iθ(t)}·ζ(σ + it). Ton od 220 Hz dobija jačinu Re F (levi kanal) i Im F (desni kanal), a σ se bira klizačem.
+- **Na σ = 1/2** F je realan (Hardijeva Z(t)): desni kanal je nem, a levi **u svakoj nuli prolazi kroz tišinu**, uz klik. **Van linije** javlja se Im, i |ζ| ne pada na nulu, pa nema ni tišine ni klika.
+- Ravan Re–Im: na 1/2 tačka klizi po pravoj kroz 0; van linije pravi petlje oko nje.
+
+**Provera (Chrome bez ekrana, šest prozora t ∈ [56, 509], N = ⌊√(t/2π)⌋ stalno u prozoru):**
+
+| σ | prolazi kroz 0 | najmanje \|ζ\| |
+|---|---|---|
+| 0,50 | 17, 27, 38, 49, 60, 73 = **264**, tačno koliko i pravih nula (Odlyzko) | 0,000 |
+| 0,45 | 0 | 0,066–0,086 |
+| 0,55 | 0 | 0,055–0,069 |
+| 0,30 | 0 | 0,33–0,50 |
+
+Bez Riman–Zigelovog popravnog člana u dva prozora fale po dve nule (36 od 38 i 71 od 73); sa njim se sve poklapa. **Ograde:** da je Z(t) realna na 1/2 je teorema (funkcionalna jednačina) i važi za svako t. Rimanova hipoteza je tvrdnja da |ζ| pada na nulu *samo* na liniji, a ovde je to prikazano samo u šest prozora, kao ilustracija. Vrednosti van linije su približne (približna funkcionalna jednačina, χ po Stirlingu, isti popravni član kao na liniji).
+
+Usput ispravljeno na bend stranici: početna nula veća od 2000 (Srećko je uneo 9000) tiho je skakala na kraj liste. Sada se ograniči na 1999, uz poruku.
