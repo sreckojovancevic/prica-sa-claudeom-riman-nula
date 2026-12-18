@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kolacov i Rimanov Talasni Motor</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131a29;
+    --border: #23304a;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #a855f7;
+    --pause: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  .container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+  h1 { font-size: 1.4rem; font-weight: 600; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { font-size: 0.85rem; color: var(--muted); }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: rgba(11, 15, 23, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .stat-value.active { color: var(--accent); }
+  .stat-value.pause { color: var(--pause); }
+  .stat-value.points { color: var(--accent2); }
+
+  canvas {
+    width: 100%;
+    height: 260px;
+    background: #06090f;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .control-group {
+    background: rgba(11, 15, 23, 0.5);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+  label span { color: var(--text); font-weight: 600; }
+  input[type="number"], input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+  input[type="number"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .checkbox-row input { width: 18px; height: 18px; accent-color: var(--accent2); cursor: pointer; }
+
+  .buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  button {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  button:active { transform: scale(0.98); }
+  #btnStart { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #04101a; }
+  #btnStop { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
+  #btnStop:disabled, #btnStart:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .log-bar {
+    margin-top: 16px;
+    padding: 10px 14px;
+    background: #06090f;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>Kolacov i Rimanov Talasni Motor</h1>
+      <div class="subtitle">FM sinteza sa predahom na jedinici i akumulacijom poena</div>
+      <div class="subtitle">Dva motora frekvencija, ali različiti motori: zvuk Kolacove putanje i dron prostih (Λ(n)/√n na ln n). Ne utiču jedan na drugi.</div>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Trenutni broj (n)</div>
+      <div class="stat-value active" id="valCurrent">27</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Status talasa</div>
+      <div class="stat-value" id="valStatus">Spremno</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Poeni runde</div>
+      <div class="stat-value points" id="valRoundPts">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Ukupno poena</div>
+      <div class="stat-value points" id="valTotalPts">0</div>
+    </div>
+  </div>
+
+  <canvas id="oscilloscope"></canvas>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Početni broj (N):</label>
+      <input type="number" id="inputStartN" value="27" min="2" max="9999999">
+    </div>
+
+    <div class="control-group">
+      <label>Brzina takta (ms): <span id="lblStepMs">110 ms</span></label>
+      <input type="range" id="inputStepMs" min="30" max="350" value="110">
+    </div>
+
+    <div class="control-group">
+      <label>Predah na 1 (ms): <span id="lblPauseMs">450 ms</span></label>
+      <input type="range" id="inputPauseMs" min="100" max="1500" step="50" value="450">
+    </div>
+
+    <div class="control-group">
+      <label>Rimanov pozadinski dron:</label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chkRiemann" checked>
+        <span>Uključi Rimanov talas (ln p)</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button id="btnStart">▶ Pokreni talas</button>
+    <button id="btnStop" disabled>■ Zaustavi</button>
+  </div>
+
+  <div class="log-bar" id="logBar">Putanja: čekam pokretanje...</div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let analyser = null;
+  let collatzOsc = null;
+  let collatzGain = null;
+  let riemannGain = null;
+  let riemannOscs = [];
+  let isRunning = false;
+  let timerId = null;
+  let animId = null;
+
+  // Stanje motora
+  let currentN = 27;
+  let startOfRoundN = 27;
+  let roundPoints = 0;
+  let totalPoints = 0;
+  let inPause = false;
+  let pathHistory = [];
+
+  const elCurrent = document.getElementById('valCurrent');
+  const elStatus = document.getElementById('valStatus');
+  const elRoundPts = document.getElementById('valRoundPts');
+  const elTotalPts = document.getElementById('valTotalPts');
+  const elLog = document.getElementById('logBar');
+
+  const inputStartN = document.getElementById('inputStartN');
+  const inputStepMs = document.getElementById('inputStepMs');
+  const inputPauseMs = document.getElementById('inputPauseMs');
+  const chkRiemann = document.getElementById('chkRiemann');
+  const btnStart = document.getElementById('btnStart');
+  const btnStop = document.getElementById('btnStop');
+
+  inputStepMs.addEventListener('input', () => {
+    document.getElementById('lblStepMs').textContent = inputStepMs.value + ' ms';
+  });
+  inputPauseMs.addEventListener('input', () => {
+    document.getElementById('lblPauseMs').textContent = inputPauseMs.value + ' ms';
+  });
+  chkRiemann.addEventListener('change', () => {
+    if (riemannGain && audioCtx) {
+      riemannGain.gain.setTargetAtTime(chkRiemann.checked ? 0.14 : 0.0, audioCtx.currentTime, 0.08);
+    }
+  });
+
+  function nToFreq(n) {
+    return 110 * (1 + 0.45 * Math.log2(Math.max(1, n)));
+  }
+
+  function setupAudio() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.connect(audioCtx.destination);
+
+    // 1. Kolacov FM oscilator
+    collatzOsc = audioCtx.createOscillator();
+    collatzOsc.type = 'sine';
+    collatzGain = audioCtx.createGain();
+    collatzGain.gain.value = 0;
+
+    collatzOsc.connect(collatzGain);
+    collatzGain.connect(analyser);
+    collatzOsc.start();
+
+    // 2. Rimanov dron: strana prostih iz eksplicitne formule,
+    //    zbir po n <= 49 sa Λ(n) != 0 (prosti i njihovi stepeni),
+    //    frekvencija 110·ln n, amplituda Λ(n)/√n (Λ(p^k) = ln p).
+    //    Vreme u zvuku igra ulogu visine t na kritičnoj liniji.
+    const clanovi = [];
+    for (let n = 2; n <= 49; n++) {
+      let m = n, p = 0;
+      for (let d = 2; d <= m; d++) { if (m % d === 0) { p = d; while (m % d === 0) m /= d; break; } }
+      if (m === 1) clanovi.push({ n: n, a: Math.log(p) / Math.sqrt(n) });  // n = p^k
+    }
+    const zbir = clanovi.reduce((s, c) => s + c.a, 0);
+    riemannGain = audioCtx.createGain();
+    riemannGain.gain.value = chkRiemann.checked ? 0.14 : 0.0;
+    riemannGain.connect(analyser);
+
+    riemannOscs = clanovi.map(c => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 110 * Math.log(c.n);
+      g.gain.value = (c.a / zbir) * 1.6;
+      osc.connect(g);
+      g.connect(riemannGain);
+      osc.start();
+      return osc;
+    });
+  }
+
+  function stepEngine() {
+    if (!isRunning) return;
+
+    const now = audioCtx.currentTime;
+    const stepDuration = parseInt(inputStepMs.value, 10) / 1000;
+    const pauseDuration = parseInt(inputPauseMs.value, 10) / 1000;
+
+    if (inPause) {
+      // Završen predah: koristi poene da pokrene novi talas!
+      inPause = false;
+      const bonus = Math.max(1, roundPoints);
+      currentN = startOfRoundN + bonus;
+      startOfRoundN = currentN;
+      roundPoints = 0;
+      pathHistory = [currentN];
+
+      elStatus.textContent = 'Novi talas (+' + bonus + ')';
+      elStatus.className = 'stat-value active';
+      elCurrent.textContent = currentN;
+      elRoundPts.textContent = '0';
+      elLog.textContent = 'Putanja: ' + pathHistory.join(' → ');
+
+      const freq = nToFreq(currentN);
+      collatzOsc.frequency.setTargetAtTime(freq, now, 0.015);
+      collatzGain.gain.cancelScheduledValues(now);
+      collatzGain.gain.setValueAtTime(0.45, now);
+      collatzGain.gain.exponentialRampToValueAtTime(0.12, now + stepDuration * 0.9);
+
+      timerId = setTimeout(stepEngine, stepDuration * 1000);
+      return;
+    }
+
+    // Provera da li smo stigli do 1 (PREDAH)
+    if (currentN === 1) {
+      inPause = true;
+      elStatus.textContent = 'PREDAH (1)';
+      elStatus.className = 'stat-value pause';
+      elCurrent.textContent = '1';
+
+      // Utišaj Kolacov talas za vreme predaha
+      collatzGain.gain.cancelScheduledValues(now);
+      collatzGain.gain.setTargetAtTime(0.0001, now, 0.03);
+
+      timerId = setTimeout(stepEngine, pauseDuration * 1000);
+      return;
+    }
+
+    // Sledeći Kolacov korak
+    if (currentN % 2 === 0) {
+      currentN = Math.floor(currentN / 2);
+    } else {
+      currentN = 3 * currentN + 1;
+    }
+
+    roundPoints += 1;
+    totalPoints += 1;
+    pathHistory.push(currentN);
+    if (pathHistory.length > 18) pathHistory.shift();
+
+    elCurrent.textContent = currentN;
+    elRoundPts.textContent = roundPoints;
+    elTotalPts.textContent = totalPoints;
+    elStatus.textContent = currentN === 1 ? 'Udar u 1!' : 'Osciluje';
+    elStatus.className = 'stat-value active';
+    elLog.textContent = 'Putanja: ' + pathHistory.join(' → ');
+
+    // Glatka promena frekvencije (FM) + puls amplitude
+    const freq = nToFreq(currentN);
+    collatzOsc.frequency.setTargetAtTime(freq, now, 0.012);
+    collatzGain.gain.cancelScheduledValues(now);
+    collatzGain.gain.setValueAtTime(0.45, now);
+    collatzGain.gain.exponentialRampToValueAtTime(0.12, now + stepDuration * 0.9);
+
+    timerId = setTimeout(stepEngine, stepDuration * 1000);
+  }
+
+  // Crtanje osciloskopa uživo
+  const canvas = document.getElementById('oscilloscope');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = canvas.clientWidth * window.devicePixelRatio;
+    canvas.height = canvas.clientHeight * window.devicePixelRatio;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function drawOscilloscope() {
+    animId = requestAnimationFrame(drawOscilloscope);
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.fillStyle = 'rgba(6, 9, 15, 0.35)';
+    ctx.fillRect(0, 0, w, h);
+
+    // Srednja linija
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, h / 2);
+    ctx.lineTo(w, h / 2);
+    ctx.stroke();
+
+    if (!analyser || !isRunning) return;
+
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    analyser.getByteTimeDomainData(dataArray);
+
+    ctx.lineWidth = 2.5 * window.devicePixelRatio;
+    ctx.strokeStyle = inPause ? '#f59e0b' : '#38bdf8';
+    ctx.beginPath();
+
+    const sliceWidth = w / bufferLength;
+    let x = 0;
+    for (let i = 0; i < bufferLength; i++) {
+      const v = dataArray[i] / 128.0;
+      const y = (v * h) / 2;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      x += sliceWidth;
+    }
+    ctx.lineTo(w, h / 2);
+    ctx.stroke();
+  }
+
+  btnStart.addEventListener('click', () => {
+    if (isRunning) return;
+    const parsedN = parseInt(inputStartN.value, 10);
+    currentN = isNaN(parsedN) || parsedN < 2 ? 27 : parsedN;
+    startOfRoundN = currentN;
+    roundPoints = 0;
+    totalPoints = 0;
+    inPause = false;
+    pathHistory = [currentN];
+
+    elCurrent.textContent = currentN;
+    elRoundPts.textContent = '0';
+    elTotalPts.textContent = '0';
+    elStatus.textContent = 'Osciluje';
+    elStatus.className = 'stat-value active';
+    elLog.textContent = 'Putanja: ' + currentN;
+
+    if (!audioCtx) setupAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    isRunning = true;
+    btnStart.disabled = true;
+    btnStop.disabled = false;
+
+    const now = audioCtx.currentTime;
+    const stepDuration = parseInt(inputStepMs.value, 10) / 1000;
+    collatzOsc.frequency.setValueAtTime(nToFreq(currentN), now);
+    collatzGain.gain.setValueAtTime(0.45, now);
+    collatzGain.gain.exponentialRampToValueAtTime(0.12, now + stepDuration * 0.9);
+
+    // ispravka: posle Zaustavi dron je ostajao nem
+    riemannGain.gain.cancelScheduledValues(now);
+    riemannGain.gain.setTargetAtTime(chkRiemann.checked ? 0.14 : 0.0, now, 0.05);
+
+    timerId = setTimeout(stepEngine, stepDuration * 1000);
+    drawOscilloscope();
+  });
+
+  btnStop.addEventListener('click', () => {
+    isRunning = false;
+    clearTimeout(timerId);
+    cancelAnimationFrame(animId);
+    if (collatzGain && audioCtx) {
+      collatzGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.02);
+    }
+    if (riemannGain && audioCtx) {
+      riemannGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.02);
+    }
+    elStatus.textContent = 'Zaustavljeno';
+    elStatus.className = 'stat-value';
+    btnStart.disabled = false;
+    btnStop.disabled = true;
+  });
+</script>
+</body>
+</html>

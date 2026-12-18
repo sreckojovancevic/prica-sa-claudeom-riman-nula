@@ -361,3 +361,15 @@ python faza_ritma.py ../milion/scan_milion.npz   # F1-F3 (oko 1 s)
 ```bash
 python ritam_paljenje.py    # oko 3 min
 ```
+
+## Kolacov i Rimanov talasni motor (18. dec 2026, Srećkova igra) (`kolac_riman_osciloskop.html`)
+
+Interaktivna stranica (otvara se u pregledaču, sa zvukom) koju je napravio Srećko: „nešto sam se sprdao“. Dva motora se čuju zajedno, a osciloskop ih crta uživo:
+- **Kolacov motor:** visina tona prati broj na putanji (≈ log₂ n). Na 1 je **predah**, a zatim kreće novi talas od N + broj koraka prethodne runde. To je Srećkovo pravilo „odušak, pa ponovno paljenje“; nije deo Kolacove hipoteze.
+- **Rimanov dron:** zbir sinusa frekvencija 110·ln n, sa amplitudama Λ(n)/√n, za n ≤ 49 (prosti i njihovi stepeni). Vreme u zvuku igra ulogu visine t na kritičnoj liniji, pa je to strana prostih iz eksplicitne formule, „zvučnik“ iz `zvucnik_2357.wav`, samo sa više prostih.
+
+Claude-ove ispravke Srećkove prve verzije:
+1. Amplitude drona su bile 1/√p, pa je najglasnija bila dvojka. Po eksplicitnoj formuli amplituda je ln p/√p, pa je najglasnija **sedmica** (0,735; zatim 11, 5 i 13). Dodati su i stepeni prostih (4, 8, 9, 16, 25, 27, 32, 49).
+2. Posle „Zaustavi“ i ponovnog „Pokreni“ dron je ostajao nem. Ispravljeno.
+
+*Ograda:* dva motora se ne utiču međusobno, nego samo zvuče zajedno. Stranica je ilustracija („oba su motori frekvencija, ali različiti motori“), a ne merenje.
