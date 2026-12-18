@@ -3,9 +3,9 @@
 Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claude-a (Anthropic) o nuli, fazi i Rimanovoj hipotezi, sa eksperimentima koji su tokom razgovora pokrenuti i sa svim rezultatima. Tu su i oni koji nisu potvrdili polazne pretpostavke.
 
 > 🔊 **Poslušaj (otvara se u pregledaču, sa zvukom):**
-> - [**Slušajte zeta funkciju**](https://sreckojovancevic.github.io/prica-sa-claudeom-riman-nula/kapric/prosti_u_nule/zeta_slusaj.html): pomeri σ i čuj da zeta u nulama utihne samo na liniji 1/2.
-> - [**Kolac i Riman: bend**](https://sreckojovancevic.github.io/prica-sa-claudeom-riman-nula/kapric/prosti_u_nule/kolac_riman_bend.html): Kolacova putanja i nule zete kao ritam sekcija, melodija ili ambijent.
-> - [Kolacov i Rimanov talasni motor](https://sreckojovancevic.github.io/prica-sa-claudeom-riman-nula/kapric/prosti_u_nule/kolac_riman_osciloskop.html): prva verzija.
+> - [**Slušajte zeta funkciju**](https://raw.githack.com/sreckojovancevic/prica-sa-claudeom-riman-nula/main/kapric/prosti_u_nule/zeta_slusaj.html): pomeri σ i čuj da zeta u nulama utihne samo na liniji 1/2.
+> - [**Kolac i Riman: bend**](https://raw.githack.com/sreckojovancevic/prica-sa-claudeom-riman-nula/main/kapric/prosti_u_nule/kolac_riman_bend.html): Kolacova putanja i nule zete kao ritam sekcija, melodija ili ambijent.
+> - [Kolacov i Rimanov talasni motor](https://raw.githack.com/sreckojovancevic/prica-sa-claudeom-riman-nula/main/kapric/prosti_u_nule/kolac_riman_osciloskop.html): prva verzija.
 >
 > Ovo su ilustracije, a ne merenja; objašnjenja su u `kapric/prosti_u_nule/README.md`.
 
