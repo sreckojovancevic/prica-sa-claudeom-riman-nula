@@ -1,0 +1,21 @@
+1. Kodiranje jedne decimalne cifre
+   ceil(log2 10) = 4 bita (dužina koda), 2^4 = 16 kombinacija
+   log2 10 = 3.3219 bita (količina informacije)
+   broj 7 kao jedna od 10 cifara: 3.32 bita
+   broj 7 kao jedan od brojeva 1-100: 6.64 bita
+   broj 7 kao ishod kocke: 2.58 bita
+
+2. Masa i Landauer
+   4 m_e = 3.6437534856e-30 kg
+   k_B T ln2 na 300 K = 2.871e-21 J po bitu; za 4 bita 1.148e-20 J
+   maseni ekvivalent 4 k_B T ln2 / c^2 = 1.278e-37 kg
+
+3. Klasični radijus elektrona (geometrijska vežba)
+   V*_e = 9.373e-44 m^3, 4 V*_e = 3.749e-43 m^3 = 3.749e-37 cm^3
+   1 cm^3 / (4 V*_e) = 2.667e+36  (oko 1.1e+37 bita)
+
+4. Gornje granice za 1 cm^3 (bez modela nosača)
+   poluprečnik sfere zapremine 1 cm^3: R = 0.620 cm
+   holografska granica A/(4 l_P^2 ln2) = 6.68e+65 bita
+   Bekenstein, 1 g mase-energije: 2 pi R E/(hbar c ln2) = 1.60e+38 bita
+   masa crne rupe Švarcšildovog poluprečnika R: 4.18e+24 kg (oko 0.7 Zemljinih masa)

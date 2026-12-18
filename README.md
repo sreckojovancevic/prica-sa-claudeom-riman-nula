@@ -29,6 +29,8 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 > - Novi identiteti nule u tabeli: **0 je zvuk** i **0 je oslonac**. Fizičke paralele (prag vezivanja, komutator, Bolcano) su u `razmisljanje.md`.
 > - **Negativna strana zete i aritmetika** (`kapric/negativna_strana/`): ζ(1−k) = −B_k/k. Ritam 2·3·5·7 se javlja i levo od nule, u imeniocima (210 deli imenilac za svako k deljivo sa 12), a brojioci nose neregularne proste (691, 3617, 37…), čiju veličinu mere teoreme iz Lean fajlova koje je doneo Srećko. Te teoreme ne mogu ni da potvrde ni da obore RH, jer se tiču vrednosti van kritične trake, a ne nula. Svih pet predviđanja je potvrđeno, ali to su poznate teoreme. Zapisana je i Claude-ova greška u prvoj verziji testa.
 
+> **Ažuriranje, 18. decembar 2026.** Stranice sa zvukom (okvir „Poslušaj“ gore), i nova grana **„Težina broja“** (`kapric/tezina_broja/`, Srećkov tekst): može li u 1 cm³ da stane beskonačno mnogo brojeva? Matematički može, fizički ne. Holografska granica daje najviše oko 6,7·10⁶⁵ bitova, bez ikakvog modela nosača. Uz to: razlika između dužine koda (4 bita po cifri) i količine informacije (3,32 bita), i Srećkova paralela „n + 1 je pravilo bez kraja, a prostor ima kapacitet sa krajem“.
+
 ---
 
 ## Autori
