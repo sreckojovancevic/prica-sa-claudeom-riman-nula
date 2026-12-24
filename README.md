@@ -38,6 +38,12 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 > - **Asimetrija prema Kolacu:** RH bi, ako je netačna, pala na jednoj nuli van linije, a nju bi konačna provera mogla da nađe. RH je dakle *oboriva* konačnom proverom, ali nije *dokaziva* njome (logički je ekvivalentna tvrdnji oblika „za svako n važi proverljiv uslov“, npr. Robinova nejednakost). Kod Kolaca divergentna putanja se u konačnoj kutiji ne može ni uhvatiti, jer samo „udari u zid“ (`kolac_u_kutiji` u tezina-broja).
 > - Kutija tako razdvaja tvrdnje na one koje konačan nosač može da obori i one koje ne može ni to. *(Srećko: pitanje; Claude: analiza.)*
 
+> **Ažuriranje, 24. decembar 2026.**
+> - **Stanje RH:** posle mašinske provere od 21. novembra, Lean i Mathlib zajednica izjavila je punu sigurnost u ispravnost Alpögeovog dokaza. Postoji i prvi pregledni rad koji dokaz objašnjava ljudima (W. D. Banks, *The Alpöge–Claude proof of the Riemann hypothesis*, arXiv:2612.09198). Ljudska recenzija i objava u časopisu su u toku. Status: **mašinski potvrđen dokaz, ljudska recenzija u toku.** Za kutiju to znači: RH je i dalje oboriva samo u principu, a ako dokaz izdrži, nijedna kutija nikad neće pasti ([tezina-broja](https://github.com/sreckojovancevic/tezina-broja), „Riman u kutiji“, i novi „Goldbah u kutiji“).
+> - **Dva omotača i šum između njih** (`kapric/pi/`): zeta ima omotač od malih prostih (**ritam 210**, faktori za 2, 3, 5, 7) i omotač od „beskonačnog prostog“ (**π i Γ**, Tejt 1950). Oba oblikuju pejzaž, ali nijedan ne određuje gde je koja nula. Između njih je šum od svih ostalih prostih (Bor–Jesen, Selberg), a nule su mesta gde taj šum tačno poništi omotač. *(Srećkova slutnja „π deluje kao omotač, kao 210“; tačna je u ovom smislu.)*
+> - **Kako zvuči:** ostatak zete van omotača 210 je **ružičasti šum** (nagib spektra −1,04; izvođenje daje −1), a decimale π su **beli šum** (0,00). Zeta zvuči kao more, π kao sneg na starom televizoru. To je razlika GUE prema Poissonu, samo čujna.
+> - **π i nule:** π je u zeti kao pravilo (ζ(2) = π²/6), a ne kao obrazac. Cifre π i decimale nula poklapaju se koliko i slučajno (10,18 %), a ritmovi su suprotni: nule se odbijaju, ponavljanja u π su nasumična.
+
 ---
 
 ## Autori

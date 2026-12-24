@@ -1,0 +1,52 @@
+# π, zeta i dva omotača (21–23. dec 2026)
+
+Pitanja i slike su Srećkove, a račun, kod i ograde Claude-ove. Sve je provereno pokretanjem, i kod Claude-a i na Srećkovom računaru (Felix).
+
+## 1. Ponavljanja u decimalama π (`nestookoPi.py`)
+
+Decimale π su razvijene duž ispravljene kružnice, a pik je postavljen na svako mesto gde se cifra ponovi bar 3 puta (Srećkova ideja i funkcije, Claude dodao pokretanje i kontrolu).
+
+| dužina niza | π (100 000 decimala) | slučajne cifre | očekivano |
+|---|---|---|---|
+| 3 | 814 | 834 | ~810 |
+| 4 | 81 | 79 | ~81 |
+| 5 | 10 | 5 | ~8 |
+| 6 | 1 (999999 na 762. decimali, Fajnmanova tačka) | 0 | ~0,8 |
+
+π se po ponavljanjima ne razlikuje od slučajnih cifara. *Ograda:* položaj pika na kružnici je samo dogovor, jer je indeks cifre razvučen na dužinu luka. Ponavljanja zavise od baze 10: u drugoj bazi nema iste Fajnmanove tačke.
+
+## 2. π i nule zete (`nestookoPi_zeta.py`)
+
+| provera | rezultat |
+|---|---|
+| ζ(2) = π²/6, ζ(4) = π⁴/90 | tačno na 20 decimala (Ojler 1734): π je u zeti kao **pravilo** |
+| decimale visina 5000 nula prema decimalama π, cifra po cifra | 10,18 % poklapanja (slučaj 10 %): nema veze |
+| udeo malih razmaka (< 0,25) | nule zete **0,94 %** (odbijanje, GUE ~1,6 %); pikovi u π **18,2 %**, slučajne cifre 18,9–22,9 % (Poisson ~22 %) |
+
+Ritmovi su suprotni: nule se odbijaju, a ponavljanja u π padaju nasumično.
+
+## 3. Dva omotača i šum između njih
+
+- **Omotač od malih prostih (ritam 210):** faktori zete za 2, 3, 5, 7 (`../prosti_u_nule/README.md`, „Zeta naspram ritma 210“). Diktiraju visine talasa i lokalnu gustinu nula, ali ne i gde je koja nula.
+- **Omotač od „beskonačnog prostog“ (π i Γ):** u ξ(s) = ½ s(s−1) π^(−s/2) Γ(s/2) ζ(s) faktor π^(−s/2) Γ(s/2) je Ojlerov faktor arhimedovskog mesta (Tejtova teza, 1950). On uklanja trivijalne nule (sin(πs/2) u funkcionalnoj jednačini), ispravlja rast i daje ogledalo ξ(s) = ξ(1−s), ali ne određuje gde su Rimanove nule. *(Srećkova slutnja: „π deluje kao omotač, kao ritam 210“; tačna je u ovom smislu.)*
+- **Šum između omotača i zete:** svi ostali prosti (11, 13, …), od kojih je svaki rotacija e^(−it·ln p). Oni se ponašaju kao nezavisni slučajni okreti (Bor–Jesen), a log|ζ(½+it)| je približno Gausov šum sa rasipanjem ½·log log t (Selberg). Nule su mesta gde taj šum tačno poništi omotač.
+
+## 4. Kako zvuči taj šum (`ostatak_zvuk.py`, `pi_zvuk.py`)
+
+| zvuk | nagib spektra snage | vrsta šuma |
+|---|---|---|
+| ostatak zete: Σ cos(t ln p)/√p za proste 11 … 5·10⁶ | **−1,04** | ružičasti (1/f) |
+| decimale π, jedna cifra po uzorku | **0,00** | beli |
+
+**Izvođenje pre merenja:** frekvencija talasa je ln p, a snaga 1/p. Prostih oko frekvencije f ima ~eᶠ/f po jedinici, pa je snaga po jedinici frekvencije (eᶠ/f)·e⁻ᶠ = 1/f. Integral daje log log t, isto kao Selbergov zakon. Merenje se slaže sa izvođenjem.
+
+Zeta zvuči ružičasto, kao more ili vodopad, a decimale π belo, kao sneg na starom televizoru. To je razlika GUE prema Poissonu, samo čujna. *Ograda:* „π decimale kao radijacija“ (Srećko) je slika istog obrasca, savršeno određen zakon čija realizacija izgleda kao šum, a ne isti objekat. U zračenju crnog tela učestvuje π kao broj (Štefan–Bolcman: Γ(4)ζ(4) = π⁴/15), a ne njegove decimale.
+
+```bash
+python nestookoPi.py            # 1) ponavljanja (~7 s)
+python nestookoPi_zeta.py       # 2) π i nule (pip install mpmath python-flint; ~20 s)
+python ostatak_zvuk.py          # 4) ostatak_zete.wav i beli_sum_isti_opseg.wav (numpy)
+python pi_zvuk.py               # 4) decimale_pi.wav (pip install gmpy2)
+```
+
+Isti pejzaž u 3D (|ζ| i |ξ| jedno pored drugog, bezdani, stubovi i ogledalo) napravljen je kao posebna stranica u Claude-u i nije deo repoa.
