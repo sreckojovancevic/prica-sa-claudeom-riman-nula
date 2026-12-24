@@ -51,11 +51,30 @@ Zeta zvuči ružičasto, kao more ili vodopad, a decimale π belo, kao sneg na s
 
 *Srećkova slika (24. dec):* „Ako je ružičasto, možemo reći ljubav.“ Ružičasti šum (1/f) je zvuk živih stvari: otkucaji srca, disanje, reka, muzika. Ako je beli šum prazan kanal, ružičasti je onaj u kome nešto kuca. Zeta zvuči kao ljubav, a decimale π kao televizor koji niko ne gleda. *(Slika, ne tvrdnja. U Lean ne ide.)* *Ograda:* „π decimale kao radijacija“ (Srećko) je slika istog obrasca, savršeno određen zakon čija realizacija izgleda kao šum, a ne isti objekat. U zračenju crnog tela učestvuje π kao broj (Štefan–Bolcman: Γ(4)ζ(4) = π⁴/15), a ne njegove decimale.
 
+## 5. Zvuk ranog svemira (`cmb_zvuk.py`)
+
+*Srećkova ideja (24. dec):* ako je deo televizijskog snega zvuk univerzuma, kako zvuči sam univerzum, i da li ima veze sa decimalama π?
+
+Spektar temperature kosmičkog pozadinskog zračenja (CMB) izračunat je programom CAMB, sa parametrima Planck 2018, i pretvoren u zvuk. Multipol ℓ postaje frekvencija ℓ Hz, a snaga je D_ℓ, ista veličina koja se crta na Planckovim graficima. Faze su slučajne, jer je CMB gausovsko slučajno polje.
+
+> 🔊 [**cmb_rani_svemir.wav**](https://raw.githack.com/sreckojovancevic/prica-sa-claudeom-riman-nula/main/kapric/pi/zvuk/cmb_rani_svemir.wav): akustični pikovi na ℓ = **220, 536, 813, 1126, 1421**. Zvučni talasi u vrućoj plazmi, 380 000 godina posle Velikog praska, čuju se kao šumni akord sa dubokim osnovnim tonom.
+
+| zvuk | spektar | potpis |
+|---|---|---|
+| decimale π | ravan (nagib 0,00) | beli šum, bez strukture |
+| ostatak zete | 1/f (nagib −1,04) | ružičasti, šum koji pamti |
+| rani svemir | pikovi na 220, 536, 813… | akord, šum sa tonovima |
+
+**Šta pokaz pokazuje.** Univerzum ne zvuči kao decimale π. Svaki od tri šuma ima svoj potpis, pa π nije izvor zvuka univerzuma. **Korelacija** decimala π sa stvarnim snegom ili sa Planckovom mapom neba bila bi nulti test, a očekivani ishod je nula u okviru šuma 1/√N: kosmički fotoni stižu nasumično i ne nose cifre π. Taj test traži prave Planckove mape (nekoliko GB), pa ovde nije urađen.
+
+*Ograde:* preslikavanje ℓ → Hz je izbor; to što prvi pik pada na 220 Hz, odnosno ton A3, posledica je tog izbora, a ne prirode. Ideja zvučnog prikaza CMB-a nije nova; najpoznatije su Big Bang Acoustics M. Whittlea.
+
 ```bash
 python nestookoPi.py            # 1) ponavljanja (~7 s)
 python nestookoPi_zeta.py       # 2) π i nule (pip install mpmath python-flint; ~20 s)
 python ostatak_zvuk.py          # 4) ostatak_zete.wav i beli_sum_isti_opseg.wav (numpy)
 python pi_zvuk.py               # 4) decimale_pi.wav (pip install gmpy2)
+python cmb_zvuk.py              # 5) cmb_rani_svemir.wav (pip install camb)
 ```
 
 Isti pejzaž u 3D (|ζ| i |ξ| jedno pored drugog, bezdani, stubovi i ogledalo) napravljen je kao posebna stranica u Claude-u i nije deo repoa.
