@@ -40,7 +40,16 @@ Ritmovi su suprotni: nule se odbijaju, a ponavljanja u π padaju nasumično.
 
 **Izvođenje pre merenja:** frekvencija talasa je ln p, a snaga 1/p. Prostih oko frekvencije f ima ~eᶠ/f po jedinici, pa je snaga po jedinici frekvencije (eᶠ/f)·e⁻ᶠ = 1/f. Integral daje log log t, isto kao Selbergov zakon. Merenje se slaže sa izvođenjem.
 
-Zeta zvuči ružičasto, kao more ili vodopad, a decimale π belo, kao sneg na starom televizoru. To je razlika GUE prema Poissonu, samo čujna. *Ograda:* „π decimale kao radijacija“ (Srećko) je slika istog obrasca, savršeno određen zakon čija realizacija izgleda kao šum, a ne isti objekat. U zračenju crnog tela učestvuje π kao broj (Štefan–Bolcman: Γ(4)ζ(4) = π⁴/15), a ne njegove decimale.
+Zeta zvuči ružičasto, kao more ili vodopad, a decimale π belo, kao sneg na starom televizoru.
+
+> 🔊 **Poslušaj** (otvara se u pregledaču):
+> - [**ostatak_zete.wav**](https://raw.githack.com/sreckojovancevic/prica-sa-claudeom-riman-nula/main/kapric/pi/zvuk/ostatak_zete.wav): zeta van omotača 210, ružičasti šum, duboko kao more (100–643 Hz, jer ln p raste sporo)
+> - [**decimale_pi.wav**](https://raw.githack.com/sreckojovancevic/prica-sa-claudeom-riman-nula/main/kapric/pi/zvuk/decimale_pi.wav): 352 800 decimala π, jedna cifra po uzorku. **Zvuči kao sneg na starom televizoru bez signala.** *(Srećkovo zapažanje, 23. dec.)*
+> - [beli_sum_isti_opseg.wav](https://raw.githack.com/sreckojovancevic/prica-sa-claudeom-riman-nula/main/kapric/pi/zvuk/beli_sum_isti_opseg.wav): kontrola, beli šum u istom opsegu kao ostatak zete, da se čuje razlika između 1/f i ravnog spektra
+
+**Zašto π zvuči kao televizor.** Sneg na analognom televizoru bez signala je uglavnom toplotni šum prijemnika i atmosfere, a mali deo, često se navodi oko 1 %, je kosmičko pozadinsko zračenje iz ranog svemira. Taj šum ima ravan spektar, kao i decimale π, i zato se po zvuku ne razlikuju. *Ograda:* sličnost je u statistici (oba su beli šum), a ne u poreklu. Decimale π nisu izvor snega, niti kosmičko zračenje nosi cifre π. To je razlika GUE prema Poissonu, samo čujna.
+
+*Srećkova slika (24. dec):* „Ako je ružičasto, možemo reći ljubav.“ Ružičasti šum (1/f) je zvuk živih stvari: otkucaji srca, disanje, reka, muzika. Ako je beli šum prazan kanal, ružičasti je onaj u kome nešto kuca. Zeta zvuči kao ljubav, a decimale π kao televizor koji niko ne gleda. *(Slika, ne tvrdnja. U Lean ne ide.)* *Ograda:* „π decimale kao radijacija“ (Srećko) je slika istog obrasca, savršeno određen zakon čija realizacija izgleda kao šum, a ne isti objekat. U zračenju crnog tela učestvuje π kao broj (Štefan–Bolcman: Γ(4)ζ(4) = π⁴/15), a ne njegove decimale.
 
 ```bash
 python nestookoPi.py            # 1) ponavljanja (~7 s)
