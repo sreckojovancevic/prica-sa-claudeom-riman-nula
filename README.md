@@ -44,6 +44,12 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 > - **Kako zvuči:** ostatak zete van omotača 210 je **ružičasti šum** (nagib spektra −1,04; izvođenje daje −1), a decimale π su **beli šum** (0,00). Zeta zvuči kao more, π kao sneg na starom televizoru. To je razlika GUE prema Poissonu, samo čujna.
 > - **π i nule:** π je u zeti kao pravilo (ζ(2) = π²/6), a ne kao obrazac. Cifre π i decimale nula poklapaju se koliko i slučajno (10,18 %), a ritmovi su suprotni: nule se odbijaju, ponavljanja u π su nasumična.
 
+> **Božić, 25. decembar 2026.**
+> - **Hardijev talas Z(t).** Na pravoj ½ ogledalo s → 1 − s i konjugacija s → s̄ se poklapaju (1 − s̄ = s samo za Re s = ½). Kad se poništi faza θ(t) = arg Γ(¼ + it/2) − (t/2)·log π, a to je opet π-Γ omotač, ostaje **realan talas** Z(t) = e^(iθ(t))·ζ(½ + it), i nule su tačno njegovi **prolasci kroz nulu** (Hardi 1914; tako se nule i danas broje). *Srećko:* „nula kuka jer joj neko ne da da se okrene.“ Precizno: na realnoj pravoj jedini okret je za pola kruga (promena znaka, e^(iπ) = −1), i on mora kroz nulu. Simetrija ±t u `kapric/prosti_u_nule/pojas_pol.png` je isti par: nula ½ + iγ i njen odraz ½ − iγ. U G_X je nula **vrh** (logaritamski izvod), a u Z(t) **prolaz**. Izbliza je svaka nula ista (prava kroz nulu, naboj 1), ali se put između nula ne ponavlja.
+> - **ζ = omotač × skup nula.** ζ(s) = ξ(0)·∏(1 − s/ρ) / [½ s(s−1)·π^(−s/2)·Γ(s/2)]: proizvod po nulama je nacrt (Adamar), a imenilac omotač (π, Γ, pol). Svaka nula nosi otisak **svih** prostih, a svaki prost **svih** nula. *Srećkove slike:* **rolat** (fil su nule, testo omotač), **ekstruder** (matrica je ogledalo ξ(s) = ξ(1−s), isti simetričan presek na svakoj visini, a sve rupe su na osi matrice) i **crevo za navodnjavanje** (prosti su pritisak, raspored rupa kalup, a šav na ½ zakon kalupa). Slike, ne tvrdnje.
+> - **Kosinusna teorema, porodice prostih i pet soba** (`kapric/kosinus/`): i kao mera nemogućeg trougla; uglovi 90° i 120° razvrstavaju proste (4k + 1, 3k + 1) i odgovaraju jedinim dvema savršenim mrežama, kvadratnoj i trougaonoj; trougao kao fiksator; i Srećkovo rešenje zagonetke pet soba posle 25 godina: rupa kroz papir, odnosno Ojler na Ojleru.
+> - **Kutija za nule** (Lojd 10¹²⁰, zid za jednu nulu oko 10²⁴¹–10³⁹⁰, težina jedne nule, kraj u crnoj rupi) i **definicija Osnovne Nule** („početak koji u sebi nosi nacrt celine“) zapisani su u [tezina-broja](https://github.com/sreckojovancevic/tezina-broja).
+
 ---
 
 ## Autori
