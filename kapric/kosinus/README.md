@@ -45,3 +45,22 @@ Na ravnom papiru zadatak je **nemoguć** (Ojler, 1736). Prostor sa neparnim broj
 U jeziku Principa: **pravilo (parnost) važi bez izuzetka, ali je primena ograničena sistemom (ravan).** Kad promeniš sistem, menja se primena, a ne pravilo.
 
 *Think outside the box.* Izraz potiče od zagonetke devet tačaka (Sem Lojd, 1914): 4 linije moguće su samo ako izađu van kvadrata. Čak i uz savet „izađite van“ većina je ne reši (Vajsberg i Alba, 1981). Srećko je na jednom matematičkom IRC kanalu danima čekao rešenje, a kad je napisao „izađite iz pravougaonika“, svaki odgovor posle nekoliko sekundi bio je „3D“. **Najteže je videti zid; kad se imenuje, izlaz je očigledan** (funkcionalna fiksiranost, Dunker; Einstellung efekat, Lučins 1942). Pravila daju strukturu i slobodu, ali sama za sebe ne znaju. Uz to važi i „dok radi, ne diraj“, ali treba znati gde je zid.
+
+## 5. Polinomi i naselje zeta funkcija (25. dec, uveče)
+
+*Srećko:* svaki polinom mora negde da ima nulu; može li se zeta shvatiti kao osnova za gradnju polinomnih polja?
+
+- **Svaki polinom ima nulu, ali u ℂ** (osnovna teorema algebre: stepen n daje tačno n nula). U ℝ ne mora: x² + 1 nema realnu nulu, ima samo ±i.
+- **Zeta je „polinom“ sa beskonačno mnogo nula:** Adamarov proizvod ξ(s) = ξ(0)·∏(1 − s/ρ) je rastavljanje po nulama produženo u beskonačnost. Ojler je to uradio sa sinusom, sin(πx)/(πx) = ∏(1 − x²/n²), i dobio ζ(2) = π²/6.
+- **Svako polinomno polje ima svoju zetu** (Dedekindovu), koja se rastavlja na Rimanovu zetu i L-funkcije. ζ_ℚ(i)(s) = ζ(s)·L(s, χ₄), gde je χ₄ porodica **4k + 1** iz odeljka 2 (5 = (2 + i)(2 − i)); Ajzenštajnova zeta nosi porodicu **3k + 1**. Rimanova zeta je zeta najjednostavnijeg polja ℚ i sastavni deo svih ostalih.
+- *Srećkove slike:* **3D zgrada**: prizemlje je Rimanova zeta, spratovi L-funkcije, stanovi polja. Zatim **naselje**: svako polje je zgrada, sve stoje na istom tlu, a Lenglendsov program je urbanistički plan celog naselja, odnosno tvrdnja da sve L-funkcije dolaze iz istog izvora (automorfne forme). Delovi plana su dokazani (Vajls za Fermaa), a celina je otvorena. Slike, ne tvrdnje.
+- **Konačna polja:** za polinomske jednačine nad konačnim poljima zeta je racionalna funkcija (kao Kolacova 1/(1 − z³)), a analog Rimanove hipoteze tamo je **dokazan** (Delinj, 1974).
+
+## 6. Trinarna zeta (25. dec, kasno uveče)
+
+*Srećko:* ako je zeta deo binarne podele, kakva bi bila trinarna? (povod: sovjetski balansirani trinarni računar Setunj, 1958, cifre −1, 0, +1)
+
+- **Zeta sama ne zavisi od baze**, a svi koeficijenti su joj +1 („jednocifrena“).
+- **Obrnuta zeta je trinarna:** 1/ζ(s) = Σ μ(n)/nˢ, gde Mebijusova funkcija μ(n) uzima samo **+1, −1, 0** (0 kad se neki prost ponavlja). Mebijus, 1832, više od veka pre Setunja.
+- **Zeta „mod 3“ je trinarna po ritmu:** L(s, χ₃) = 1 − 1/2ˢ + 0 + 1/4ˢ − 1/5ˢ + 0 + …, koeficijenti kruže kao (+1, −1, 0). To je porodica 3k + 1 i trougaona mreža.
+- Binarna podela (+1, −1, bez nule) ima svog predstavnika u Liuvilovoj funkciji λ(n). Trinarna dodaje **nulu kao treće stanje**, a nula je tu mesto ponavljanja, odnosno faza između. Više o tritu, Setunju i vremenu: [vreme-tumacenje](https://github.com/sreckojovancevic/vreme-tumacenje).
