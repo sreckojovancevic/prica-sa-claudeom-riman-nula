@@ -29,7 +29,7 @@ Ritmovi su suprotni: nule se odbijaju, a ponavljanja u π padaju nasumično.
 
 - **Omotač od malih prostih (ritam 210):** faktori zete za 2, 3, 5, 7 (`../prosti_u_nule/README.md`, „Zeta naspram ritma 210“). Diktiraju visine talasa i lokalnu gustinu nula, ali ne i gde je koja nula.
 - **Omotač od „beskonačnog prostog“ (π i Γ):** u ξ(s) = ½ s(s−1) π^(−s/2) Γ(s/2) ζ(s) faktor π^(−s/2) Γ(s/2) je Ojlerov faktor arhimedovskog mesta (Tejtova teza, 1950). On uklanja trivijalne nule (sin(πs/2) u funkcionalnoj jednačini), ispravlja rast i daje ogledalo ξ(s) = ξ(1−s), ali ne određuje gde su Rimanove nule. *(Srećkova slutnja: „π deluje kao omotač, kao ritam 210“; tačna je u ovom smislu.)*
-- **Šum između omotača i zete:** svi ostali prosti (11, 13, …), od kojih je svaki rotacija e^(−it·ln p). Oni se ponašaju kao nezavisni slučajni okreti (Bor–Jesen), a log|ζ(½+it)| je približno Gausov šum sa rasipanjem ½·log log t (Selberg). Nule su mesta gde taj šum tačno poništi omotač.
+- **Šum između omotača i zete:** svi ostali prosti (11, 13, …), od kojih je svaki rotacija e^(−it·ln p). Oni se ponašaju kao nezavisni slučajni okreti (Bor–Jesen), a log|ζ(½+it)| je približno Gausov šum sa rasipanjem ½·log log t (Selberg). Nule su mesta gde taj šum **preokrene** omotač: amplituda dodirne nulu, a faza skoči za π. Omotač se nikad ne poništava, jer Γ nema nula (ispravka 29. dec, vidi odeljak 6).
 
 ## 4. Kako zvuči taj šum (`ostatak_zvuk.py`, `pi_zvuk.py`)
 
@@ -78,3 +78,29 @@ python cmb_zvuk.py              # 5) cmb_rani_svemir.wav (pip install camb)
 ```
 
 Isti pejzaž u 3D (|ζ| i |ξ| jedno pored drugog, bezdani, stubovi i ogledalo) napravljen je kao posebna stranica u Claude-u i nije deo repoa.
+
+## 6. Spoj: nula kao var omotača i šuma (`gram_spoj.py`, 29. dec 2026)
+
+*Srećkova pitanja:* da li su nule mesta gde prosti poništavaju omotač, ili su u tim trenucima same deo omotača, pa omotač uvek postoji? Ako je nula var (spoj, *weld*), da li ostavlja trag pri oscilaciji, ili se tačka izmesti, ili omotač sam pravi oscilaciju?
+
+**Faktorijel je u zeti.** U ξ(s) = ½ s(s−1) π^(−s/2) **Γ(s/2)** ζ(s) faktor Γ(s/2) je faktorijel (s/2 − 1)!. Njegovi polovi su na mestima trivijalnih nula (−2, −4, …), pa su trivijalne nule otisak faktorijela. Faza iz videa sa Re i Im je faza faktorijela: θ(t) = arg Γ(¼ + it/2) − (t/2) ln π, a iz nje dolazi glatko brojanje, **N(t) = θ(t)/π + 1 + S(t)**: deo θ/π + 1 je od faktorijela, a S(t) od prostih.
+
+**Omotač se ne poništava.** Γ nema nijednu nulu: na kritičnoj pravoj ζ = e^(−iθ)·Z(t), i u nuli je Z = 0, a omotač ostaje netaknut. Reč „poništavanje“ (ranija formulacija u odeljku 3) bila je pogrešna slika.
+
+**Nule su zavarene za mrežu omotača.** Gramove tačke gₙ su mesta gde faza faktorijela pređe nπ, bez ijednog prostog broja:
+
+| prvih 5000 nula | rezultat |
+|---|---|
+| nula broj n u svom Gramovom polju (gₙ₋₁, gₙ] | **4638 (92,8 %)** |
+| prosečan pomak od gₙ | **−0,50 razmaka**, tačno sredina polja |
+| najveći pomak | 1,36 razmaka |
+
+Nule nisu iste tačke kao tačke omotača, ali svaka sedi u polju koje je odredio faktorijel, a prosti je pomeraju unutar polja (S(t)). *Ograda:* Gramov zakon nije teorema i na većim visinama sve češće ne važi; u proseku važi tačno, jer S(t) u proseku iznosi nula.
+
+**Dva opisa iste oscilacije.** (1) ζ = e^(−iθ)·Z(t): faza teče glatko, a amplituda Z prolazi kroz nulu iz + u −, kao klatno. (2) ζ = |Z|·e^(i(−θ + π·[Z<0])): amplituda samo dodirne nulu, a **faza u nuli skoči za tačno π**, pa okret pravi omotač. Opisi su matematički isti; razlika je samo gde stoji znak minus. Opis 2 je doslovno Srećkov postulat: **nula je faza.**
+
+**Var bez šava.** Kriva ζ(½+it) prolazi kroz koordinatni početak glatko, jer su sve poznate nule jednostruke (ζ′ ≠ 0): blizu nule ζ(s) ≈ ζ′(ρ)(s − ρ), samo okret i razvlačenje, bez ivice. Šav (prelom krive, skok faze 2π) ostavila bi samo dvostruka nula, a takva nije nađena.
+
+**Spoj tri sloja (odeljak 3):** šum ostalih prostih odlučuje **kada** amplituda pređe nulu, a omotač u tom trenutku preokrene fazu za π. Nula pripada omotaču, koji joj daje polje, i prostima, koji daju tačno mesto u polju: spoj, a ne poništavanje.
+
+*Usput (Srećko, 29. dec):* 0! = 1! = 1, jer je 1 neutralni element množenja, pa je prazan proizvod 1; isto je prazan zbir 0. Kad se ništa ne primeni, ostaje identitet operacije.
