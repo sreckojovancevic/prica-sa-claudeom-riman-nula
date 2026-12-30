@@ -40,6 +40,34 @@ Primer koji to pokazuje broj po broj. Jezik 1: za jednačinu y² + y = x³ − x
 - **Uloga u analogiji sa atomom:** u kvantnom haosu nivoi energije (spektralne linije atoma ili jezgra) odgovaraju **nulama**, a prosti odgovaraju **periodičnim orbitama** klasičnog sistema, sa periodima ln p. Prosti nisu linije spektra, nego ritmovi kretanja koje te linije stvara.
 - **Granica:** t u zeti nema jedinicu, pa „ista frekvencija kao atom“ u hercima nema smisla. Isti je **oblik** (formula traga: nivoi ↔ orbite), a ne brojna vrednost.
 
+## 5. Test: frekvencija po frekvenciju, atom ↔ prost (`atom_ln2.py`)
+
+*Srećkova pitanja:* koji atom ima istu frekvenciju kao neki prost, može li se napraviti paralelni *match* (elemenata je konačno mnogo), i ako je vodonik baza, može li se svaki atom svesti na ln 2? *Srećko:* to što tvrdnja ne stoji je istraživački jednako važno; **moraš da lutaš da bi imao odgovor.**
+
+**Račun.** Vodonik = ln 2; za atom sa prvom energijom jonizacije E (energija je frekvencija, E = h·f): ln p = (E/E_H)·ln 2, p = 2^(E/E_H).
+
+| atom | E (eV) | E/E_H | p = 2^(E/E_H) |
+|---|---|---|---|
+| H | 13,598 | 1 | **2** (po izboru) |
+| O | 13,618 | 1,0015 | **2,002** |
+| N | 14,534 | 1,069 | 2,10 |
+| **Ne** | 21,565 | 1,5859 | **3,002** |
+| He | 24,587 | 1,808 | 3,50 |
+| C | 11,260 | 0,828 | 1,78 |
+| Fe | 7,902 | 0,581 | 1,50 |
+| U | 6,194 | 0,456 | 1,37 |
+| Cs | 3,894 | 0,286 | 1,22 |
+
+**Šta se vidi.**
+1. Svođenje na ln 2 je moguće kao račun, ali je to promena jedinice, a ne veza. Energije jonizacije svih elemenata su ~3,9–24,6 eV, pa je p između 1,2 i 3,5: dostupni su samo prosti 2 i 3, a većina atoma pada između prostih, na necele brojeve.
+2. **Neon daje 3,002** (odnos 1,5859 prema log₂3 = 1,58496, razlika 0,06 %). Izgleda kao pogodak, ali od 11 atoma bar jedan slučajno padne blizu jednog od dva dostupna prosta: ista lekcija kao 67 u π (pogodak posle gledanja mnogo mesta nije dokaz).
+3. **Kiseonik daje 2,002** jer ima skoro istu energiju jonizacije kao vodonik: poznata fizička slučajnost (razmena naelektrisanja O⁺ + H u astrofizici), ne veza sa prostima.
+4. Druga osobina daje drugu sliku: po Mozlijevom zakonu rendgenska Kα linija raste kao (Z−1)², pa bi gvožđe dalo p = 2⁶²⁵ ≈ 10¹⁸⁸. Uparivanje zavisi od izbora frekvencije, a atom ih ima stotine. Sa slobodnom skalom poklapanja uvek postoje.
+
+**Zašto tačnog poklapanja ne može biti (struktura).** Atomi poštuju **Ric–Ridbergov princip kombinacije**: svaka linija je razlika dva nivoa, kod vodonika R·(1/n² − 1/m²), pa su odnosi linija **racionalni** (Lajman α / Balmer α = 27/5, tačno). Frekvencije prostih, ln 2, ln 3, ln 5, …, su **linearno nezavisne nad racionalnim brojevima** (iz osnovne teoreme aritmetike: 2ᵃ3ᵇ5ᶜ… = 1 samo ako su svi eksponenti 0), pa je npr. ln 3/ln 2 iracionalan. Atomski spektar je racionalno povezan, frekvencije prostih nisu: struktura se ne može poklopiti ni uz kakvu skalu.
+
+**Šta ostaje.** Lenglends ne govori o atomima i ovim se ne dotiče. „Ista senka“ (Montgomeri–Dajson) nikad nije tvrdila uparivanje frekvencija, nego **statistiku razmaka**. I ne baca svaki atom tu senku: teška jezgra (hiljade gustih rezonanci, haos mnogo tela) imaju GOE senku; **vodonik** je uređen (integrabilan), nivoi 1/n² su pravilni i ne liče na nule. Tačna rečenica: senku bacaju **složeni, haotični sistemi**, a ne atomi kao takvi i ne pojedinačne frekvencije.
+
 ## Autori
 
-**Srećko Jovančević**: pitanja (senka, izvor svetla), veza sa rečnikom i vocabularyjem, haos kao neiznađeno pravilo. **Claude** (Anthropic, Claude Opus 5.5): činjenice, primer sa aₚ i kod, ograde.
+**Srećko Jovančević**: pitanja (senka, izvor svetla), veza sa rečnikom i vocabularyjem, haos kao neiznađeno pravilo, pitanja o frekvenciji prostih i uparivanju atom ↔ prost, „moraš da lutaš da bi imao odgovor“. **Claude** (Anthropic, Claude Opus 5.5): činjenice, primer sa aₚ, test atom ↔ prost i kod, ograde.
