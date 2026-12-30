@@ -68,6 +68,27 @@ Primer koji to pokazuje broj po broj. Jezik 1: za jednačinu y² + y = x³ − x
 
 **Šta ostaje.** Lenglends ne govori o atomima i ovim se ne dotiče. „Ista senka“ (Montgomeri–Dajson) nikad nije tvrdila uparivanje frekvencija, nego **statistiku razmaka**. I ne baca svaki atom tu senku: teška jezgra (hiljade gustih rezonanci, haos mnogo tela) imaju GOE senku; **vodonik** je uređen (integrabilan), nivoi 1/n² su pravilni i ne liče na nule. Tačna rečenica: senku bacaju **složeni, haotični sistemi**, a ne atomi kao takvi i ne pojedinačne frekvencije.
 
+## 6. Grotendik: šema je nacrt (`krug_mod_p.py`)
+
+*Povod: TikTok o Aleksandru Grotendiku („what if it was only a shadow?“). Srećko je na pomen šeme reagovao: „u u u… šema, plan, blueprint“.*
+
+Video (81 s) uzima jednu jednačinu, **x² + y² = 1**, i pokazuje njene **tri senke jednog objekta**: krug (realni brojevi), površinu (kompleksni brojevi) i **8 tačaka** na mreži 7 × 7 (računanje po modulu 7). Zajednički objekat iza njih Grotendik je nazvao **šema** (*schéma*, od grčkog σχῆμα: oblik, obris, figura, nacrt). Biografski detalji iz videa su tačni: otac ubijen u Aušvicu (1942), 1970. odlazi na vrhuncu, 1991. nestaje u Pirinejima i ostavlja hiljade stranica; „more koje se diže“ i orah koji se sam razmekša su njegove slike metoda.
+
+**Šema je pravilo, tačke su senke u nosačima.** Šema nije krug ni tačke, nego sama jednačina, nezavisno od toga u koje brojeve se upisuje. Grotendikov „funktor tačaka“: šemi daš nosač (skup brojeva), a ona vrati svoju senku u njemu.
+
+| nosač | senka iste šeme x² + y² = 1 |
+|---|---|
+| realni brojevi ℝ | krug |
+| kompleksni brojevi ℂ | površina |
+| brojevi po modulu 7 | 8 tačaka (`krug_mod_p.py` ih ispisuje) |
+| brojevi po modulu prostog p | **p − χ₄(p)** tačaka |
+
+Poslednji red je veza sa našim radom koju video ne kaže: χ₄ je isti karakter kao u mixu ζ · L(χ₄) (`../mix/`), porodica Gausovih prostih iz `../kosinus/`. Za proste 4k+3 (kao 7) krug ima p + 1 tačaka, za 4k+1 ima p − 1; `krug_mod_p.py` proverava sve neparne proste do 120. **Senka kruga po prostim brojevima je L(χ₄)**: Grotendikov krug i Riman–Kolac Jazz su ista funkcija.
+
+**Motivi i joga.** Grotendik je pretpostavio da iza svih kohomologija (različitih matematičkih „kamera“) stoji jedan objekat, **motiv**, čije su one projekcije; to je izvor svetla iz odeljka 2, a L-funkcija je senka motiva (srce Lenglendsovog programa). Sam je to nazvao **„joga motiva“** (*yoga des motifs*). *Ograda:* Grotendikove standardne pretpostavke o motivima nisu dokazane; Delinj je njegovim alatima 1974. dokazao Vejlove pretpostavke (Rimanovu hipotezu za krive nad konačnim poljima).
+
+**Veza sa Srećkovim principom.** Pravilo je jedno i ne zavisi od nosača; svaki nosač daje svoju primenu, svoju senku. Da je šema pravilo, a njene tačke senke u nosačima je **matematička definicija**; da je to i Osnovna Nula („početak koji u sebi nosi nacrt celine“, [osnovna-nula](https://github.com/sreckojovancevic/osnovna-nula), [tezina-broja](https://github.com/sreckojovancevic/tezina-broja)) je **poklapanje pojma**, i to doslovno: šema znači nacrt.
+
 ## Autori
 
-**Srećko Jovančević**: pitanja (senka, izvor svetla), veza sa rečnikom i vocabularyjem, haos kao neiznađeno pravilo, pitanja o frekvenciji prostih i uparivanju atom ↔ prost, „moraš da lutaš da bi imao odgovor“. **Claude** (Anthropic, Claude Opus 5.5): činjenice, primer sa aₚ, test atom ↔ prost i kod, ograde.
+**Srećko Jovančević**: pitanja (senka, izvor svetla), veza sa rečnikom i vocabularyjem, haos kao neiznađeno pravilo, pitanja o frekvenciji prostih i uparivanju atom ↔ prost, „moraš da lutaš da bi imao odgovor“, šema kao plan i nacrt (Grotendik). **Claude** (Anthropic, Claude Opus 5.5): činjenice, primer sa aₚ, test atom ↔ prost, krug po modulu p i χ₄, kod i ograde.
