@@ -38,6 +38,8 @@ Zapis jednog razgovora (21. novembar 2026) između Srećka Jovančevića i Claud
 > - **Asimetrija prema Kolacu:** RH bi, ako je netačna, pala na jednoj nuli van linije, a nju bi konačna provera mogla da nađe. RH je dakle *oboriva* konačnom proverom, ali nije *dokaziva* njome (logički je ekvivalentna tvrdnji oblika „za svako n važi proverljiv uslov“, npr. Robinova nejednakost). Kod Kolaca divergentna putanja se u konačnoj kutiji ne može ni uhvatiti, jer samo „udari u zid“ (`kolac_u_kutiji` u tezina-broja).
 > - Kutija tako razdvaja tvrdnje na one koje konačan nosač može da obori i one koje ne može ni to. *(Srećko: pitanje; Claude: analiza.)*
 
+> **Ažuriranje, 1. januar 2027.** [`kapric/dopuna_nule/`](kapric/dopuna_nule/README.md) („dopunice nulu“): Ojlerov proizvod važi do prave Re(s) = 1, a kritična traka je jedino mesto do koga ne dopire ni direktno ni preko ogledala; proizvod ne ume da poništi, a zbir (eta) ume, ali tek sa fazom (na realnom delu trake nula nema); kutija mod n i delitelji nule i nilpotenti (prost broj je kutija bez pukotine); nula kao invarijanta i kao težište kocke. Sve proverava `dopuna_nule.py`.
+
 > **Ažuriranje, 29–30. decembar 2026.** [`kapric/pi/`](kapric/pi/README.md) odeljak 6: nula kao **spoj** omotača i šuma (Gramove tačke, „nula je faza“ kao skok faze za π). [`kapric/senka/`](kapric/senka/README.md): zašto atomi i prosti bacaju **istu senku** (GOE/GUE, univerzalnost, kvantni haos) i **Lenglendsov rečnik** sa primerom aₚ provereno za 45 prostih. Rečnik, bitovi, haos i nosač pravila: [vreme-tumacenje](https://github.com/sreckojovancevic/vreme-tumacenje), odeljci 9–10.
 
 > **Ažuriranje, 26–27. decembar 2026.** Dva nova kaprica:
